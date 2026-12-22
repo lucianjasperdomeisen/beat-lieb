@@ -2,7 +2,9 @@
 
 **Author:** Lucian Jasper Domeisen
 
-**This is an AI-assisted proof.** AI tools were used to find the argument, write it up, check it and formalize it in Lean.
+**This is an AI-assisted proof.** AI tools were used to find the argument, write it up, check it and formalize it in Lean. The models were Claude Opus 5.6 (max effort) and ChatGPT Astra 6.3 (extra high effort).
+
+**DOI:** [10.5281/zenodo.25528420](https://doi.org/10.5281/zenodo.25528420)
 
 The Cwikel–Lieb–Rozenblum (CLR) bound controls the number $N(V)$ of negative eigenvalues of the Schrödinger operator $-\Delta-V$ on $\mathbb R^3$:
 
