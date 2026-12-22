@@ -21,6 +21,7 @@ The best published constant is still the one Lieb found in 1976, as far as a lit
 
 Here $L_{\mathrm{cl}}=1/(6\pi^2)$ is the semiclassical constant.
 
+- **Introduction:** [intro.pdf](work/intro.pdf) (7 pages, for readers with undergraduate mathematical physics)
 - **Paper:** [proof.pdf](work/proof.pdf) (10 pages, [LaTeX source](work/proof.tex))
 - **Lean:** [the formal statement](work/lean/BeatLieb/Theorem1.lean) and a [report on what it covers and what you still have to trust](work/lean/TRUST_REPORT.md)
 
@@ -104,6 +105,7 @@ python3 -B work/search/exact_identity.py
 ```text
 work/
 ├── proof.pdf, proof.tex        the full proof, in 25 numbered steps
+├── intro.pdf, intro.tex        introduction to the problem and the ideas
 ├── verify.py                   exact checks and numerical tests
 ├── lean/                       Lean 4 formalization of Theorem 1
 │   ├── BeatLieb/Theorem1.lean  the statement, start here

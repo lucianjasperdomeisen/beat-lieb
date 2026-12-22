@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+
+% colours and line widths of the figures
+\definecolor{newcol}{RGB}{60,95,135}
+\definecolor{oldcol}{gray}{0.55}
+\pgfplotsset{every axis/.append style={
+  width=0.88\textwidth, height=56mm, axis lines=left, axis line style={thin,-},
+  tick style={thin,black}, tick align=outside, label style={font=\small},
+  tick label style={font=\small}, legend style={draw=none,fill=none,font=\small,cells={anchor=west}}}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Lcl}{L_{\mathrm{cl}}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\pf}[1]{\emph{Proof}, #1}
+
+\title{How many bound states can a potential have?\\[2pt] \large An introduction to the smaller CLR constant in three dimensions}
+\author{Lucian Jasper Domeisen}
+\date{22 December 2026. AI-assisted, not refereed. All rights reserved.}
+
+\begin{document}
+\maketitle
+
+\noindent This is an introduction to the paper \emph{A smaller constant in the Cwikel--Lieb--Rozenblum bound in three dimensions} (\texttt{proof.pdf}, cited below as \emph{Proof}). It explains the problem, the result and the ideas. It assumes quantum mechanics, Fourier transforms and some linear algebra on Hilbert spaces. Arguments marked as heuristic are only meant to build intuition. The complete argument is in \emph{Proof}.
+
+\section{The problem}
+
+Take a quantum particle in $\R^3$ in an attractive potential $-V$, with $V\ge0$ and units in which $\hbar^2/2m=1$. The Hamiltonian is $-\Delta-V$, and its negative eigenvalues are the bound states. Let $N(V)$ be their number, counted with multiplicity. \textbf{How large can $N(V)$ be, if we only know the size of $V$?}
+
+\paragraph{The semiclassical guess.} Each quantum state takes up a volume $(2\pi)^3$ in phase space. A bound state needs $p^2-V(x)<0$, that is, $|p|<V(x)^{1/2}$. So we expect
+\begin{equation}\label{eq:weyl}
+ N(V)\approx\frac1{(2\pi)^3}\int_{\R^3}\frac{4\pi}3V(x)^{3/2}\,dx=\Lcl\int V^{3/2}dx,\qquad \Lcl=\frac1{6\pi^2}.
+\end{equation}
+For $\beta V$ with $\beta\to\infty$ this becomes exact. This is Weyl's law. For a fixed potential it is only a guess, and it can be too small. The theorem of Cwikel, Lieb and Rozenblum (CLR) from the 1970s says that it is never wrong by more than a constant factor:
+\begin{equation}\label{eq:clr}
+ N(V)\le C\int V^{3/2}dx\qquad\text{for all potentials, with one universal }C .
+\end{equation}
+Both sides are unchanged under $V(x)\mapsto s^2V(sx)$, so $3/2$ is the only power that can work. If $V$ also has repulsive parts, they can be dropped, because that can only increase the number of bound states.
+
+\paragraph{What is the best constant?} Nobody knows. It cannot be $\Lcl$. For $V(x)=4/(1+|x|^2)^2$, a coupling just strong enough to bind \emph{one} state already gives
+\[
+ \frac{N}{\Lcl\int V^{3/2}}=\frac8{\sqrt3}=4.6188\ldots
+\]
+Figure~\ref{fig:sphere} shows this example. In 1976 Lieb proved \eqref{eq:clr} with $C=6.8469\,\Lcl$. As far as a literature search on 22 December 2026 could tell, this has been the best published constant ever since.
+
+\section{The result}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+constant in three dimensions & $C$ & $C/\Lcl$\\
+\midrule
+Lieb 1976 & $0.115622$ & $6.8469$\\
+\textbf{new}, can be checked by hand & $444925/(1259712\,\pi)=0.112426$ & $6.6576$\\
+\textbf{new}, exact computer check & $0.111193$ & $6.5846$\\
+no constant below this can hold & $0.077997$ & $4.6188$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The numerical gain is small, 2.8\% and 3.8\%. The more interesting part is the reason for it, a new monotone quantity. To state it we need the numbers $\kappa_j$, which are introduced in the next section.
+
+\begin{quote}
+\textbf{Monotonicity theorem.} For $V\ge0$ with $\int V^{3/2}<\infty$, the function
+\begin{equation}\label{eq:P}
+ P(\alpha)=\sum_j\frac{\sqrt\alpha}{\kappa_j(\kappa_j+\alpha)}
+\end{equation}
+is nondecreasing in $\alpha>0$ and never exceeds its limit $\displaystyle\lim_{\alpha\to\infty}P(\alpha)=\frac1{4\pi}\int V^{3/2}dx$.
+\end{quote}
+
+\section{From counting to sums}
+
+\paragraph{Turn up the coupling.} Look at $-\Delta-\kappa V$ and increase $\kappa$ from $0$. The eigenvalues move down, and one after another they cross zero. Let $\kappa_1\le\kappa_2\le\dots$ be the couplings at which this happens. They are the solutions of
+\begin{equation}\label{eq:kappa}
+ -\Delta u=\kappa Vu .
+\end{equation}
+At $\kappa=1$ we have our original problem, so the bound states are exactly the crossings that have already happened:
+\[
+ N(V)=\#\{j:\kappa_j<1\}.
+\]
+This is the \emph{Birman--Schwinger principle}. (The proof only needs ``$\le$''.) It replaces the operator $-\Delta-V$, which has both bound states and a continuous spectrum, by a list of positive numbers. With $g=(-\Delta)^{1/2}u$, equation \eqref{eq:kappa} says that $1/\kappa_j$ are the eigenvalues of the positive operator $K=(-\Delta)^{-1/2}V(-\Delta)^{-1/2}$.
+
+\paragraph{Replace the step by something nicer.} We want to bound $\sum_j\mathbf 1(\kappa_j<1)$. The step function is hard to handle, so take any function $\Psi$ that lies above it:
+\begin{equation}\label{eq:test}
+ \Psi\ge1\text{ on }(0,1],\quad\Psi\ge0\text{ on }(1,\infty)\qquad\Longrightarrow\qquad N(V)\le\sum_j\Psi(\kappa_j).
+\end{equation}
+Now we need functions $\Psi$ for which the right side can be bounded by $\int V^{3/2}$.
+
+\paragraph{What a test function costs.} By Weyl's law, about $\Lcl\,\kappa^{3/2}\int V^{3/2}$ of the $\kappa_j$ lie below $\kappa$. So semiclassically
+\begin{equation}\label{eq:cost}
+ \sum_j\Psi(\kappa_j)\approx\cost(\Psi)\cdot\Lcl\int V^{3/2},\qquad \cost(\Psi)=\frac32\int_0^\infty\Psi(\kappa)\sqrt\kappa\,d\kappa .
+\end{equation}
+The step function has cost $1$. Suppose we can prove $\sum_j\Psi(\kappa_j)\le\cost(\Psi)\,\Lcl\int V^{3/2}$ for some class of functions $\Psi$. Then the game is to find the cheapest $\Psi$ in this class that lies above the step. The step itself is not in any such class, because the best constant is at least $4.62$.
+
+\paragraph{Lieb's proof} has this form. His functions are $\Psi(\kappa)\propto\frac{e^{-a\kappa}}\kappa-a\int_{a\kappa}^\infty\frac{e^{-s}}s\,ds$ with $a>0$, and the cheapest one ($a\approx0.247$) costs $6.8469$. To get a better constant we need more admissible functions.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xmode=log, xmin=0.05, xmax=60, ymin=0, ymax=5, xlabel={coupling $\alpha$}, ylabel={value / Weyl value},
+ xtick={0.1,1,10}, xticklabels={$0.1$,$1$,$10$}, ytick={0,1,2,3,4}, legend pos=north east]
+\addplot[oldcol, thin] coordinates {(0.05,0.0000) (0.75,0.0000) (0.75,4.6188) (0.8682,3.7086) (1.005,2.9778) (1.163,2.3910) (1.347,1.9199) (1.559,1.5416) (1.804,1.2378) (2.089,0.9939) (2.418,0.7980) (2.799,0.6408) (3.24,0.5145) (3.75,0.4131) (3.75,2.0656) (4.05,1.8402) (4.375,1.6394) (4.725,1.4605) (5.103,1.3012) (5.512,1.1592) (5.953,1.0327) (6.43,0.9200) (6.945,0.8196) (7.501,0.7302) (8.101,0.6505) (8.75,0.5795) (8.75,1.6227) (9.23,1.4977) (9.737,1.3823) (10.27,1.2759) (10.84,1.1776) (11.43,1.0869) (12.06,1.0032) (12.72,0.9259) (13.42,0.8546) (14.15,0.7888) (14.93,0.7280) (15.75,0.6719) (15.75,1.4399) (16.41,1.3538) (17.1,1.2729) (17.82,1.1968) (18.56,1.1253) (19.34,1.0580) (20.15,0.9948) (21,0.9353) (21.88,0.8794) (22.8,0.8268) (23.75,0.7774) (24.75,0.7309) (24.75,1.3401) (25.59,1.2745) (26.46,1.2122) (27.36,1.1529) (28.29,1.0965) (29.25,1.0429) (30.25,0.9919) (31.28,0.9434) (32.34,0.8972) (33.44,0.8533) (34.57,0.8116) (35.75,0.7719) (35.75,1.2772) (36.77,1.2243) (37.82,1.1736) (38.91,1.1250) (40.02,1.0784) (41.16,1.0337) (42.34,0.9909) (43.55,0.9499) (44.8,0.9106) (46.08,0.8728) (47.39,0.8367) (48.75,0.8020) (48.75,1.2339) (49.68,1.1995) (50.63,1.1660) (51.59,1.1334) (52.57,1.1018) (53.58,1.0710) (54.6,1.0411) (55.64,1.0121) (56.7,0.9838) (57.78,0.9563) (58.88,0.9296) (60,0.9037)};
+\addlegendentry{number of bound states $N(\alpha V)$}
+\addplot[newcol, thick] coordinates {(0.05,0.3347) (0.05638,0.3534) (0.06358,0.3728) (0.0717,0.3930) (0.08086,0.4140) (0.09118,0.4356) (0.1028,0.4580) (0.116,0.4809) (0.1308,0.5044) (0.1475,0.5284) (0.1663,0.5528) (0.1875,0.5774) (0.2115,0.6021) (0.2385,0.6269) (0.2689,0.6516) (0.3033,0.6759) (0.342,0.6998) (0.3856,0.7232) (0.4349,0.7458) (0.4904,0.7676) (0.553,0.7883) (0.6237,0.8080) (0.7033,0.8265) (0.7931,0.8438) (0.8944,0.8598) (1.009,0.8746) (1.137,0.8880) (1.283,0.9003) (1.446,0.9114) (1.631,0.9213) (1.839,0.9302) (2.074,0.9382) (2.339,0.9453) (2.638,0.9515) (2.974,0.9571) (3.354,0.9620) (3.783,0.9664) (4.266,0.9703) (4.81,0.9737) (5.425,0.9767) (6.117,0.9794) (6.898,0.9817) (7.779,0.9838) (8.772,0.9856) (9.893,0.9873) (11.16,0.9887) (12.58,0.9900) (14.19,0.9911) (16,0.9922) (18.04,0.9930) (20.34,0.9938) (22.94,0.9945) (25.87,0.9952) (29.18,0.9957) (32.9,0.9962) (37.1,0.9966) (41.84,0.9970) (47.18,0.9973) (53.21,0.9976) (60,0.9979)};
+\addlegendentry{$P(\alpha)$}
+\addplot[black, densely dotted, thin] coordinates {(0.05,1) (60,1)};
+\end{axis}
+\end{tikzpicture}
+\caption{The example $V(x)=4/(1+|x|^2)^2$, where $\kappa=n^2-\frac14$ with multiplicity $n^2$ ($n=1,2,\dots$). Both quantities are divided by their semiclassical values. The number of bound states jumps, first to $8/\sqrt3=4.62$. $P(\alpha)$ rises smoothly to $1$ and never exceeds it. Here $P(\alpha)=\frac{\pi r}{2\sqrt\alpha}\coth(\pi r)$ with $r=\sqrt{\alpha-1/4}$.}
+\label{fig:sphere}
+\end{figure}
+
+\section{The new idea: a free move}\label{sec:free}
+
+Write $p_\alpha(\kappa)=\sqrt\alpha/(\kappa(\kappa+\alpha))$, so that $P(\alpha)=\sum_jp_\alpha(\kappa_j)$. The cost of $p_\alpha$ is
+\[
+ \cost(p_\alpha)=\frac32\int_0^\infty\frac{\sqrt\alpha}{\sqrt\kappa\,(\kappa+\alpha)}\,d\kappa=\frac{3\pi}2\qquad\text{for \emph{every} }\alpha .
+\]
+So semiclassically $P$ is a constant. Its derivative costs nothing: $\cost(\partial_\alpha p_\alpha)=0$. The monotonicity theorem says that the true sum $P'(\alpha)=\sum_j\partial_\alpha p_\alpha(\kappa_j)$ is in general not zero, but always has the same sign, $P'(\alpha)\ge0$. Therefore
+\begin{center}
+\emph{adding a positive multiple of $-\partial_\alpha p_\alpha$ to a test function is free: the proven bound stays the same.}
+\end{center}
+This move is useful because of its shape:
+\[
+ -\partial_\alpha p_\alpha(\kappa)=\frac{\alpha-\kappa}{2\sqrt\alpha\,\kappa(\kappa+\alpha)^2}
+ \quad\text{is positive for }\kappa<\alpha\text{ and negative for }\kappa>\alpha .
+\]
+It moves weight from large $\kappa$, where a test function only has to be nonnegative, to small $\kappa$, where it has to be at least $1$. Then the whole function can be scaled down, and this lowers the cost.
+
+\paragraph{How much this gives.} Without the free move, $P$ alone is worse than Lieb's bound. The best choice is $\Psi=2p_1$, with cost $3\pi=9.42$. Now start from $p_{36}$ and use the free move at $\alpha=36$ and at $\alpha=4$, with suitable weights:
+\begin{equation}\label{eq:Psi}
+ \Psi(\kappa)=\frac\gamma8\Bigl[\tfrac{13}{54}\,p_{36}(\kappa)-\tfrac{16}3\,\partial_\alpha p_{36}(\kappa)-4\,\partial_\alpha p_4(\kappa)\Bigr]
+ =\gamma\,\frac{(\kappa-28)^2}{\kappa(\kappa+4)^2(\kappa+36)^2},\qquad\gamma=\frac{34225}{729}.
+\end{equation}
+The right-hand form shows everything we need. It is a square divided by something positive, so $\Psi\ge0$. On $(0,1]$ it is decreasing, and $\Psi(1)=1$, so $\Psi\ge1$ there. Hence
+\[
+ N(V)\le\sum_j\Psi(\kappa_j)=\frac\gamma8\Bigl[\tfrac{13}{54}P(36)-\tfrac{16}3P'(36)-4P'(4)\Bigr]\le\frac\gamma8\cdot\frac{13}{54}\cdot\frac1{4\pi}\int V^{3/2}=\frac{444925}{1259712\,\pi}\int V^{3/2}.
+\]
+Given the monotonicity theorem, this is the entire proof of the new constant $6.6576\,\Lcl$. The values $4$ and $36$ are round numbers close to a numerical optimum. Once they are chosen, the weights and the zero at $28$ are forced if the cubic terms are to cancel and the numerator is to be a perfect square. The constant $6.5846\,\Lcl$ uses the free move at six values of $\alpha$ instead of two.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xmode=log, xmin=0.02, xmax=1000, height=64mm, ymin=0, ymax=1.35, xlabel={$\kappa$}, ylabel={$\kappa^{3/2}\,\Psi(\kappa)$},
+ xtick={0.1,1,10,100}, xticklabels={$0.1$,$1$,$10$,$100$}, ytick={0,0.5,1}, legend pos=north east, samples=120, domain=0.02:1000]
+\addplot[draw=none, fill=black!12, domain=0.02:1, samples=60, area legend] {x^1.5} \closedcycle;
+\addlegendentry{step function (cost $1$)}
+\addplot[oldcol, thin] {2*sqrt(x)/(x+1)};
+\addlegendentry{$P$ alone, $2p_1$ (cost $9.42$)}
+\addplot[black, densely dashed, thin] coordinates {(0.02,0.2639) (0.02294,0.2816) (0.0263,0.3004) (0.03016,0.3203) (0.03459,0.3414) (0.03967,0.3636) (0.04549,0.3870) (0.05217,0.4116) (0.05982,0.4375) (0.0686,0.4646) (0.07867,0.4929) (0.09022,0.5224) (0.1035,0.5530) (0.1187,0.5846) (0.1361,0.6172) (0.156,0.6505) (0.1789,0.6844) (0.2052,0.7187) (0.2353,0.7531) (0.2699,0.7872) (0.3095,0.8207) (0.3549,0.8532) (0.407,0.8840) (0.4668,0.9126) (0.5353,0.9385) (0.6138,0.9608) (0.7039,0.9788) (0.8072,0.9918) (0.9257,0.9989) (1.062,0.9993) (1.217,0.9923) (1.396,0.9772) (1.601,0.9535) (1.836,0.9208) (2.106,0.8790) (2.415,0.8284) (2.769,0.7696) (3.176,0.7036) (3.642,0.6316) (4.176,0.5557) (4.789,0.4778) (5.492,0.4004) (6.298,0.3260) (7.223,0.2568) (8.283,0.1950) (9.499,0.1420) (10.89,0.0986) (12.49,0.0649) (14.33,0.0401) (16.43,0.0232) (18.84,0.0123) (21.6,0.0060) (24.78,0.0026) (28.41,0.0010) (32.58,0.0004) (37.36,0.0001) (42.85,0.0000) (1000,0.0000)};
+\addlegendentry{Lieb (cost $6.85$)}
+\addplot[newcol, thick] {46.94787*x^0.5*((x-28)/((x+4)*(x+36)))^2};
+\addlegendentry{new, equation \eqref{eq:Psi} (cost $6.66$)}
+\end{axis}
+\end{tikzpicture}
+\caption{Test functions, drawn so that the area under each curve is proportional to its cost. Every curve has to lie above the shaded step function. $P$ alone wastes a lot of area at large $\kappa$, and the free move removes most of it. The new function touches zero at $\kappa=28$ and has a small tail after that. It beats Lieb's mainly because it is lower between $\kappa=1$ and about $30$.}
+\label{fig:test}
+\end{figure}
+
+\section{Why \texorpdfstring{$P$}{P} is monotone}
+
+This is the core of the paper. The idea is that $P$ would be constant if $\nabla$ and $V$ commuted, so $P'$ must be built from commutators. In three dimensions it turns out to be a \emph{square} of commutators, and squares are positive.
+
+\paragraph{Tools.} The \emph{Hilbert--Schmidt norm} is the sum of all squared matrix elements, $\norm A_\HS^2=\sum_{m,n}|A_{mn}|^2=\tr A^*A\ge0$. The \emph{resolvent} is
+\[
+ G=(-\Delta+\alpha V+E)^{-1},\qquad E>0 .
+\]
+Note the sign. The potential $\alpha V$ is now \emph{repulsive}. The numbers $\kappa_j$ are the same as before, but on this side there are no bound states, and $G$ is a bounded operator with a positive kernel. We ask about attraction and compute with repulsion.
+
+\paragraph{Step 1: a function that contains all the $\kappa_j$.} Let
+\[
+ L(\alpha)=\sum_j\Bigl[\frac\alpha{\kappa_j}-\ln\Bigl(1+\frac\alpha{\kappa_j}\Bigr)\Bigr],\qquad L'(\alpha)=\sqrt\alpha\,P(\alpha).
+\]
+Up to sign, $L$ is the logarithm of the determinant of $(-\Delta+\alpha V)/(-\Delta)$ with the first order in $\alpha$ removed. In field theory this is a one-loop effective action. Semiclassically $L\propto\alpha^{3/2}$. The quantity
+\[
+ R(\alpha)=\alpha L'(\alpha)-\tfrac32L(\alpha)
+\]
+is zero for an exact $\alpha^{3/2}$ law, so it measures the deviation from it. A short calculation gives $R'(\alpha)=\alpha^{3/2}P'(\alpha)$. \textbf{So we have to show that $R$ is nondecreasing.}
+
+\paragraph{Step 2: the deviation is a sum of squares.} If $V$ were constant, $\partial_j$ would commute with $G$. In general
+\begin{equation}\label{eq:C}
+ C_j:=[\partial_j,G]=-\alpha\,G(\partial_jV)G ,
+\end{equation}
+so $C_j$ measures how much $V$ varies. It turns out that
+\begin{equation}\label{eq:R}
+ R(\alpha)=\frac12\int_0^\infty F(\alpha,E)\,dE,\qquad F=\sum_{j=1}^3\norm{C_j}_\HS^2 .
+\end{equation}
+The reason is symmetry. Moving the potential changes no trace, and rescaling $x$ changes traces in a known way. Together they give the operator version of the virial theorem, which in mechanics relates $\langle p^2\rangle$ to $\langle x\cdot\nabla V\rangle$. The key input is the commutator $[x_j,G]=-2G\partial_jG$. In formulas, $L=\int_0^\infty D\,dE$, where $D$ is $\tr\bigl[G-(-\Delta+E)^{-1}\bigr]$ with its first order in $\alpha$ removed. The two symmetries give $F=-D+2\alpha\,\partial_\alpha D+2E\,\partial_ED$, and integrating over $E$ gives \eqref{eq:R}.
+
+Equation \eqref{eq:R} shows $R\ge0$. That is a nice inequality, but on its own it gives no better constant than Lieb's. We need the next derivative.
+
+\paragraph{Step 3: the derivative is a square again.} Scale the whole potential term by $\lambda>0$, so that $G=(-\Delta+\lambda(\alpha V+E))^{-1}$ and $C_i=[\partial_i,G]$, and put $f(\lambda)=\sum_i\norm{C_i}_\HS^2$. After the substitution $E\to\lambda E$, equation \eqref{eq:R} reads $R(\lambda\alpha)=\frac12\int_0^\infty\lambda f(\lambda)\,dE$. So it is enough that $\lambda f(\lambda)$ is nondecreasing for each $E$. This is the central new formula:
+\begin{equation}\label{eq:key}
+ \boxed{\;\frac d{d\lambda}\bigl(\lambda f(\lambda)\bigr)=4\,\Bigl\lVert\sum_{i=1}^3C_i\,\partial_i\,G^{1/2}\Bigr\rVert_\HS^2\;\ge0 .\;}
+\end{equation}
+Integrated over $E$ and written in terms of $P$, it says that for smooth $V$ with compact support
+\[
+ \alpha^{5/2}P'(\alpha)=2\int_0^\infty\Bigl\lVert\sum_{i=1}^3[\partial_i,G]\,\partial_i\,G^{1/2}\Bigr\rVert_\HS^2\,dE\;\ge0 .
+\]
+General $V$ follow by approximation.
+
+\paragraph{A heuristic check of \eqref{eq:key}.} Let $U=\alpha V+E$ and replace operators by functions on phase space, $\partial\to ip$ and $G\to1/(p^2+\lambda U)$. Then $C_i\to-\lambda\,\partial_iU/(p^2+\lambda U)^2$ and
+\[
+ f(\lambda)\approx\iint\frac{\lambda^2|\nabla U|^2}{(p^2+\lambda U)^4}\,\frac{d^3p\,d^3x}{(2\pi)^3}\;\propto\;\lambda^2\cdot\lambda^{3/2-4}=\lambda^{-1/2},
+\]
+so $\lambda f\propto\lambda^{1/2}$ does increase. Doing the same with the right side of \eqref{eq:key} gives the same value, $\frac12f$, on both sides. The content of \eqref{eq:key} is that this is no approximation: with noncommuting operators, no error term remains.
+
+\paragraph{Where the exact formula comes from.} Two rules do the work: $\tr AB=\tr BA$, and $\tr[x_j,W]=0$ for suitable operators $W$. In momentum space $x_j$ is $i\,\partial/\partial p_j$, so the second rule is integration by parts. (Such rules need care in infinite dimensions. For instance $[\partial_j,x_j]=1$ is a commutator, and its trace is certainly not $0$. Much of the technical work in \emph{Proof} checks that every trace used here exists.) Differentiating $f$ gives
+\[
+ \lambda f'=-2f-4a,\qquad a=\sum_{i,j}\tr C_iC_i\,\partial_j\partial_jG .
+\]
+The trace $a$ has no visible sign. A similar trace does have one:
+\[
+ s=\sum_{i,j}\tr C_i\partial_iG\partial_jC_j=-\Bigl\lVert\sum_iC_i\partial_iG^{1/2}\Bigr\rVert_\HS^2 .
+\]
+To relate the two, use the ``curl'' $H_{ij}=\partial_iC_j-\partial_jC_i$ and expand
+\[
+ 0=\sum_{i,j}\tr\,[x_j,\,C_iH_{ij}]=(d-1)f-8(s-a).
+\]
+The dimension $d$ enters through $\sum_j[\partial_j,x_j]=d$. Eliminating $a$ gives
+\begin{equation}\label{eq:d}
+ \frac d{d\lambda}(\lambda f)=-4s+\frac{d-3}2f .
+\end{equation}
+\textbf{For $d=3$ the second term vanishes and only the square remains.} The right combination $C_iH_{ij}$ is not obvious. It was found by a computer search for sums of squares among traces of products of $\partial_i$, $G$ and derivatives of $V$. Once it is known, it can be checked by hand on one page (\pf{Steps 16--20}).
+
+\paragraph{Step 4: the upper bound.} Monotonicity needs a companion: $P\le\frac1{4\pi}\int V^{3/2}$. Lieb's method gives a bound of the right size for $L$,
+\[
+ L(\alpha)\le\frac{\alpha^{3/2}}{6\pi}\int V^{3/2}dx .
+\]
+To see why, write traces of $e^{-t(-\Delta+\alpha V)}$ as averages over Brownian paths. A path of duration $t$ feels the time average of $V$ along its way. The function that appears is convex, so by Jensen's inequality the result is largest if the path simply stands still, and standing still gives the semiclassical integral. Since $L'=\sqrt\alpha\,P$, this bounds a weighted average of $P$ by the Weyl value. If a nondecreasing function exceeded that value at some point, it would stay above it from then on, and for large $\alpha$ its average would be too large. So $P$ never exceeds the Weyl value.
+
+\section{What is old and what is new}
+
+\begin{center}
+\begin{tabular}{lp{0.6\textwidth}}
+\toprule
+known before & counting by the $\kappa_j$ (Birman, Schwinger); test functions above the step, Brownian paths and Jensen's inequality (Lieb)\\
+\addlinespace
+new here & $P$ is monotone; the exact formula \eqref{eq:key} behind it; using $-P'$ as a free move to improve the test function\\
+\bottomrule
+\end{tabular}
+\end{center}
+``New'' means that we did not find it in the literature.
+
+\paragraph{How far this goes.} Numerically, no combination of $P$ and $-P'$ gets below about $6.584\,\Lcl$, so the second new constant nearly exhausts the idea. A stronger inequality would give more. The theorem says $R'\ge0$. If $\alpha R'\ge\frac12R$ were true, the constant would drop to about $6.02\,\Lcl$. A search over 780 radial potentials found no counterexample, but there is no proof. The true best constant lies somewhere between $4.62\,\Lcl$ and $6.58\,\Lcl$.
+
+\paragraph{How sure is it?} The bound \eqref{eq:clr} with both new constants has been checked completely in the proof assistant Lean, starting from the definition of $N(V)$. The monotonicity theorem is checked there in the form the bound needs, and for general $V$ it is proved in the paper. No human expert has read the paper yet. AI tools were used to find the argument, to write it up and to check it.
+
+\paragraph{How to read the paper.} Start with \emph{Proof}, Steps 3--5: half a page from the monotonicity theorem to the constant. Then read Steps 18--21, the commutator identity and the monotonicity. Steps 12--15 contain the virial argument. Steps 6--11 and 16--17 are mostly about convergence, and about why the traces exist.
+
+\begin{thebibliography}{9}\small
+\bibitem{Lieb} E. H. Lieb, Bounds on the eigenvalues of the Laplace and Schr\"odinger operators, \emph{Bull. Amer. Math. Soc.} \textbf{82} (1976), 751--753. The bound discussed here.
+\bibitem{Frank} R. L. Frank, The Lieb--Thirring inequalities: recent results and open problems, 2020, \href{https://arxiv.org/abs/2007.09326}{arXiv:2007.09326}. A survey of the whole subject.
+\bibitem{LL} E. H. Lieb and M. Loss, \emph{Analysis}, 2nd ed., Amer. Math. Soc., 2001. Background on Sobolev inequalities and Schr\"odinger operators.
+\end{thebibliography}
+
+\end{document}
