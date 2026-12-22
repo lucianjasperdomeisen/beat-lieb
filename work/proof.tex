@@ -1,0 +1,313 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sone}{\mathfrak S^1}
+\newcommand{\Stwo}{\mathfrak S^2}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Lcl}{L_{\mathrm{cl}}}
+
+\title{A smaller constant in the Cwikel--Lieb--Rozenblum bound\\ in three dimensions}
+\author{Lucian Jasper Domeisen}
+\date{Draft of 22 December 2026. AI-assisted proof, not refereed. All rights reserved.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We prove $N(-\Delta-V)\le C\int_{\R^3}V_+^{3/2}$ with $C=\frac{444925}{1259712\,\pi}<0.11243$, and with $C<0.1112$ using a longer certificate checked in exact arithmetic. Lieb's constant from 1976 is $0.11562$. The new ingredient is a monotonicity formula: if $\kappa_j$ are the eigenvalues of $-\Delta u=\kappa Vu$ with $V\ge0$, then $\sum_j\sqrt\alpha/(\kappa_j(\kappa_j+\alpha))$ is nondecreasing in $\alpha$. For smooth $V$ its derivative is, up to a positive factor, an integral of squared Hilbert--Schmidt norms.
+\end{abstract}
+
+\section{Results}
+
+For a real function $V$ on $\R^3$ let $N(V)$ be the largest dimension of a linear space $M\subset C_c^\infty(\R^3)$ such that $\int|\nabla u|^2<\int V|u|^2$ for all $0\ne u\in M$. This is the number of negative eigenvalues of $-\Delta-V$, counted with multiplicity.
+
+\begin{theorem}\label{thm:clr}
+Let $V_+\in L^{3/2}(\R^3)$ and $V_-\in L^1_{\mathrm{loc}}(\R^3)$. Then
+\[
+ N(V)\le C_0\int_{\R^3}V_+^{3/2}\,dx,\qquad C_0=\frac{444925}{1259712\,\pi}=0.112425\ldots
+\]
+The constant $C_0$ can be replaced by $0.1112$.
+\end{theorem}
+
+For $0\le V\in L^{3/2}(\R^3)$ put $K_V=(-\Delta)^{-1/2}V(-\Delta)^{-1/2}$, and let $1/\kappa_1\ge1/\kappa_2\ge\dots>0$ be its positive eigenvalues, counted with multiplicity. So the $\kappa_j$ are the eigenvalues of $-\Delta u=\kappa Vu$.
+
+\begin{theorem}\label{thm:mono}
+Let $0\le V\in L^{3/2}(\R^3)$. The function
+\[
+ P(\alpha)=\sum_j\frac{\sqrt\alpha}{\kappa_j(\kappa_j+\alpha)},\qquad \alpha>0,
+\]
+is nondecreasing, and $P(\alpha)\le\frac1{4\pi}\int V^{3/2}\,dx$ for all $\alpha>0$.
+\end{theorem}
+
+By Weyl's law the upper bound is the limit of $P(\alpha)$ as $\alpha\to\infty$, so it is sharp for every $V$. For $0\le V\in C_c^\infty$ the proof gives, for every $\alpha>0$,
+\begin{equation}\label{eq:main-identity}
+ \alpha^{5/2}P'(\alpha)=2\int_0^\infty\Bigl\lVert\sum_{i=1}^3[\partial_i,G_E]\,\partial_i\,G_E^{1/2}\Bigr\rVert_{\Stwo}^2dE,\qquad G_E=(-\Delta+\alpha V+E)^{-1}.
+\end{equation}
+
+\noindent\emph{Example.} For $V(x)=4/(1+|x|^2)^2$, stereographic projection gives $\kappa=n^2-\frac14$ with multiplicity $n^2$, $n\ge1$. Here $P(\alpha)=\frac{\pi r}{2\sqrt\alpha}\coth(\pi r)$ with $r=\sqrt{\alpha-1/4}$, which increases to $\frac\pi2=\frac1{4\pi}\int V^{3/2}$.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+constant in three dimensions & value & in units of $\Lcl=1/(6\pi^2)$\\
+\midrule
+Lieb 1976 \cite{Lieb} & $0.115622$ & $6.84686$\\
+Theorem \ref{thm:clr}, short certificate (checkable by hand) & $0.112426$ & $6.65758$\\
+Theorem \ref{thm:clr}, long certificate (exact computer check) & $0.111193$ & $6.58458$\\
+lower bound for the best constant (Sobolev) & $0.077997$ & $4.61880$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Theorem \ref{thm:mono} implies Theorem \ref{thm:clr}}\label{sec:cert}
+
+Since $N(V)\le N(V_+)$, assume $V\ge0$. For $g\in L^2$ the function $u=(-\Delta)^{-1/2}g$ satisfies $\int V|u|^2\le\norm V_{3/2}\norm u_6^2\le \mathrm{const}\,\norm V_{3/2}\norm g_2^2$. Hence $K_V=B^*B$ with $B=V^{1/2}(-\Delta)^{-1/2}$ bounded, and $BB^*$ has the kernel $V(x)^{1/2}V(y)^{1/2}/(4\pi|x-y|)$. By the Hardy--Littlewood--Sobolev inequality
+\begin{equation}\label{eq:HS}
+ \sum_j\kappa_j^{-2}=\norm{K_V}_{\Stwo}^2=\iint\frac{V(x)V(y)}{16\pi^2|x-y|^2}\,dx\,dy\le \mathrm{const}\,\norm V_{3/2}^2 .
+\end{equation}
+If $M$ is as in the definition of $N(V)$, then $(-\Delta)^{1/2}M$ has the same dimension, and $\langle g,K_Vg\rangle>\norm g^2$ for its nonzero elements. This gives the Birman--Schwinger bound $N(V)\le\#\{j:\kappa_j<1\}$.
+
+By \eqref{eq:HS} the series for $P$ may be differentiated term by term:
+\[
+ P'(\alpha)=\sum_j\frac{\kappa_j-\alpha}{2\sqrt\alpha\,\kappa_j(\kappa_j+\alpha)^2}.
+\]
+Now let
+\[
+ \Psi(\kappa)=c\,\frac{(\kappa-28)^2}{\kappa(\kappa+4)^2(\kappa+36)^2},\qquad c=\frac{25\cdot37^2}{27^2}=\frac{34225}{729}.
+\]
+Clearly $\Psi\ge0$ on $(0,\infty)$. On $(0,1]$ the numerator decreases and the denominator increases, so $\Psi\ge\Psi(1)=1$ there. Hence $N(V)\le\sum_j\Psi(\kappa_j)$. Multiplying out,
+\[
+ (\kappa+68)(\kappa+4)^2-(\kappa-4)(\kappa+36)^2=8\kappa^2-448\kappa+6272=8(\kappa-28)^2,
+\]
+and $\kappa+68=\frac{13}9(\kappa+36)-\frac49(\kappa-36)$. Therefore
+\[
+ \Psi(\kappa)=\frac c8\left[\frac{13}9\,\frac1{\kappa(\kappa+36)}-\frac49\,\frac{\kappa-36}{\kappa(\kappa+36)^2}-\frac{\kappa-4}{\kappa(\kappa+4)^2}\right],
+\]
+\[
+ \sum_j\Psi(\kappa_j)=\frac c8\Bigl[\tfrac{13}{54}P(36)-\tfrac{16}3P'(36)-4P'(4)\Bigr]\le\frac c8\cdot\frac{13}{54}\cdot\frac1{4\pi}\int V^{3/2}=C_0\int V^{3/2},
+\]
+where the inequality is Theorem \ref{thm:mono}. This proves Theorem \ref{thm:clr} with $C_0$. The constant $0.1112$ is treated in Section \ref{sec:sharp}.
+
+\section{Reduction of Theorem \ref{thm:mono} to smooth \texorpdfstring{$V$}{V}}
+
+Let $0\le V\in L^{3/2}$ and choose $0\le V_n\in C_c^\infty$ with $V_n\to V$ in $L^{3/2}$. Put $W=V_n-V$. Then $K_{V_n}-K_V=K_W$ is compact and $-K_{|W|}\le K_W\le K_{|W|}$. In an orthonormal eigenbasis $(e_k)$ of $K_W$,
+\[
+ \norm{K_W}_{\Stwo}^2=\sum_k\langle e_k,K_We_k\rangle^2\le\sum_k\langle e_k,K_{|W|}e_k\rangle^2\le\norm{K_{|W|}}_{\Stwo}^2\le \mathrm{const}\,\norm{W}_{3/2}^2\to0
+\]
+by \eqref{eq:HS}. For positive Hilbert--Schmidt operators $A,B$ with decreasingly ordered eigenvalues $\mu_j,\nu_j$, von Neumann's inequality $\tr AB\le\sum\mu_j\nu_j$ gives $\sum_j(\mu_j-\nu_j)^2\le\norm{A-B}_{\Stwo}^2$. So the eigenvalues of $K_{V_n}$ converge to those of $K_V$ in $\ell^2$. Since $P(\alpha)=\sum_jp(1/\kappa_j)$ with $p(\mu)=\sqrt\alpha\,\mu^2/(1+\alpha\mu)$ and $0\le p'(\mu)\le2\sqrt\alpha\,\mu$, we get $P_{V_n}(\alpha)\to P_V(\alpha)$ for every $\alpha$. Both statements of Theorem \ref{thm:mono} survive this limit. \textbf{From now on $0\le V\in C_c^\infty(\R^3)$, $V\not\equiv0$.}
+
+\section{Two formulas for smooth \texorpdfstring{$V$}{V}}
+
+Let $T=-\Delta$. For $\alpha,E>0$ let $G_0=(T+E)^{-1}$ and $G=(T+\alpha V+E)^{-1}$. The kernels satisfy
+\begin{equation}\label{eq:kernels}
+ 0\le G(x,y)\le G_0(x,y)=\frac{e^{-\sqrt E|x-y|}}{4\pi|x-y|},\qquad G_0^2(x,y)=\frac{e^{-\sqrt E|x-y|}}{8\pi\sqrt E}.
+\end{equation}
+Hence $G|W|^{1/2}$ and $x_jG|W|^{1/2}$ are in $\Stwo$ for bounded $W$ with compact support, and $GWG$, $x_jGWG$, $GWGx_j$ are in $\Sone$. Put
+\[
+ L(\alpha)=\sum_j\Bigl[\frac\alpha{\kappa_j}-\ln\Bigl(1+\frac\alpha{\kappa_j}\Bigr)\Bigr],\qquad
+ D(\alpha,E)=\tr(G-G_0)+\frac\alpha{8\pi\sqrt E}\int V .
+\]
+Differentiating term by term, $L'(\alpha)=\sum_j\alpha/(\kappa_j(\kappa_j+\alpha))=\sqrt\alpha\,P(\alpha)$.
+
+\begin{lemma}\label{lem:D}
+\begin{enumerate}
+\item[(a)] $D=\alpha^2\tr(G_0VGVG_0)\ge0$. For fixed $\alpha$, $D=O(E^{-1/2})$ as $E\to0$ and $D=O(E^{-3/2})$ as $E\to\infty$. Moreover $D/\alpha^2$ is nonincreasing in $\alpha$, and $D$ is nonincreasing in $E$.
+\item[(b)] $L(\alpha)=\int_0^\infty D(\alpha,E)\,dE$ and $L'(\alpha)=\int_0^\infty\partial_\alpha D(\alpha,E)\,dE$.
+\item[(c)] $L(\alpha)\le\frac{\alpha^{3/2}}{6\pi}\int V^{3/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The resolvent identity used twice gives $G-G_0+\alpha G_0VG_0=\alpha^2G_0VGVG_0$, and $\tr G_0VG_0=\int V(x)G_0^2(x,x)dx=\frac1{8\pi\sqrt E}\int V$. By \eqref{eq:kernels},
+\[
+ D=\alpha^2\iint V(x)G(x,y)V(y)G_0^2(y,x)\,dx\,dy\le\alpha^2\iint V(x)V(y)\frac{e^{-2\sqrt E|x-y|}}{32\pi^2\sqrt E\,|x-y|}\,dx\,dy ,
+\]
+which is $O(E^{-1/2})$, and at most $\mathrm{const}\cdot\norm V_\infty\norm V_1E^{-1/2}\int_0^\infty re^{-2\sqrt Er}dr=O(E^{-3/2})$. The monotonicity statements hold because the nonnegative kernels of $G$ and $G_0^2$ are nonincreasing in $\alpha$ and $E$.
+
+(b) For $E\ge0$ let $Q_E=V^{1/2}(T+E)^{-1}V^{1/2}\in\Stwo$. $Q_0$ has the eigenvalues $1/\kappa_j$. The map $E\mapsto Q_E\in\Stwo$ is continuous on $[0,\infty)$ and tends to $0$ as $E\to\infty$, by dominated convergence for the kernels. For $E>0$ its difference quotients converge in $\Sone$ to $\partial_EQ_E=-V^{1/2}G_0^2V^{1/2}$. Let $\ell(E)=\tr[\alpha Q_E-\ln(1+\alpha Q_E)]=-\ln\det_2(1+\alpha Q_E)$. Then
+\[
+ \ell'(E)=\tr\bigl[\alpha^2Q_E(1+\alpha Q_E)^{-1}\,\partial_EQ_E\bigr]=-\alpha^2\tr\bigl[V^{1/2}GV^{1/2}\cdot V^{1/2}G_0^2V^{1/2}\bigr]=-D(\alpha,E),
+\]
+because $Q_E(1+\alpha Q_E)^{-1}=V^{1/2}GV^{1/2}$. So $L(\alpha)=\ell(0)=\int_0^\infty D\,dE$. Next,
+\[
+ \partial_\alpha D=-\tr(GVG)+\tr(G_0VG_0)=\int V(x)\bigl[G_0^2(x,x)-G^2(x,x)\bigr]dx\ge0,
+\]
+and this is nondecreasing in $\alpha$, because the kernel of $G$ is nonincreasing in $\alpha$. With $q(\alpha)=\int_0^\infty\partial_\alpha D\,dE$, Tonelli's theorem gives $L(\alpha_2)-L(\alpha_1)=\int_{\alpha_1}^{\alpha_2}q$. Since $L'$ is continuous and $q$ is monotone, $q=L'$ everywhere.
+
+(c) Let $\psi(s)=e^{-s}-1+s\ge0$, a convex function, and let $b$ be the Brownian bridge from $0$ to $0$ in time $t$ for the generator $\Delta$. By the Feynman--Kac formula $D(\alpha,E)=\int_0^\infty e^{-tE}h(t)\,dt$ with
+\[
+ \begin{aligned}
+ h(t)&=(4\pi t)^{-3/2}\int dx\;\mathbb E\,\psi\Bigl(\alpha\int_0^tV(x+b_s)\,ds\Bigr)\\
+ &\le(4\pi t)^{-3/2}\int dx\;\mathbb E\,\frac1t\int_0^t\psi\bigl(\alpha tV(x+b_s)\bigr)\,ds=(4\pi t)^{-3/2}\int\psi(\alpha tV(x))\,dx,
+ \end{aligned}
+\]
+where Jensen's inequality was used for the average over $s\in[0,t]$. This is Lieb's argument \cite{Lieb}. Hence
+\[
+ L(\alpha)=\int_0^\infty h(t)\frac{dt}t\le\frac{\alpha^{3/2}}{(4\pi)^{3/2}}\int V^{3/2}dx\int_0^\infty s^{-5/2}\psi(s)\,ds=\frac{\alpha^{3/2}}{8\pi^{3/2}}\cdot\frac{4\sqrt\pi}3\int V^{3/2}dx .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:F}
+Let $C_j=[\partial_j,G]=-\alpha G(\partial_jV)G$ and $F(\alpha,E)=\sum_{j=1}^3\norm{C_j}_{\Stwo}^2$. Then
+\[
+ F=-D+2\alpha\,\partial_\alpha D+2E\,\partial_ED\qquad\text{and}\qquad R(\alpha):=\alpha L'(\alpha)-\tfrac32L(\alpha)=\tfrac12\int_0^\infty F(\alpha,E)\,dE .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Z=G-G_0=-\alpha G_0VG\in\Sone$, with continuous kernel, and $z(x)=Z(x,x)$. Translating $V$ by $h$ replaces $G(x,y)$ by the kernel $G^{(h)}(x,y)=G(x+h,y+h)$ and does not change $G_0$. So
+\[
+ z(x+h)-z(x)=(G^{(h)}-G)(x,x)=-\alpha\int G^{(h)}(x,w)\,[V(w+h)-V(w)]\,G(w,x)\,dw ,
+\]
+and therefore $\partial_jz(x)=-\alpha(G(\partial_jV)G)(x,x)=C_j(x,x)$. Everything decays exponentially, and integration by parts gives, for each $j$ (no sum),
+\begin{equation}\label{eq:xC}
+ \tr(x_jC_j)=\int x_j\,\partial_jz\,dx=-\tr Z .
+\end{equation}
+On the other hand $[x_j,T]=2\partial_j$, so $[x_j,G]=-2G\partial_jG$ and $x_jG=Gx_j-2G\partial_jG$. Thus
+\[
+ -\tr(x_jC_j)=\alpha\tr(x_jG(\partial_jV)G)=\alpha\tr(Gx_j(\partial_jV)G)+2\tr(G\partial_jC_j).
+\]
+Here $\tr(G\partial_jC_j)=\tr(\partial_jGC_j)-\tr C_j^2$. Transposition, with $G^T=G$, $C_j^T=C_j$, $\partial_j^T=-\partial_j$, gives $\tr(\partial_jGC_j)=-\tr(C_jG\partial_j)=-\tr(G\partial_jC_j)$. So $2\tr(G\partial_jC_j)=-\tr C_j^2$. Summing over $j$ and using \eqref{eq:xC},
+\begin{equation}\label{eq:virial1}
+ 3\tr Z=\alpha\tr\bigl(G\,(x\cdot\nabla V)\,G\bigr)-F .
+\end{equation}
+Next let $V_s(x)=s^2V(sx)$. Dilation shows that $\tr Z$ for $(V_s,\alpha,s^2E)$ equals $s^{-2}\tr Z$ for $(V,\alpha,E)$. Differentiate at $s=1$, where $\partial_sV_s=2V+x\cdot\nabla V$, and use $\alpha\partial_\alpha\tr Z=-\alpha\tr(GVG)$:
+\[
+ 2\alpha\,\partial_\alpha\tr Z-\alpha\tr\bigl(G(x\cdot\nabla V)G\bigr)+2E\,\partial_E\tr Z=-2\tr Z .
+\]
+With \eqref{eq:virial1} this is $F=(-1+2\alpha\partial_\alpha+2E\partial_E)\tr Z$. The operator $-1+2\alpha\partial_\alpha+2E\partial_E$ annihilates $\alpha E^{-1/2}$, so $\tr Z$ may be replaced by $D$. Now integrate over $E\in(0,\infty)$. By Lemma \ref{lem:D}(a), $ED\to0$ at both ends, so $\int E\,\partial_ED\,dE=-\int D\,dE$, and Lemma \ref{lem:D}(b) gives $\int F\,dE=2\alpha L'-3L$.
+\end{proof}
+
+\section{The commutator identity}
+
+In this section $E>0$, $U=\alpha V+E$, $\lambda>0$ and $G=(T+\lambda U)^{-1}$, $C_i=[\partial_i,G]=-\lambda G(\partial_iU)G$. Repeated indices are summed from $1$ to $3$.
+
+\begin{lemma}\label{lem:comm}
+The function $f(\lambda)=\sum_i\norm{C_i}_{\Stwo}^2=\tr C_iC_i$ is differentiable and
+\[
+ \lambda\frac d{d\lambda}\bigl(\lambda f(\lambda)\bigr)=4\lambda\,\bigl\lVert C_i\partial_iG^{1/2}\bigr\rVert_{\Stwo}^2 .
+\]
+\end{lemma}
+
+\paragraph{Rules.} $U$ is smooth with bounded derivatives and $U\ge E>0$, so $G$ maps the Schwartz space $\Sch$ to itself, and all algebra is done with operators on $\Sch$. $G$ and $C_i$ are real and symmetric. Consider words in the letters $\partial_i,G,C_i$.
+
+\smallskip\noindent\emph{(W) A word with at least two $C$'s and at most two $\partial$'s is trace class.} Write two of the $C$'s as $-\lambda(G|\partial_iU|^{1/2})(\sgn(\partial_iU)|\partial_iU|^{1/2}G)$. This cuts the word into a left, a middle and a right block. Every $\partial$ in a block is next to a resolvent that absorbs it, since $\partial_iG$, $G\partial_i$, $\partial_iG\partial_j$, $\partial_i\partial_jG$ are bounded. A left or right block is in $\Stwo$ if it contains no $\partial$, and bounded otherwise. The middle block is in $\Sone$ if it contains no $\partial$, and in $\Stwo$ otherwise. With at most two $\partial$'s, either the middle block is in $\Sone$, or it is in $\Stwo$ and at least one outer block is in $\Stwo$. In both cases the product is in $\Sone$.
+
+\smallskip\noindent\emph{(T) Traces of such words are invariant under cyclic permutation, and reversing a word multiplies its trace by $(-1)^{\#\partial}$.} For a letter $G$ or $C_i$ this is the usual cyclicity. For a letter $\partial_i$ and trace class $W$, $\partial_iW$, $W\partial_i$, replace $\partial_i$ by the bounded operator $\partial_i(1-\eta\Delta)^{-1}$ and let $\eta\to0$. The second statement is transposition. In the same way, with $x_k(1+\eta|x|^2)^{-1}$ in place of $x_k$, we have $\tr[x_k,W]=0$ if $W$, $x_kW$ and $Wx_k$ are trace class. This holds for $W=C_i\partial_jC_l$, because $x_kC_i,C_lx_k\in\Sone$ and $\partial_jC_l,C_i\partial_j$ are bounded.
+
+\smallskip\noindent\emph{(C) Commutators.} $[\partial_j,C_i]=[\partial_j,[\partial_i,G]]$ is symmetric in $i,j$. Together with $[x_j,T]=2\partial_j$ this gives
+\begin{align}
+ C_i\partial_j-C_j\partial_i&=\partial_jC_i-\partial_iC_j, \label{eq:curl}\\
+ [x_j,G]=-2G\partial_jG,\qquad [x_j,C_i]&=-2(C_i\partial_jG+G\partial_jC_i),\qquad[x_j,\partial_i]=-\delta_{ij}.\label{eq:x}
+\end{align}
+
+\begin{proof}[Proof of Lemma \ref{lem:comm}]
+Let
+\[
+ a=\tr C_iC_i\partial_j\partial_jG,\qquad s=\tr C_i\partial_iG\partial_jC_j,\qquad t=\tr C_jC_jC_i\partial_i .
+\]
+Since $(C_i\partial_i)^*=-\partial_iC_i$, we have $s=-\norm{C_i\partial_iG^{1/2}}_{\Stwo}^2$.
+
+\emph{Step 1: $a=s-\frac14f$.} Reversal gives $\tr C_iC_i\partial_jC_j=-t$ and $\tr C_jC_i\partial_jC_i=0$. With $G\partial_j=\partial_jG-C_j$ it follows that
+\begin{align}
+ u&:=\tr C_iC_i\partial_jG\partial_j=a-\tr C_iC_i\partial_jC_j=a+t, \label{eq:1}\\
+ w&:=\tr C_jC_i\partial_i\partial_jG=\tr C_jC_i\partial_iG\partial_j+\tr C_jC_i\partial_iC_j=s+t, \label{eq:2}\\
+ v&:=\tr C_jC_i\partial_jG\partial_i=w-\tr C_jC_i\partial_jC_i=s+t. \label{eq:3}
+\end{align}
+By \eqref{eq:curl} the two expressions
+\[
+ H_{ij}=\partial_iC_j-\partial_jC_i=C_j\partial_i-C_i\partial_j
+\]
+agree, and $H_{ij}^T=-H_{ij}$. We compute the vanishing trace $\tr[x_j,C_iH_{ij}]=\tr[x_j,C_i]H_{ij}+\tr C_i[x_j,H_{ij}]$. By \eqref{eq:x}, reversal and the first form of $H_{ij}$,
+\[
+ \tr[x_j,C_i]H_{ij}=-2\tr(C_i\partial_jG+G\partial_jC_i)H_{ij}=-4\tr C_i\partial_jGH_{ij}=-4(v-u)=-4(s-a).
+\]
+By \eqref{eq:x} and the first form of $H_{ij}$ again, with $\delta_{jj}=3$,
+\[
+ [x_j,H_{ij}]=2C_i-2H_{ij}\partial_jG-2\partial_iG\partial_jC_j+2\partial_jG\partial_jC_i .
+\]
+The second form of $H_{ij}$ gives $\tr C_iH_{ij}\partial_jG=w-a$. Hence
+\[
+ \tr C_i[x_j,H_{ij}]=2f-2(w-a)-2s+2u=2f-4(s-a).
+\]
+The sum of the two parts is zero, so $8(s-a)=2f$.
+
+\emph{Step 2: the derivative.} The map $\lambda\mapsto C_i$ is real analytic with values in $\Sone$. We have $\lambda\frac{dG}{d\lambda}=-G(\lambda U)G=-G(G^{-1}-T)G=-G-G\partial_j\partial_jG$. Hence $\lambda\frac{dC_i}{d\lambda}=-C_i-C_i\partial_j\partial_jG-G\partial_j\partial_jC_i$, and
+\[
+ \lambda f'=2\tr\Bigl(C_i\,\lambda\frac{dC_i}{d\lambda}\Bigr)=-2f-4a .
+\]
+Therefore $\lambda(\lambda f)'=\lambda(f+\lambda f')=\lambda(-f-4a)=-4\lambda s$ by Step 1.
+\end{proof}
+
+\begin{remark}
+In dimension $d$ the same computation, with $\delta_{jj}=d$, gives $8(s-a)=(d-1)f$ and $\lambda(\lambda f)'=4\lambda\norm{C_i\partial_iG^{1/2}}_{\Stwo}^2+\frac{d-3}2\lambda f$ whenever the traces exist. So $d=3$ is exactly the case in which a single square remains. The identity was found by a computer search for sums of squares among traces of words in $\partial_i$, $G$ and the derivatives of $V$, and then proved by hand.
+\end{remark}
+
+\section{Proof of Theorem \ref{thm:mono}}
+
+\emph{Monotonicity.} Fix $\alpha>0$. For $\lambda>0$, Lemma \ref{lem:F} at $\lambda\alpha$ and the substitution $E\to\lambda E$ give
+\[
+ R(\lambda\alpha)=\frac12\int_0^\infty\lambda F(\lambda\alpha,\lambda E)\,dE=\frac12\int_0^\infty\lambda f_E(\lambda)\,dE ,
+\]
+where $f_E$ is the function of Lemma \ref{lem:comm} for $U=\alpha V+E$. By that lemma $\lambda f_E(\lambda)$ is nondecreasing in $\lambda$ for every $E>0$. So $R$ is nondecreasing. Since $L'=\sqrt\alpha P$,
+\[
+ R'(\alpha)=\alpha L''(\alpha)-\tfrac12L'(\alpha)=\alpha^{3/2}P'(\alpha),
+\]
+and hence $P'\ge0$.
+
+\emph{The formula \eqref{eq:main-identity}.} By Lemma \ref{lem:D}, $0\le\alpha\partial_\alpha D\le2D$ and $\partial_ED\le0$, so $0\le F\le3D$ by Lemma \ref{lem:F}. For $\frac12\le\lambda\le2$ this gives $f_E(\lambda)\le3D(2\alpha,E/2)$, which is integrable in $E$. Also $\norm{C_i\partial_iG^{1/2}}_{\Stwo}^2\le f_E$, because $\norm{\nabla G^{1/2}}\le1$. So we may differentiate under the integral at $\lambda=1$, and Lemma \ref{lem:comm} gives $\alpha R'(\alpha)=2\int_0^\infty\norm{C_i\partial_iG^{1/2}}_{\Stwo}^2dE$. The left side is $\alpha^{5/2}P'(\alpha)$.
+
+\emph{Upper bound.} Let $0<\alpha_0<\alpha$. By monotonicity and Lemma \ref{lem:D}(c),
+\[
+ \tfrac23P(\alpha_0)\bigl(\alpha^{3/2}-\alpha_0^{3/2}\bigr)\le\int_{\alpha_0}^\alpha\sqrt s\,P(s)\,ds\le L(\alpha)\le\frac{\alpha^{3/2}}{6\pi}\int V^{3/2}.
+\]
+Divide by $\alpha^{3/2}$ and let $\alpha\to\infty$: $P(\alpha_0)\le\frac1{4\pi}\int V^{3/2}$.\qed
+
+\section{The constant \texorpdfstring{$0.1112$}{0.1112}}\label{sec:sharp}
+
+\begin{proposition}
+Let $B,M,a_k>0$, $b_k\ge0$ and
+\[
+ g(\kappa)=\frac B{\kappa+M}+\sum_kb_k\frac{a_k-\kappa}{(\kappa+a_k)^2}.
+\]
+If $g(\kappa)\ge\kappa$ on $(0,1]$ and $g(\kappa)\ge0$ on $[1,\infty)$, then $N(V)\le\frac B{4\pi\sqrt M}\int V_+^{3/2}$.
+\end{proposition}
+
+\begin{proof}
+As in Section \ref{sec:cert}, $N(V)\le\sum_jg(\kappa_j)/\kappa_j=\frac B{\sqrt M}P(M)-\sum_k2b_k\sqrt{a_k}\,P'(a_k)\le\frac B{\sqrt M}P(M)$.
+\end{proof}
+
+\noindent Take $M=10^4$, $B=139.7290889$ and
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$a_k$ & $4.38$ & $76$ & $515$ & $2300$ & $6500$ & $10000$\\
+$b_k$ & $6.3292795$ & $13.3732819$ & $26.7644257$ & $43.3895994$ & $42.2107787$ & $7.6596867$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are exact decimals. Each summand of $g$ decreases on $[0,1]$, because $\frac d{d\kappa}\frac{a-\kappa}{(\kappa+a)^2}=\frac{\kappa-3a}{(\kappa+a)^3}$, and $g(1)=1.0000099\ldots$. So $g(\kappa)\ge\kappa$ on $(0,1]$. For the second condition let $Q(\kappa)=g(\kappa)\prod_k(\kappa+a_k)^2$, a polynomial of degree $11$. For consecutive numbers $l<h$ in the list $0,\ 24.171,\ 215.83,\ 1259,\ 7700,\ 108000$, all coefficients of $(1+\tau)^{11}Q\bigl(\frac{l+h\tau}{1+\tau}\bigr)$ in $\tau$ are positive, and so are those of $Q(108000+\tau)$. Hence $g>0$ on $[0,\infty)$. The script \texttt{verify.py} checks this in exact rational arithmetic, and once more with Sturm sequences. The constant is $\frac{139.7290889}{400\pi}=0.111193<0.1112$. Numerically, no certificate of this form gives less than about $0.11118$, so a real improvement beyond this value needs more than Theorem \ref{thm:mono}.
+
+\begin{thebibliography}{9}
+\bibitem{Lieb} E. H. Lieb, Bounds on the eigenvalues of the Laplace and Schr\"odinger operators, \emph{Bull. Amer. Math. Soc.} \textbf{82} (1976), 751--753.
+\end{thebibliography}
+
+\end{document}
