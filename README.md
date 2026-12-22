@@ -103,15 +103,15 @@ python3 -B work/search/exact_identity.py
 
 ```text
 work/
-├── proof.pdf, proof.tex      the full proof, in 25 numbered steps
-├── verify.py                 exact checks and numerical tests
-├── lean/                     Lean 4 formalization of Theorem 1
-│   ├── BeatLieb/Theorem1.lean   the statement, start here
-│   ├── TRUST_REPORT.md       what is checked, step by step
-│   ├── NOTES.md              guide to the Lean files
-│   └── check.sh              the complete check
-├── search/                   how the proof was found (not needed to check it)
-└── conjecture/               notes on a stronger inequality (not used by the proof)
+├── proof.pdf, proof.tex        the full proof, in 25 numbered steps
+├── verify.py                   exact checks and numerical tests
+├── lean/                       Lean 4 formalization of Theorem 1
+│   ├── BeatLieb/Theorem1.lean  the statement, start here
+│   ├── TRUST_REPORT.md         what is checked, step by step
+│   ├── NOTES.md                guide to the Lean files
+│   └── check.sh                the complete check
+├── search/                     how the proof was found (not needed to check it)
+└── conjecture/                 notes on a stronger inequality (not used by the proof)
 ```
 
 ## Limits and an open question
