@@ -21,9 +21,9 @@ The best published constant is still the one Lieb found in 1976, as far as a lit
 
 Here $L_{\mathrm{cl}}=1/(6\pi^2)$ is the semiclassical constant.
 
-**Read the proof: [proof.pdf](work/proof.pdf)** (6 pages, [LaTeX source](work/proof.tex)).
+**Read the proof: [proof.pdf](work/proof.pdf)** (10 pages, [LaTeX source](work/proof.tex)). It has 25 numbered steps, each marked as proved there or checked by exact computation. Besides textbook analysis it uses five facts from the literature, listed in Section 2, and Section 9 shows what rests on what.
 
-> **Status (22 December 2026).** The proof is complete and written out, but no human expert has checked it yet. A separate AI review of a draft found no gap.
+> **Status (22 December 2026).** The proof is complete and written out, but no human expert has checked it yet. Two separate AI reviews found no error in either bound. The second one found missing details and two statements worded too broadly, which are now fixed.
 
 ## The idea
 
@@ -56,12 +56,12 @@ is at least 1 on $(0,1]$ and never negative, so $N(V)\le\sum_j\Psi(\kappa_j)$. T
 
 | Part of the proof | Proof by hand | Exact computer check | Numerical test |
 | :--- | :---: | :---: | :---: |
-| Short certificate | yes | yes | |
-| Long certificate | | yes, by two methods | |
-| Algebra of the commutator identity (Lemma 3) | yes | yes, in two different algebras | yes |
-| Trace formulas in $\alpha$ and $E$ (Lemma 2) | yes | | yes |
-| Monotonicity and upper bound (Theorem 2) | yes | | yes |
-| Analysis: trace-class rules, limits in $E$, Lemma 1, general $V\in L^{3/2}$ | yes | | |
+| Short certificate (Step 5) | yes | yes | |
+| Long certificate (Step 25) | | yes, by two methods | |
+| Algebra of the commutator identity (Lemma 3, Steps 19–20) | yes | yes, in two different algebras | yes |
+| Trace formulas in $\alpha$ and $E$ (Lemma 2, Steps 12–15) | yes | | yes |
+| Monotonicity and upper bound (Theorem 2, Steps 21–23) | yes | | yes |
+| Analysis: trace-class rules, limits in $E$, Lemma 1, general $V\in L^{3/2}$ (Steps 1–4, 6–11, 16–18) | yes | | |
 
 The numerical tests use floating point and a few explicit potentials. They are sanity checks and not part of the proof. The analysis in the last row rests on the written proof alone, so it needs a careful reader most, together with Lemmas 2 and 3.
 
@@ -85,17 +85,18 @@ Each takes a few seconds. `verify.py` ends with `all checks passed`, and `exact_
 work/
 ├── proof.pdf, proof.tex      the full proof
 ├── verify.py                 exact checks and numerical tests
-└── search/                   how the proof was found (not needed to check it)
-    ├── words.py, solve.py    search for sum-of-squares identities
-    ├── exact_identity.py     exact check of the identity that was found
-    ├── graph_search.py       smaller search, without derivatives of V
-    └── best_constant.py      linear program for the best constant from Theorem 2
+├── search/                   how the proof was found (not needed to check it)
+│   ├── words.py, solve.py    search for sum-of-squares identities
+│   ├── exact_identity.py     exact check of the identity that was found
+│   ├── graph_search.py       smaller search, without derivatives of V
+│   └── best_constant.py      linear program for the best constant from Theorem 2
+└── conjecture/               notes and tests for a stronger inequality (not used by the proof)
 ```
 
 ## Limits and an open question
 
 - **This method is nearly used up.** Numerically, Theorem 2 alone cannot give less than about $6.584 L_{\mathrm{cl}}$.
-- **A stronger inequality would give more.** Write $L(\alpha)=\sum_j\bigl[\alpha/\kappa_j-\ln(1+\alpha/\kappa_j)\bigr]$ and $R=\alpha L'-\frac32L$. Theorem 2 says that $R'\ge0$. The conjecture is $\alpha R'\ge\frac12R$, which would lower the bound to about $6.02 L_{\mathrm{cl}}$. A numerical search over 780 radial potentials found no counterexample, but there is no proof.
+- **A stronger inequality would give more.** Write $L(\alpha)=\sum_j\bigl[\alpha/\kappa_j-\ln(1+\alpha/\kappa_j)\bigr]$ and $R=\alpha L'-\frac32L$. Theorem 2 says that $R'\ge0$. The conjecture is $\alpha R'\ge\frac12R$, which would lower the bound to about $6.02 L_{\mathrm{cl}}$. A numerical search over 780 radial potentials found no counterexample, but there is no proof. See the [notes](work/conjecture/notes.md).
 
 ## References
 

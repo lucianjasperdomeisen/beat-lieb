@@ -1,7 +1,7 @@
 """Checks for proof.tex.   python -B verify.py          (under a minute)
 
-exact    : both certificates of the CLR constant (the long one twice: positive coefficients, Sturm sequences);
-           the algebra of Lemma 3, with the dimension d as a symbol
+exact    : both certificates of the CLR constant, Steps 5 and 25 (the long one twice: positive coefficients, Sturm sequences);
+           the algebra of Lemma 3, Steps 19 and 20, with the dimension d as a symbol
 numerical: Lemma 3 (commutator identity), Lemma 2 (R = 1/2 int F dE) and Theorem 2 (P nondecreasing, below I/4pi)
            for V = exp(-|x|^2), without perturbation theory, by partial waves; the closed form of P for the sphere potential.
            The numerical part is a sanity check, not part of the proof.
