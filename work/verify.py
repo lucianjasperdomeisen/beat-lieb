@@ -12,7 +12,7 @@ from numpy.polynomial import legendre as Lg
 
 Q = sp.Rational
 k = sp.symbols("kappa", positive=True)
-LIEB = 0.1156219174140979          # Lieb's constant, recomputed: (1/(6 pi^2)) * min_a (3/2) sqrt(pi/a) e^a
+LIEB = 0.1156219174140979          # Lieb's constant, recomputed: (1/(6 pi^2)) * min_a sqrt(pi/a) / (e^-a - a E_1(a))
 
 
 # ---------------------------------------------------------------- exact part

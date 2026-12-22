@@ -1,0 +1,15 @@
+name = "BeatLieb"
+defaultTargets = ["BeatLieb"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "BeatLieb"
+allowNonModules = true  # no warnings about Mathlib's newer file format

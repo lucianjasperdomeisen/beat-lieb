@@ -14,3 +14,6 @@ __pycache__/
 *.fdb_latexmk
 *.synctex.gz
 *.toc
+
+# Lean build output and downloaded packages
+.lake/
