@@ -8,7 +8,7 @@ ROOT=$BASE/check
 export PATH="$HOME/.elan/bin:$PATH"
 
 echo "1. Is proof.tex still the version that was formalized?"
-WANT=5620626ba75154a4328ba8d4c0018b9aa89f9c7f1a47e8d7e13b14c1b02b24d9
+WANT=c760a15ef9d8e24f91b0ea4ea16267d7d34a56be7d6c955ff985e2876a27b8bf
 HAVE=$(shasum -a 256 "$SRC/../proof.tex" | cut -d' ' -f1)
 if [[ $HAVE == $WANT ]]; then echo "   yes"
 else echo "   NO, it has changed. The Lean proof is still checked below. Compare the statements by eye."; fi
@@ -17,7 +17,7 @@ echo "2. Fresh copy of the sources, old results deleted"
 mkdir -p $ROOT/.lake
 rm -rf $ROOT/BeatLieb $ROOT/.lake/build
 cp -R "$SRC/BeatLieb" $ROOT/
-cp "$SRC"/{BeatLieb.lean,Audit.lean,lakefile.toml,lean-toolchain,lake-manifest.json} $ROOT/
+cp "$SRC"/{BeatLieb.lean,Challenge.lean,Solution.lean,Audit.lean,lakefile.toml,lean-toolchain,lake-manifest.json} $ROOT/
 cd $ROOT
 
 echo "3. Unfinished proofs or tricks in the sources"
@@ -35,7 +35,7 @@ if [[ ! -e .lake/packages/mathlib ]]; then
 fi
 
 echo "4. Compiling every file (about 1 minute)"
-LEAN_NUM_THREADS=3 lake build 2>&1 | tail -400 > build.log || { grep -A8 "error" build.log | head -60; echo "BUILD FAILED"; exit 1; }
+LEAN_NUM_THREADS=3 lake build BeatLieb Challenge Solution 2>&1 | tail -400 > build.log || { grep -A8 "error" build.log | head -60; echo "BUILD FAILED"; exit 1; }
 tail -1 build.log
 
 echo "5. The statement and the axioms behind it"

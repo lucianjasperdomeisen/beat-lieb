@@ -1,4 +1,6 @@
-import BeatLieb.Main
+module
+
+public import BeatLieb.Main
 
 /-!
 # Theorem 1 of `proof.tex`, word for word
@@ -11,6 +13,8 @@ The statements below use only notions of Mathlib and the two definitions `Admiss
 * `MemLp f p`: `f` is measurable and `∫|f|^p < ∞`. `LocallyIntegrable f`: `f ∈ L¹_loc`.
 * `max (V x) 0` is `V₊(x)`, `max (-V x) 0` is `V₋(x)`.
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

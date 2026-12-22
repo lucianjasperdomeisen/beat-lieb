@@ -1,10 +1,14 @@
-import BeatLieb.Green
-import BeatLieb.Smooth
-import BeatLieb.OpData
+module
+
+public import BeatLieb.Green
+public import BeatLieb.Smooth
+public import BeatLieb.OpData
 
 /-!
 # The operators on `L²(ℝ³)` satisfy all the rules used in the abstract part
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

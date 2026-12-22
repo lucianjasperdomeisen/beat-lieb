@@ -1,8 +1,13 @@
-import Mathlib.Analysis.Fourier.LpSpace
+module
+
+public import Mathlib.Analysis.Fourier.LpSpace
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 /-!
 # Multiplication operators on `L²(ℝ³; ℂ)`
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

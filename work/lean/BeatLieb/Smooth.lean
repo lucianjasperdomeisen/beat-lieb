@@ -1,10 +1,14 @@
-import BeatLieb.FreeOps
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+module
+
+public import BeatLieb.FreeOps
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
 /-!
 # Test functions on `ℝ³` and their partial derivatives
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

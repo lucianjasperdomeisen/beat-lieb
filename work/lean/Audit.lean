@@ -1,4 +1,8 @@
-import BeatLieb
+module
+
+public import BeatLieb
+meta import Lean.Elab.Command
+meta import Lean.Util.CollectAxioms
 
 /-! Prints the main statement and the axioms behind it. Run by `check.sh`. -/
 

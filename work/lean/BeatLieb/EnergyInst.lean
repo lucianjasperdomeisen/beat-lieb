@@ -1,13 +1,17 @@
-import BeatLieb.Concrete
-import BeatLieb.OpEnergy
-import BeatLieb.OpLemma2
-import BeatLieb.OpLemma3
-import BeatLieb.Spectral
-import BeatLieb.Monotone
+module
+
+public import BeatLieb.Concrete
+public import BeatLieb.OpEnergy
+public import BeatLieb.OpLemma2
+public import BeatLieb.OpLemma3
+public import BeatLieb.Spectral
+public import BeatLieb.Monotone
 
 /-!
 # `S₀(a)/√a` is nondecreasing for actual Schrödinger operators (Step 21)
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

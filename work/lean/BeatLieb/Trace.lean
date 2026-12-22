@@ -1,11 +1,13 @@
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Star
+module
+
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Star
 
 /-!
 # Hilbert–Schmidt operators, trace class operators and the trace
@@ -19,6 +21,8 @@ here from scratch, for bounded operators on a complex Hilbert space `H`.
   `∑ᵢ ⟪bᵢ, W bᵢ⟫` (in any Hilbert basis). Outside `TC H` its value has no meaning. All rules
   below other than linearity have the hypothesis `W ∈ TC H`.
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

@@ -1,11 +1,15 @@
-import BeatLieb.Modul
-import BeatLieb.Trace
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.MeasureTheory.Measure.SeparableMeasure
+module
+
+public import BeatLieb.Modul
+public import BeatLieb.Trace
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
 
 /-!
 # Operators given by a kernel `x ↦ k x ∈ L²`, and their Hilbert–Schmidt norm
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

@@ -1,5 +1,7 @@
-import BeatLieb.OpDeriv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import BeatLieb.OpDeriv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-!
 # Lemma 3 of `proof.tex` (Step 20)
@@ -7,6 +9,8 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 Along the ray `t ↦ (tα, tE)` the function `t f(tα, tE)` has the derivative
 `-4 ∑ Tr Cᵢ∂ᵢ G ∂ⱼCⱼ = 4 Tr (X G X*) ≥ 0`, `X = ∑ᵢ Cᵢ∂ᵢ`.
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

@@ -1,8 +1,13 @@
-import BeatLieb.OpLemma3
+module
+
+public import BeatLieb.OpLemma3
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-!
 # The operator `N = G - G₀ + αG₀VG₀` and `D = Tr N`
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

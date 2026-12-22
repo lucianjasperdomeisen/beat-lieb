@@ -1,10 +1,14 @@
-import BeatLieb.OpLemma2
+module
+
+public import BeatLieb.OpLemma2
 
 /-!
 # The energy functions
 
 `D' = ∂D/∂α = Tr(G₀VG₀) - Tr(GVG)` and `S(α,E) = α Tr(G₀VGV)`, with `∂S/∂E = -D'`.
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

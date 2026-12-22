@@ -1,9 +1,13 @@
-import BeatLieb.Kernel
-import BeatLieb.Radial
+module
+
+public import BeatLieb.Kernel
+public import BeatLieb.Radial
 
 /-!
 # Green's function `g_{E,x}` of `-Δ+E` as an element of `L²`
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

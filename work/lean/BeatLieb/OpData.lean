@@ -1,7 +1,9 @@
-import BeatLieb.Lemma3
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.InnerProductSpace.StarOrder
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+module
+
+public import BeatLieb.Lemma3
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.StarOrder
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
 
 /-!
 # The resolvent, built from the free operators
@@ -13,6 +15,8 @@ import Mathlib.Analysis.InnerProductSpace.LaxMilgram
 From them the full resolvent `G(α,E) = (T + αV + E)⁻¹` is constructed and all relations of
 `ResAlg` are proved.
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

@@ -1,12 +1,16 @@
-import BeatLieb.OpMod
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Complex.RealDeriv
+module
+
+public import BeatLieb.OpMod
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Complex.RealDeriv
 
 /-!
 # Differentiating the resolvent in the coupling and the energy
 
 `Curve a e a' e' t₀` is a differentiable curve `t ↦ (a t, e t)` of couplings and energies.
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

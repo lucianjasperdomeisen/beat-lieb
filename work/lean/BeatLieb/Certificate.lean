@@ -1,9 +1,11 @@
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.IntervalCases
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.IntervalCases
 
 /-!
 # The two certificates (Sections 3 and 8 of `proof.tex`)
@@ -11,6 +13,8 @@ import Mathlib.Tactic.IntervalCases
 Everything in this file is elementary algebra with exact rational numbers.
 The variable `k` is the paper's `κ`.
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

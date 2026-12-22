@@ -1,5 +1,7 @@
-import BeatLieb.OpEnergy
-import Mathlib.Analysis.InnerProductSpace.Spectrum
+module
+
+public import BeatLieb.OpEnergy
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
 
 /-!
 # Eigenvalues of the Birman–Schwinger operator
@@ -7,6 +9,8 @@ import Mathlib.Analysis.InnerProductSpace.Spectrum
 A Hilbert–Schmidt operator is compact. So the self-adjoint operator `Q_E = φ(T+E)⁻¹φ` has an
 orthonormal eigenbasis with eigenvalues `μⱼ ≥ 0`, and `S(α,E) = ∑ⱼ αμⱼ²/(1+αμⱼ)`.
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

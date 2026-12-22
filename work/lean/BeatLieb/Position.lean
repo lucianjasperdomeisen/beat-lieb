@@ -1,8 +1,12 @@
-import BeatLieb.Green
+module
+
+public import BeatLieb.Green
 
 /-!
 # `‖(yⱼ-xⱼ) g_{E,x}‖ ≤ ‖g_{E,x}‖/√E`, and the commutator error for a Lipschitz potential
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

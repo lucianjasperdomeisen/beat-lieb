@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # A strict inequality on a finite-dimensional space survives small changes
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

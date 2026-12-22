@@ -109,6 +109,8 @@ work/
 ├── verify.py                   exact checks and numerical tests
 ├── lean/                       Lean 4 formalization of Theorem 1
 │   ├── BeatLieb/Theorem1.lean  the statement, start here
+│   ├── Challenge.lean          the statement alone, without the proof
+│   ├── formalization.yaml      sources, tools used and what is not covered
 │   ├── TRUST_REPORT.md         what is checked, step by step
 │   ├── NOTES.md                guide to the Lean files
 │   └── check.sh                the complete check
@@ -129,4 +131,4 @@ work/
 
 ---
 
-© 2026 Lucian Jasper Domeisen. All rights reserved.
+© 2026 Lucian Jasper Domeisen. Licensed under the [Apache License 2.0](LICENSE).

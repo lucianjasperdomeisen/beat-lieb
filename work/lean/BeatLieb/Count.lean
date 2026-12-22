@@ -1,9 +1,13 @@
-import BeatLieb.Spectral
-import BeatLieb.EnergyInst
+module
+
+public import BeatLieb.Spectral
+public import BeatLieb.EnergyInst
 
 /-!
 # Counting eigenvalues with a certificate (Steps 3, 5 and 24, at positive energy)
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

@@ -1,10 +1,14 @@
-import BeatLieb.Fourier
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Calculus.Deriv.Mul
+module
+
+public import BeatLieb.Fourier
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
 # The free resolvent `G₀(E) = (-Δ+E)⁻¹`, `∂ⱼG₀(E)`, and their laws
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

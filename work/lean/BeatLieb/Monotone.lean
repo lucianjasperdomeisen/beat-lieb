@@ -1,9 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-!
 # From Lemmas 2 and 3 to monotonicity (Step 21)
@@ -12,6 +14,8 @@ Only calculus. `D(a,e)`, `D'(a,e) = ∂D/∂a`, `S(a,e)` with `∂S/∂e = -D'`,
 coupling `a > 0` and the energy `e > 0`. The result: `S₀(a)/√a` is nondecreasing, where
 `S₀(a) = lim_{e→0} S(a,e)`.
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

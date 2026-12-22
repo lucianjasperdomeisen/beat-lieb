@@ -1,10 +1,14 @@
-import BeatLieb.Count
-import BeatLieb.Birman
-import BeatLieb.Upper
+module
+
+public import BeatLieb.Count
+public import BeatLieb.Birman
+public import BeatLieb.Upper
 
 /-!
 # The bound for `V = φ²`, `φ ∈ C_c^∞`, and spaces of Schwartz functions (Steps 3, 5 and 24)
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

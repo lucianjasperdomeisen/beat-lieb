@@ -1,6 +1,8 @@
-import BeatLieb.Theorem1
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+module
+
+public import BeatLieb.Theorem1
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 /-!
 # Tests of the statement of Theorem 1
@@ -8,6 +10,8 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 They are not part of the proof. They guard against a statement that is empty or wrongly normalised:
 there are potentials with `N(V) ≥ 1`, a ball has the volume `4πr³/3`, and `|∇u|² = ∑ⱼ (∂ⱼu)²`.
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

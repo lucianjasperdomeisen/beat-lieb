@@ -1,8 +1,12 @@
-import BeatLieb.FreeOps
+module
+
+public import BeatLieb.FreeOps
 
 /-!
 # Modulations `e^{2πi⟨a,x⟩}` and their action on Fourier multipliers
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

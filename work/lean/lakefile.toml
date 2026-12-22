@@ -12,4 +12,9 @@ relaxedAutoImplicit = false
 
 [[lean_lib]]
 name = "BeatLieb"
-allowNonModules = true  # no warnings about Mathlib's newer file format
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

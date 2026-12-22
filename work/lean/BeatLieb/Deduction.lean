@@ -1,9 +1,11 @@
-import BeatLieb.CertificateLong
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.PSeries
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import BeatLieb.CertificateLong
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Algebra.BigOperators.Field
 
 /-!
 # Theorem 2 implies the bound of Theorem 1 (Sections 3 and 8 of `proof.tex`)
@@ -11,6 +13,8 @@ import Mathlib.Algebra.BigOperators.Field
 Here `κ : ι → ℝ` is an arbitrary family of positive numbers with `∑ κ_j⁻² < ∞`. No operator occurs.
 The two statements of Theorem 2 (monotonicity and upper bound of `P`) are hypotheses.
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

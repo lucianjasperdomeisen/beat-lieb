@@ -1,6 +1,8 @@
-import BeatLieb.OpData
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.CStarAlgebra.Basic
+module
+
+public import BeatLieb.OpData
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.CStarAlgebra.Basic
 
 /-!
 # Modulations and the vanishing traces (T3)
@@ -8,6 +10,8 @@ import Mathlib.Analysis.CStarAlgebra.Basic
 Conjugation with `U = e^{ihxⱼ}` does not change a trace. Its derivative at `h = 0` is `i[xⱼ, ·]`.
 This gives `Tr [xⱼ, CᵢHᵢⱼ] = 0` (rule T3 of Step 17) without the unbounded operator `xⱼ`.
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 
@@ -61,7 +65,8 @@ theorem norm_U_le : ‖O.U j h‖ ≤ 1 := by
 
 theorem norm_cj_le (X : H →L[ℂ] H) : ‖O.cj j h X‖ ≤ ‖X‖ := by
   have h1 := O.norm_U_le j h
-  have h2 : ‖star (O.U j h)‖ ≤ 1 := by rw [norm_star]; exact h1
+  have h2 : ‖star (O.U j h)‖ ≤ 1 := by
+    rw [ContinuousLinearMap.star_eq_adjoint, LinearIsometryEquiv.norm_map]; exact h1
   calc ‖O.cj j h X‖ ≤ ‖O.U j h * X‖ * ‖star (O.U j h)‖ := norm_mul_le _ _
     _ ≤ (‖O.U j h‖ * ‖X‖) * 1 := by gcongr; exact norm_mul_le _ _
     _ ≤ (1 * ‖X‖) * 1 := by gcongr

@@ -1,10 +1,14 @@
-import BeatLieb.CountLimit
-import BeatLieb.Stab
-import Mathlib.Analysis.Normed.Lp.SmoothApprox
+module
+
+public import BeatLieb.CountLimit
+public import BeatLieb.Stab
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
 
 /-!
 # From `φ ∈ C_c^∞` to `ψ = √V₊ ∈ L³`
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

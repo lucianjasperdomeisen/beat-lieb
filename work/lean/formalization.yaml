@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: A smaller constant in the Cwikel–Lieb–Rozenblum bound in three dimensions
+  description: >-
+    The Cwikel–Lieb–Rozenblum (CLR) bound controls the number N(V) of negative eigenvalues of the
+    Schrödinger operator -Δ-V on ℝ³ by C ∫ V₊^(3/2) dx. This project proves it with
+    C = 444925/(1259712π) < 0.11243 and, with a longer certificate checked in exact arithmetic, with
+    C = 0.1112, for all real V with V₊ in L^(3/2) and V₋ in L¹_loc. N(V) is defined as the largest
+    dimension of a linear space of real C_c^∞ functions u with ∫|∇u|² < ∫Vu² for u ≠ 0. For
+    comparison, the constant published by Lieb in 1976 is 0.115622. The new ingredient is a
+    monotonicity formula in the coupling constant, which comes from a commutator identity for
+    resolvents whose right-hand side is a sum of squares.
+  authors:
+    - Lucian Jasper Domeisen
+  responsible_maintainers:
+    - Lucian Jasper Domeisen
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.SP, math-ph, math.FA]
+  msc2020: [35P15, 81Q10, 35J10, 47B10]
+
+sources:
+  - title: A smaller constant in the Cwikel–Lieb–Rozenblum bound in three dimensions
+    authors:
+      - Lucian Jasper Domeisen
+    type: original-proof
+    id: https://github.com/lucianjasperdomeisen/beat-lieb/blob/main/work/proof.pdf
+    relationship: other
+    note: >-
+      The result is first presented in this repository. The informal paper is work/proof.pdf (source
+      work/proof.tex). It is not refereed, and no human expert has read it yet. The formal statement
+      is Theorem 1 of the paper.
+  - title: Bounds on the eigenvalues of the Laplace and Schroedinger operators
+    authors:
+      - Elliott H. Lieb
+    type: paper
+    id: https://doi.org/10.1090/S0002-9904-1976-14149-3
+    relationship: background
+    note: Source of the constant 0.115622 in three dimensions, which is used only for comparison.
+  - title: "The Lieb-Thirring inequalities: Recent results and open problems"
+    authors:
+      - Rupert L. Frank
+    type: paper
+    id: arXiv:2007.09326
+    relationship: background
+    note: Survey that lists the best known constants.
+  - title: The state of the Lieb–Thirring conjecture
+    authors:
+      - Lukas Schimmer
+    type: paper
+    id: arXiv:2203.06051
+    relationship: background
+    note: Survey that lists the best known constants.
+  - title: Cwikel's bound reloaded
+    authors:
+      - Dirk Hundertmark
+      - Peer Kunstmann
+      - Tobias Ried
+      - Semjon Vugalter
+    type: paper
+    id: arXiv:1809.05069
+    relationship: background
+    note: More recent work on constants in the CLR bound.
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6", "claude-sonnet-5-6"]
+      framework: Claude Code
+      tool_setup: >-
+        AI-assisted. Used as a tool to find the argument, to write the paper and to write the Lean
+        proof.
+    - method: agent
+      models: ["gpt-6.3-astra"]
+      framework: Codex
+      tool_setup: Used as a tool to look for errors in the informal proof.
+  notes: >-
+    Lucian Jasper Domeisen set the goal and the rules, directed the work and is responsible for it.
+    Within that, the tools worked largely on their own.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The informal proof was reviewed twice by an AI tool, which found no error in either bound. Small
+    corrections after the second review were not reviewed again. No human expert has read the paper
+    or the Lean code. Details: work/lean/TRUST_REPORT.md.
+
+status:
+  scope: Theorem 1 of the paper, with both constants, from the definition of N(V) to the final number.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BeatLieb.theorem1
+      file: BeatLieb/Theorem1.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: BeatLieb.theorem1'
+      file: BeatLieb/Theorem1.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    The formal statement has the hypotheses and the definition of N(V) of Theorem 1 in the paper.
+    Not formalized: that N(V) counts the negative eigenvalues of -Δ-V, the comparison with Lieb's
+    constant, and Theorem 2 of the paper (monotonicity) for general V in L^(3/2). Theorem 2 is
+    checked in the form that Theorem 1 needs, for V = φ² with φ real, smooth and compactly
+    supported. Several steps are proved by another route than in the paper; TRUST_REPORT.md lists
+    them step by step.
+
+alignment:
+  namespace: BeatLieb
+  statements:
+    - source: Definition of N(V), Section 1
+      lean: BeatLieb.N
+      module: BeatLieb.Theorem1
+      status: definition
+      note: Uses BeatLieb.Admissible for the spaces in the definition.
+    - source: Theorem 1, constant 444925/(1259712π)
+      lean: BeatLieb.theorem1
+      module: BeatLieb.Theorem1
+      status: proved
+    - source: Theorem 1, constant 0.1112
+      lean: BeatLieb.theorem1'
+      module: BeatLieb.Theorem1
+      status: proved
+    - source: Theorem 2 (monotonicity) for general V
+      status: not-formalized
+      note: Checked only for V = φ² with φ real, smooth and compactly supported.

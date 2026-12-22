@@ -1,7 +1,9 @@
-import BeatLieb.Trace
-import Mathlib.Tactic.NoncommRing
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.LinearCombination
+module
+
+public import BeatLieb.Trace
+public import Mathlib.Tactic.NoncommRing
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # The algebra of Lemma 3 (Steps 18 and 19 of `proof.tex`)
@@ -10,6 +12,8 @@ At fixed coupling and energy let `G = (T + v)⁻¹`, `L j = ∂ⱼG`, `R j = G�
 multiplication by `∂ⱼv`. Only bounded operators occur: `C j = ∂ⱼG - G∂ⱼ = -G v1ⱼ G`,
 `K i j` stands for `Cᵢ∂ⱼ` and `K' i j` for `∂ⱼCᵢ`.
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

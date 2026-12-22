@@ -1,7 +1,9 @@
-import BeatLieb.Gamma
-import BeatLieb.EInt
-import BeatLieb.EnergyInst
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import BeatLieb.Gamma
+public import BeatLieb.EInt
+public import BeatLieb.EnergyInst
+public import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
 # Lieb's upper bound `S₀(a) ≤ √a/(4π) ∫ V^(3/2)` (Steps 11 and 23)
@@ -11,6 +13,8 @@ with the free one at the frozen energy `e + aV(x)` instead.
 
 Since `V = φ²`, the integrand `V^(3/2)` is `|φ|³`.
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

@@ -1,4 +1,6 @@
-import BeatLieb.OpN
+module
+
+public import BeatLieb.OpN
 
 /-!
 # Lemma 2 of `proof.tex`
@@ -8,6 +10,8 @@ import BeatLieb.OpN
 The paper uses translations and dilations. Here the same identity comes from the invariance of
 `Tr (∂ⱼG - ∂ⱼG₀ + α∂ⱼG₀VG₀)` under modulations, for `j = 1, 2, 3`.
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

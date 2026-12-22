@@ -1,9 +1,13 @@
-import BeatLieb.Position
-import BeatLieb.Concrete
+module
+
+public import BeatLieb.Position
+public import BeatLieb.Concrete
 
 /-!
 # The kernel `γ_x` of `(-Δ+αV+e)⁻¹` compared with the free one at the frozen energy `e+αV(x)`
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

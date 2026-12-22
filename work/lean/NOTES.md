@@ -3,7 +3,7 @@
 **State (22 Dec 2026): finished for Theorem 1, both constants.** No `sorry`, no own axiom, no unproved hypothesis. The plain-language summary is `TRUST_REPORT.md`, the check is `zsh check.sh`.
 
 ## Fixed facts
-- Version formalized: `work/proof.tex`, SHA-256 `5620626ba75154a4328ba8d4c0018b9aa89f9c7f1a47e8d7e13b14c1b02b24d9` (SHA-1 `65a290a59f2deb1afb6a8585f46ad575b32a2f45`, 2026-12-22 03:07). `check.sh` compares the hash. If the proof changes, compare the statements in `BeatLieb/Theorem1.lean` with the text and update the hash in `check.sh` and in the report.
+- Version formalized: `work/proof.tex`, SHA-256 `c760a15ef9d8e24f91b0ea4ea16267d7d34a56be7d6c955ff985e2876a27b8bf` (2026-12-22; the text of 03:07 with only the licence in the date line changed since). `check.sh` compares the hash. If the proof changes, compare the statements in `BeatLieb/Theorem1.lean` with the text and update the hash in `check.sh` and in the report.
 - No gap or error in the proof was found, neither by formalizing nor by reading all 25 steps.
 
 ## Files (order of dependence)
@@ -27,6 +27,8 @@
 | Main | `clr_of_cert` (Proposition 1), `certShort`, `certLong`, `clr_short`, `clr_long` | 1, 5, 24, 25 |
 | Theorem1 | `Admissible`, `N`, `theorem1`, `theorem1'`: the statement as in the paper | Theorem 1 |
 | Sanity | tests of the statement: some V has N(V) ≥ 1, volume of a ball, \|∇u\|² | |
+| `Challenge.lean`, `Solution.lean` | the statement alone, importing only Mathlib (with two deliberate `sorry`s), and the module with its proofs, for Palomar | Theorem 1 |
+| `comparator.json`, `formalization.yaml` | which declarations are compared; metadata of the project | |
 | `Audit.lean`, `check.sh` | statement and axioms; the complete check | |
 
 ## Where the Lean proof differs from the paper

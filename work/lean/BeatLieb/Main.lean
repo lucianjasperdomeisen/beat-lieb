@@ -1,11 +1,15 @@
-import BeatLieb.General
-import BeatLieb.Deduction
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.LinearAlgebra.Dimension.Finite
+module
+
+public import BeatLieb.General
+public import BeatLieb.Deduction
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finite
 
 /-!
 # Theorem 1 of `proof.tex`
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

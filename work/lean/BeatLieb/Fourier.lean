@@ -1,8 +1,12 @@
-import BeatLieb.MulOp
+module
+
+public import BeatLieb.MulOp
 
 /-!
 # Fourier multipliers, product rule and modulations on `L²(ℝ³; ℂ)`
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

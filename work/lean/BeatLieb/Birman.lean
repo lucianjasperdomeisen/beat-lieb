@@ -1,4 +1,6 @@
-import BeatLieb.EnergyInst
+module
+
+public import BeatLieb.EnergyInst
 
 /-!
 # The Birman–Schwinger inequality for functions (Step 3, at energy `E > 0`)
@@ -6,6 +8,8 @@ import BeatLieb.EnergyInst
 If `∫|∇u|² + E∫|u|² < ∫V|u|²` and `w = φu` (`V = φ²`), then `⟪w, Q_E w⟫ > ‖w‖²`, where
 `Q_E = φ(-Δ+E)⁻¹φ`.
 -/
+
+@[expose] public section
 
 namespace BeatLieb
 

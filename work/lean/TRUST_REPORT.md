@@ -1,7 +1,7 @@
 # Trust report: the Lean check of `work/proof.tex`
 
 22 December 2026. AI-assisted, not refereed.
-Version checked: `proof.tex` with SHA-256 `5620626ba75154a4328ba8d4c0018b9aa89f9c7f1a47e8d7e13b14c1b02b24d9` (25 steps, 22 Dec 2026, 03:07).
+Version checked: `proof.tex` with SHA-256 `c760a15ef9d8e24f91b0ea4ea16267d7d34a56be7d6c955ff985e2876a27b8bf` (25 steps, 22 Dec 2026; since 03:07 only the licence in the date line has changed).
 
 ## Result
 
@@ -50,7 +50,7 @@ Not part of the formal statement: that N(V) counts the negative eigenvalues of â
 
 - **The statement above.** These few lines must mean what the paper means. You can check that yourself. The other files need not be read.
 - **Lean and the definitions in Mathlib**, its standard library (integral, gradient, dimension). The three axioms used (`propext`, `Classical.choice`, `Quot.sound`) are the standard ones behind all of Mathlib.
-- **Not the AI, and not one single program.** The theorem and everything it depends on, 61,205 declarations down to the axioms, were checked a second time by *nanoda*, an independent checker written in Rust. It found no error.
+- **Not the AI, and not one single program.** The theorem and everything it depends on, 61,196 declarations down to the axioms, were checked a second time by *nanoda*, an independent checker written in Rust. It found no error.
 
 Lean's own list of what the results rest on:
 
