@@ -1,20 +1,22 @@
-# A smaller constant in the CLR bound in three dimensions
+# A smaller constant in the CLR bound
 
 **Author:** Lucian Jasper Domeisen
 
-**DOI:** [10.5281/zenodo.25528419](https://doi.org/10.5281/zenodo.25528419)
+**DOI (first two papers):** [10.5281/zenodo.25528419](https://doi.org/10.5281/zenodo.25528419)
 
 **Lean proof of the first paper on Palomar:** [PALOMAR-2026-12-23-000120](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000120)
 
-The Cwikel–Lieb–Rozenblum (CLR) bound controls the number $N(V)$ of negative eigenvalues of the Schrödinger operator $-\Delta-V$ on $\mathbb R^3$:
+The Cwikel–Lieb–Rozenblum (CLR) bound controls the number $N(V)$ of negative eigenvalues of the Schrödinger operator $-\Delta-V$ on $\mathbb R^d$ for $d\ge3$:
 
 ```math
-N(V)\le C\int_{\mathbb R^3}V_+^{3/2}\,dx .
+N(V)\le C\int_{\mathbb R^d}V_+^{d/2}\,dx .
 ```
 
 The proofs are AI-assisted (Claude Opus 5.6 and ChatGPT Astra 6.3).
 
-The best constant in the literature is still the one Lieb found in 1976, as far as a search on 22 December 2026 could tell. This repository contains two papers with smaller constants, and Lean 4 proofs of both bounds. The second paper builds on the first.
+This repository contains three papers with smaller constants, each building on the one before. The first two are about three dimensions, and their bounds are also proved in Lean 4. The third paper covers all dimensions $d\ge3$ and operator-valued potentials.
+
+In three dimensions the best constant in the literature is still the one Lieb found in 1976, as far as a search on 23 December 2026 could tell.
 
 | Constant in three dimensions | $C$ | $C/L_{\mathrm{cl}}$ |
 | :--- | :--- | :--- |
@@ -26,14 +28,26 @@ The best constant in the literature is still the one Lieb found in 1976, as far 
 
 Here $L_{\mathrm{cl}}=1/(6\pi^2)$ is the semiclassical constant. Of the distance between Lieb's constant and the Sobolev limit, 84% is gone.
 
+The third paper has the same constant in every dimension, in units of $L_{\mathrm{cl}}(d)=(4\pi)^{-d/2}/\Gamma(1+d/2)$:
+
+| Constant in units of $L_{\mathrm{cl}}(d)$ | $d=3$ | 4 | 5 | 6 | 7 | 8 | 9 | $d\to\infty$ |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Best before, scalar $V$ | 6.84686 | 6.03398 | 5.88812 | 5.70334 | 5.60029 | 5.53645 | 5.49398 | 5.34282 |
+| Best before, operator-valued $V$ | 7.51651 | 6.28319 | 5.88812 | 5.70334 | 5.60029 | 5.53645 | 5.49398 | 5.34282 |
+| **Third paper**, both cases | **4.97204** | **4.97204** | **4.97204** | **4.97204** | **4.97204** | **4.97204** | **4.97204** | **4.97204** |
+| No constant below this can hold | 4.6188 | 3 | 2.2033 | 1.6667 | 1.4701 | 1.3605 | 1.2903 | 1 |
+
+The older values are due to Lieb (scalar $V$, $d=3,4$) and to Carvalho Corso and Ried (all others). The last row is from Glaser, Grosse and Martin (for $d\le6$ it is the Sobolev bound). An unrefereed [preprint of 22 December 2026](https://zenodo.org/records/25523248) claims 6.757, 5.839 and 5.705 for scalar $V$ in $d=3,4,5$.
+
+- **Third paper, all dimensions:** [proof4.pdf](work/ndim/proof4.pdf) (15 pages, [LaTeX source](work/ndim/proof4.tex)). Not checked in Lean
 - **Second paper, constant 0.084:** [proof3.pdf](work/round2/proof3.pdf) (8 pages, [LaTeX source](work/round2/proof3.tex)). Lean: [the formal statement](work/lean/Challenge2.lean) and a [report on what is checked](work/lean/ROUND2.md)
 - **First paper, constant 0.1112:** [proof.pdf](work/proof.pdf) (10 pages, [LaTeX source](work/proof.tex)). Lean: [the formal statement](work/lean/BeatLieb/Theorem1.lean) and a [report on what it covers and what you still have to trust](work/lean/TRUST_REPORT.md)
 
-> **Status (23 December 2026).** The bound (Theorem 1 of each paper) is fully checked in Lean with all three constants. The papers have not been refereed, and no human expert has read them yet. Comments and corrections are welcome as [issues](https://github.com/lucianjasperdomeisen/beat-lieb/issues).
+> **Status (24 December 2026).** The bounds of the first two papers (Theorem 1 of each) are fully checked in Lean with all three constants. The third paper is not checked in Lean. The papers have not been refereed, and no human expert has read them yet. Comments and corrections are welcome as [issues](https://github.com/lucianjasperdomeisen/beat-lieb/issues).
 
 ## The idea
 
-For $V\ge0$ let $\kappa_j$ be the eigenvalues of $-\Delta u=\kappa Vu$. Then $N(V)$ is at most the number of $\kappa_j$ below 1.
+For $V\ge0$ on $\mathbb R^3$ let $\kappa_j$ be the eigenvalues of $-\Delta u=\kappa Vu$. Then $N(V)$ is at most the number of $\kappa_j$ below 1.
 
 ### First paper: 0.1112
 
@@ -76,6 +90,16 @@ Step 1 is the same as $\theta R\ge0$. The second paper proves $p(\theta)R\ge0$ f
 N(V)\le\sum_j\Phi(\kappa_j)=A\,P(17^2)-\sum_{i=1}^{8}c_i\,\bigl(p_{(i)}(\theta)R\bigr)(\alpha_i)\le\frac{A}{4\pi}\int V^{3/2},\qquad A=1.0551,\quad c_i>0 .
 ```
 
+### Third paper: all dimensions
+
+**5. Matrices in three dimensions.** The proof of the second paper still works if $V(x)$ is a nonnegative symmetric matrix and $V^{3/2}$ is replaced by its trace, with the same constant for matrices of every size. The identities stay the same, because they never exchange the values of $V$ at two different points. The upper bound for $P$ now uses Hölder's inequality for traces, as in the work of Frank, Lieb and Seiringer, instead of Jensen's inequality.
+
+**6. Lifting.** Following Laptev and Weidl, write $x=(y,z)$ with $y\in\mathbb R^3$ and $z\in\mathbb R^{d-3}$. For every $y$ the negative part of $-\Delta_z-V(y,z)$ is an operator, and together these operators are an operator-valued potential on $\mathbb R^3$. The sharp Lieb–Thirring inequality with exponent $3/2$ controls its trace, and the constants multiply to
+
+```math
+C=\frac{31653\,\pi}{20000}\,L_{\mathrm{cl}}(d)\approx4.97204\,L_{\mathrm{cl}}(d)\qquad\text{for all }d\ge3 .
+```
+
 ## What Lean checks
 
 The second paper:
@@ -97,16 +121,17 @@ theorem BeatLieb.theorem1 (V : EuclideanSpace ℝ (Fin 3) → ℝ)
       ≤ ENNReal.ofReal (444925 / (1259712 * π) * ∫ x, max (V x) 0 ^ (3 / 2 : ℝ))
 ```
 
-`N V` is the largest dimension of a space of test functions on which $\int|\nabla u|^2<\int Vu^2$, as in the papers. `BeatLieb.theorem1'` is the same statement with the constant 0.1112. There is no `sorry`, no added axiom, and none of the facts that the papers cite from the literature is assumed.
+`N V` is the largest dimension of a space of test functions on which $\int|\nabla u|^2<\int Vu^2$, as in the papers. `BeatLieb.theorem1'` is the same statement with the constant 0.1112. There is no `sorry`, no added axiom, and none of the facts that these two papers cite from the literature is assumed.
 
 | | Checked in Lean | Only on paper |
 | :--- | :--- | :--- |
-| **Theorem 1** of both papers (the bound) | completely, with all three constants | |
+| **First and second paper, Theorem 1** (the bound) | completely, with all three constants | |
 | **Second paper, Theorem 2** (the inequalities for $R$) | the form Theorem 1 needs: averaged over short intervals of $\ln\alpha$, for $V=\varphi^2$ with $\varphi$ smooth and compactly supported | the inequalities at every $\alpha$ and for general $V\in L^{3/2}$ |
 | **Second paper, certificates** | the same polynomials and identities, with matrices rounded again to shorter numbers | the published files `ineq_b8_*.json`, which `verify3.py` checks |
 | **First paper, Theorem 2** (monotonicity) | the form Theorem 1 needs, for $V=\varphi^2$ with $\varphi$ smooth and compactly supported | general $V\in L^{3/2}$, and the formula for $P'$ |
 | **First paper, commutator identity** (Lemma 3) | yes, with the paper's own algebra | |
-| **Improvement on Lieb** | | Lieb's value is taken from the literature |
+| **Third paper** | only the case $d=3$ with scalar $V$, which is Theorem 1 of the second paper | everything else |
+| **Improvement on earlier constants** | | the earlier values are taken from the literature |
 
 Many steps are proved in Lean by a different route than in the papers. The reports go through all steps of the [first](work/lean/TRUST_REPORT.md) and the [second](work/lean/ROUND2.md) paper.
 
@@ -126,6 +151,22 @@ lake env lean Audit2.lean
 ```
 
 Both `Audit` files must report `AXIOM CHECK PASSED`. On macOS, `zsh work/lean/check.sh` (first paper) and `zsh work/lean/check2.sh` (second paper) do all of this from scratch and also run a second, independent proof checker.
+
+**Python, third paper.** The first command needs only Python 3, the others also `numpy`. Each takes less than a minute.
+
+```bash
+cd work/ndim
+
+# the constants, the identity in Step 23 and the certificates of the second paper, in exact arithmetic
+python3 -B verify4.py
+
+# numerical tests with matrix-valued potentials
+python3 -B test_spin.py
+python3 -B test_order4.py
+python3 -B test_matrix.py
+```
+
+`verify4.py` ends with `ALL CHECKS PASSED`. The numerical tests are sanity checks and not part of the proof.
 
 **Python, second paper.** The first command needs only Python 3, the second also `numpy`. Each takes less than a minute.
 
@@ -164,7 +205,11 @@ work/
 │   ├── certs/                  the certificates
 │   ├── verify3.py              exact check of the certificates
 │   └── matcheck3.py            independent check of the identities (uses matcheck.py)
-├── lean/                       Lean 4 proofs of Theorem 1 of both papers
+├── ndim/                       third paper
+│   ├── proof4.pdf, proof4.tex  the paper, in 25 numbered steps
+│   ├── verify4.py              exact check (uses verify3.py and the certificates in round2/)
+│   └── test_*.py               numerical tests with matrix-valued potentials
+├── lean/                       Lean 4 proofs of Theorem 1 of the first two papers
 │   ├── Challenge.lean          first paper: the statement alone, without the proof
 │   ├── Challenge2.lean         second paper: the same
 │   ├── TRUST_REPORT.md         first paper: what is checked, step by step
@@ -182,11 +227,15 @@ The programs that searched for the certificates of the second paper are not incl
 
 ## What is left
 
-The constant is now $4.972 L_{\mathrm{cl}}$, and nothing below $4.619 L_{\mathrm{cl}}$ is possible. Numerically, longer identities of the same kind seem to gain very little, so closing the rest of the gap probably needs a new idea.
+In three dimensions the constant is now $4.972 L_{\mathrm{cl}}$, and nothing below $4.619 L_{\mathrm{cl}}$ is possible. Numerically, longer identities of the same kind seem to gain very little, so closing the rest of the gap probably needs a new idea. For $d\ge4$ the gap is wider, because the third paper only carries the three-dimensional constant over.
 
 ## References
 
 - E. H. Lieb, *Bounds on the eigenvalues of the Laplace and Schroedinger operators*, Bull. Amer. Math. Soc. **82** (1976), 751–753. [doi:10.1090/S0002-9904-1976-14149-3](https://doi.org/10.1090/S0002-9904-1976-14149-3)
+- V. Glaser, H. Grosse and A. Martin, *Bounds on the number of eigenvalues of the Schrödinger operator*, Comm. Math. Phys. **59** (1978), 197–212
+- A. Laptev and T. Weidl, *Sharp Lieb–Thirring inequalities in high dimensions*, Acta Math. **184** (2000), 87–111. [arXiv:math-ph/9903007](https://arxiv.org/abs/math-ph/9903007)
+- R. L. Frank, E. H. Lieb and R. Seiringer, *Number of bound states of Schrödinger operators with matrix-valued potentials*, Lett. Math. Phys. **82** (2007), 107–116. [arXiv:0710.1877](https://arxiv.org/abs/0710.1877)
+- T. Carvalho Corso and T. Ried, *On a variational problem related to the Cwikel–Lieb–Rozenblum and Lieb–Thirring inequalities*, Comm. Math. Phys. **406** (2025), article 50. [arXiv:2403.04347](https://arxiv.org/abs/2403.04347)
 - R. L. Frank, *The Lieb–Thirring inequalities: Recent results and open problems*, 2020. [arXiv:2007.09326](https://arxiv.org/abs/2007.09326)
 - L. Schimmer, *The state of the Lieb–Thirring conjecture*, 2022. [arXiv:2203.06051](https://arxiv.org/abs/2203.06051)
 

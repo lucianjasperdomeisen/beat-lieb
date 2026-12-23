@@ -1,0 +1,573 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,left=25mm,right=25mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+
+\newcounter{step}
+\newcommand{\step}[2]{\par\medskip\noindent\refstepcounter{step}\textbf{Step \thestep\ [#1].}\ \emph{#2}\ }
+\newcommand{\why}{\emph{Why it holds for matrices.}\ }
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Sone}{\mathfrak S^1}
+\newcommand{\Stwo}{\mathfrak S^2}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\K}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Sym}{\mathrm{Sym}_\nu}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\Lcl}{L_{\mathrm{cl}}}
+
+\title{The Cwikel--Lieb--Rozenblum bound\\ with constant $4.9721\,\Lcl$ in all dimensions $d\ge3$}
+\author{Lucian Jasper Domeisen}
+\date{Draft of 24 December 2026. AI-assisted, computer-assisted proof,\\ not refereed. Apache License 2.0.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We prove $N(-\Delta-V)\le4.9721\,\Lcl(d)\int_{\R^d}V_+^{d/2}$ for all $d\ge3$, where $\Lcl(d)$ is the semiclassical constant. The same bound holds for operator-valued potentials. For $d=3$ and scalar $V$ this is the main result of \cite{S}. Here we show that the proof in \cite{S} works for matrix-valued $V$, with one constant for matrices of all sizes. The method of Laptev and Weidl then gives all $d\ge3$. Before \cite{D,S} the best constants were between $5.34$ and $6.85$ for scalar potentials and between $5.34$ and $7.52$ for operator-valued potentials, depending on $d$.
+\end{abstract}
+
+\section{Results}
+
+Let $d\ge3$ and let $\GG$ be a separable real Hilbert space with inner product $\ip{\cdot,\cdot}$ and norm $|\cdot|$. A \emph{potential} is a weakly measurable function $V$ on $\R^d$ whose values are nonnegative compact self-adjoint operators on $\GG$, with $\int\tr V(x)^{d/2}dx<\infty$. Let $N(V)$ be the largest dimension of a linear space $\MM\subset C_c^\infty(\R^d;\GG)$ such that
+\begin{equation}\label{eq:N}
+ \int|\nabla u|^2\,dx<\int\ip{u,Vu}\,dx\qquad\text{for all }0\ne u\in\MM .
+\end{equation}
+The right side is finite, because $\norm{V(x)}\le(\tr V(x)^{d/2})^{2/d}$ is locally integrable. $N(V)$ is the number of negative eigenvalues, counted with multiplicity, of the operator $-\Delta\otimes1-V$ defined by the closure of the quadratic form, but the proof uses only \eqref{eq:N}. In the scalar case $\GG=\R$ we also allow $V=V_+-V_-$ with $V_+\in L^{d/2}(\R^d)$ and $V_-\in L^1_{\mathrm{loc}}(\R^d)$. The semiclassical constant is
+\[
+ \Lcl(d)=\frac1{(4\pi)^{d/2}\,\Gamma(1+\frac d2)},\qquad\Lcl(3)=\frac1{6\pi^2}.
+\]
+
+\begin{theorem}\label{thm:main}
+Let $d\ge3$ and $\displaystyle\beta=\frac{31653\,\pi}{20000}=4.97204\ldots$
+\begin{enumerate}
+\item[(a)] If $V_+\in L^{d/2}(\R^d)$ and $V_-\in L^1_{\mathrm{loc}}(\R^d)$, then $\displaystyle N(V)\le\beta\,\Lcl(d)\int_{\R^d}V_+^{d/2}\,dx$.
+\item[(b)] If $V$ is an operator-valued potential as above, then $\displaystyle N(V)\le\beta\,\Lcl(d)\int_{\R^d}\tr V(x)^{d/2}\,dx$.
+\end{enumerate}
+\end{theorem}
+
+Since $\beta\,\Lcl(3)=\frac{10551}{40000\,\pi}$, part (a) for $d=3$ is the main theorem of \cite{S}. Everything else will follow from the next theorem. Let $\Sym$ be the space of real symmetric $\nu\times\nu$ matrices.
+
+\begin{theorem}\label{thm:matrix}
+Let $\nu\in\mathbb N$ and let $V\in C_c^\infty(\R^3;\Sym)$ with $V(x)\ge0$ for all $x$. Then
+\[
+ N(V)\le C\int_{\R^3}\tr V(x)^{3/2}\,dx,\qquad C=\frac{10551}{40000\,\pi}=0.08396\ldots
+\]
+The constant does not depend on $\nu$.
+\end{theorem}
+
+The following table compares upper bounds for the best constant, in units of $\Lcl(d)$. All entries are rounded. The entries $6.84686$ and $6.03398$ are due to Lieb \cite{Lieb}. (The often quoted value $6.86924$ for $d=3$ is his rounded constant $0.116$ divided by $\Lcl(3)$.) All other entries of the first two rows are due to Carvalho Corso and Ried \cite[Section 1.2]{CR}, who improved \cite{HKRV}. For $d\ge5$ they decrease to $4\pi^2e^{-2}=5.34282\ldots$ as $d\to\infty$. An unrefereed preprint \cite{An} claims the smaller values $6.75689$, $5.83880$ and $5.70467$ for scalar $V$ in dimensions $3$, $4$ and $5$. The last row contains the lower bounds of Glaser, Grosse and Martin \cite{GGM}, who conjecture that they are the best constants, see \cite[Section 4.6]{F}. They come from multiples of the potential $(1+|x|^2)^{-2}$. For $d\le6$ this is the bound from the sharp Sobolev inequality, with one bound state. For $d=7,8,9$ the potentials have $44$, $210$ and $2717$ bound states. By Weyl's law the constant is at least $1$ for all $d$.
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccc}
+\toprule
+$d$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $d\to\infty$\\
+\midrule
+scalar $V$, before \cite{D,S} & $6.84686$ & $6.03398$ & $5.88812$ & $5.70334$ & $5.60029$ & $5.53645$ & $5.49398$ & $5.34282$\\
+operator-valued $V$, before & $7.51651$ & $6.28319$ & $5.88812$ & $5.70334$ & $5.60029$ & $5.53645$ & $5.49398$ & $5.34282$\\
+Theorem~\ref{thm:main}, both cases & $4.97204$ & $4.97204$ & $4.97204$ & $4.97204$ & $4.97204$ & $4.97204$ & $4.97204$ & $4.97204$\\
+lower bound & $4.6188$ & $3$ & $2.2033$ & $1.6667$ & $1.4701$ & $1.3605$ & $1.2903$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}[complex spaces]
+Theorem~\ref{thm:main}(b) also holds for complex $\GG$. Regard $\GG$ as a real space with the inner product $\operatorname{Re}\ip{\cdot,\cdot}$. Then every eigenvalue of $V(x)$ has twice the multiplicity, and a space $\MM$ as in \eqref{eq:N} has twice the dimension.
+\end{remark}
+
+\begin{remark}[moments of the eigenvalues]
+Let $\gamma>0$ and $\Lcl(\gamma,d)=\frac{\Gamma(\gamma+1)}{(4\pi)^{d/2}\,\Gamma(\gamma+1+\frac d2)}$. As in \cite{AL}, Theorem~\ref{thm:main} gives
+\begin{align*}
+ \tr(-\Delta-V)_-^\gamma&=\gamma\int_0^\infty\lambda^{\gamma-1}N(V-\lambda)\,d\lambda\\
+ &\le\beta\,\Lcl(d)\int_{\R^d}\gamma\int_0^\infty\lambda^{\gamma-1}\tr(V-\lambda)_+^{d/2}\,d\lambda\,dx=\beta\,\Lcl(\gamma,d)\int_{\R^d}\tr V_+^{\gamma+\frac d2}\,dx,
+\end{align*}
+where $N(V-\lambda)$ is defined by \eqref{eq:N} with $V-\lambda$ in place of $V$. This holds because $N(V-\lambda)\le N((V-\lambda)_+)$ and $\gamma\int_0^s\lambda^{\gamma-1}(s-\lambda)^{d/2}d\lambda=\frac{\Gamma(\gamma+1)\Gamma(1+\frac d2)}{\Gamma(\gamma+1+\frac d2)}\,s^{\gamma+\frac d2}$. This is of interest only for $\gamma<\frac12$, because for $\gamma\ge\frac12$ the factor $4$ or a better one is known \cite[Theorem 4.1]{HLW}.
+\end{remark}
+
+\paragraph{How the proof is organised.} Steps of \cite{D} and \cite{S} are cited as D-Step $n$ and S-Step $n$. Every step here has one of these marks:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[] \textbf{[proved here]}\ \ the text contains the proof, from earlier steps and from (C1), (C2) below;
+\item[] \textbf{[cited]}\ \ a step of \cite{S} whose proof does not change. The text says where $V$ enters and why the argument works for matrices;
+\item[] \textbf{[exact computation]}\ \ a finite check with integers and fractions, done by the program \texttt{verify4.py}, which calls the program \texttt{verify3.py} of \cite{S}.
+\end{itemize}
+No step uses a floating-point result. Section~\ref{sec:ledger} lists what rests on what.
+
+\paragraph{What is used.}
+\begin{enumerate}
+\item[(C1)] \cite[Theorem 3.1]{LW}: Let $k\ge1$ and $0\le U\in C_c^\infty(\R^k;\Sym)$. Then
+\[
+ \tr(-\Delta-U)_-^{3/2}\le\Lcl(\tfrac32,k)\int_{\R^k}\tr U(z)^{\frac{3+k}2}\,dz,\qquad \Lcl(\tfrac32,k)=\frac{\Gamma(\frac52)}{(4\pi)^{k/2}\,\Gamma(\frac{5+k}2)} .
+\]
+(In \cite{LW} the values of $U$ are operators on a complex Hilbert space. A real symmetric matrix has the same eigenvalues on $\R^\nu$ and on $\mathbb C^\nu$, and the traces agree.)
+\item[(C2)] Standard facts: Sobolev's inequality in $\R^3$; for $E>0$ the operators $(-\Delta+E)^{-1}$ and $(-\Delta+E)^{-2}$ on $L^2(\R^3)$ have the kernels $\frac{e^{-\sqrt E|x-y|}}{4\pi|x-y|}$ and $\frac{e^{-\sqrt E|x-y|}}{8\pi\sqrt E}$; trace ideals (D-Fact V), in particular $\norm{A_1A_2}_{\Sone}\le\norm{A_1}_{\Stwo}\norm{A_2}_{\Stwo}$, $\tr AB=\tr BA$ for $A\in\Sone$ and bounded $B$ and for $A,B\in\Stwo$, and $J_nA\to A$, $AJ_n\to A$ in $\Sone$ if $A\in\Sone$ and the $J_n=J_n^*$ are bounded and converge strongly to $1$; H\"older's inequality $|\tr A_1\cdots A_n|\le\prod_i(\tr|A_i|^n)^{1/n}$ for matrices \cite[Theorem 2.8]{Simon}; the spectral theorem, the min--max principle, Weyl's theorem on the essential spectrum, Duhamel's formula, and $A'^{-1}\le A^{-1}$ for $0<A\le A'$.
+\item[(C3)] S-Steps 1--3 and 5--16. They use \cite{D} only through the four statements (D1)--(D4) listed in \cite{S} and, in S-Step 8, through D-Step 8 ($G$ maps $\Sch$ into itself). (D4) is contained in (C2). For matrix-valued $V$ we prove (D1) in Step~\ref{st:kappa}, (D2) in Step~\ref{st:P}, (D3) in Step~\ref{st:F} and the statement about $\Sch$ in Step~\ref{st:order}. The last part of (D1), continuity in $V$, is used only in S-Step 4, which is not needed here. So no result of \cite{D} is used for matrices without a proof.
+\end{enumerate}
+
+\section{Reduction to Theorem~\ref{thm:matrix}}
+
+\step{proved here}{Smooth matrix-valued potentials suffice.}\label{st:smooth} Let $d\ge3$, and suppose that Theorem~\ref{thm:main}(b) holds in dimension $d$ for all $\nu$ and all $0\le V\in C_c^\infty(\R^d;\Sym)$. \emph{Then Theorem~\ref{thm:main} holds in dimension $d$.}
+
+Part (a) follows from (b) with $\GG=\R$, because $V\le V_+$ implies $N(V)\le N(V_+)$. For (b) let $\MM$ be a finite-dimensional space with \eqref{eq:N}. We show $\dim\MM\le\beta\Lcl(d)\int\tr V^{d/2}$. If quadratic forms converge pointwise on $\MM$, they converge uniformly on its unit sphere, which is compact. So if $\int\ip{u,V_nu}\to\int\ip{u,Vu}$ for all $u\in\MM$, then \eqref{eq:N} holds for $V_n$ instead of $V$ when $n$ is large.
+
+(i) Let $\Pi_n$ be orthogonal projections of finite rank in $\GG$ with $\Pi_n\to1$ strongly, and $V_n=\Pi_nV\Pi_n$. For every $x$ we have $\ip{u,V_nu}=\ip{\Pi_nu,V\Pi_nu}\to\ip{u,Vu}$, and $\norm{V}\,|u|^2$ is an integrable majorant. So for large $n$ and all $0\ne u\in\MM$
+\[
+ \int|\nabla\Pi_nu|^2\le\int|\nabla u|^2<\int\ip{u,V_nu}=\int\ip{\Pi_nu,V_n\Pi_nu} .
+\]
+Hence $\Pi_n$ is injective on $\MM$, and $\Pi_n\MM\subset C_c^\infty(\R^d;\Pi_n\GG)$ satisfies \eqref{eq:N} for $V_n$. The eigenvalues of $V_n(x)$ are at most those of $V(x)$, so $\tr V_n^{d/2}\le\tr V^{d/2}$. Therefore we may assume that $\GG=\R^\nu$.
+
+(ii) Let $\GG=\R^\nu$. Truncate $V$ and convolve it with nonnegative mollifiers. This gives $V_n\in C_c^\infty(\R^d;\Sym)$ with $V_n(x)\ge0$ and $\int\tr|V_n-V|^{d/2}\to0$. Then $\int\ip{u,V_nu}\to\int\ip{u,Vu}$ for $u\in\MM$, because $|u|^2$ is bounded with compact support. So for large $n$, by assumption, $\dim\MM\le N(V_n)\le\beta\Lcl(d)\int\tr V_n^{d/2}$, and the right side converges to $\beta\Lcl(d)\int\tr V^{d/2}$.
+
+\step{proved here}{Splitting off three variables.}\label{st:lift} Let $d\ge4$, $k=d-3$ and $0\le V\in C_c^\infty(\R^d;\Sym)$. Write $x=(y,z)\in\R^3\times\R^k$ and $\HH=L^2(\R^k;\R^\nu)$. For $y\in\R^3$ let $A(y)=-\Delta_z-V(y,\cdot\,)$ on $\HH$, and let $W(y)=A(y)_-\ge0$ be its negative part. \emph{$W$ is a norm continuous function with compact support, its values are compact operators on $\HH$, and $N(V)\le N(W)$.} Here $N(W)$ is defined by \eqref{eq:N} for dimension $3$ and the Hilbert space $\HH$.
+
+$A(y)$ is self-adjoint on $H^2(\R^k;\R^\nu)$ and $A(y)\ge-b$ with $b=\sup\norm V$. The operator $V(y,\cdot\,)(1-\Delta_z)^{-1}$ is compact. By Weyl's theorem the negative spectrum of $A(y)$ consists of eigenvalues of finite multiplicity which can accumulate only at $0$. So $W(y)$ is compact. The resolvent $(A(y)+b+1)^{-1}$ is norm continuous in $y$, because $\sup_z\norm{V(y,z)-V(y',z)}\to0$ as $y'\to y$. We have $W(y)=g\bigl((A(y)+b+1)^{-1}\bigr)$ with the continuous function $g(r)=\max(0,b+1-1/r)$ on $(0,1]$, $g(0)=0$. So $W$ is norm continuous. If $V(y,\cdot\,)=0$, then $W(y)=0$.
+
+For $u\in C_c^\infty(\R^d;\R^\nu)$ let $\hat u(y)=u(y,\cdot\,)$. Then $\hat u\in C_c^\infty(\R^3;\HH)$, the map $u\mapsto\hat u$ is linear and injective, and for every $y$
+\[
+ \int_{\R^k}\bigl(|\nabla_zu|^2-\ip{u,Vu}\bigr)dz=\ip{\hat u(y),A(y)\hat u(y)}_\HH\ge-\ip{\hat u(y),W(y)\hat u(y)}_\HH .
+\]
+So $\int|\nabla u|^2dx<\int\ip{u,Vu}dx$ implies $\int\norm{\nabla_y\hat u}_\HH^2dy<\int\ip{\hat u,W\hat u}_\HH\,dy$, and $N(V)\le N(W)$.
+
+\step{proved here}{Theorem~\ref{thm:matrix} implies Theorem~\ref{thm:main}.}\label{st:main} By Step~\ref{st:smooth} and $C=\beta\Lcl(3)$, Theorem~\ref{thm:matrix} gives Theorem~\ref{thm:main} for $d=3$. Let $d\ge4$. By Step~\ref{st:smooth} we may take $V$ as in Step~\ref{st:lift}. By (C1) with $U=V(y,\cdot\,)$,
+\[
+ \tr W(y)^{3/2}\le\Lcl(\tfrac32,k)\int_{\R^k}\tr V(y,z)^{d/2}\,dz\qquad(y\in\R^3).
+\]
+The left side is a sum of continuous functions of $y$, namely powers of the eigenvalues of $W(y)$, so it is measurable, and $\int\tr W^{3/2}dy<\infty$. Hence Theorem~\ref{thm:main}(b) for $d=3$ applies to $W$:
+\[
+ N(V)\le N(W)\le\beta\,\Lcl(3)\int_{\R^3}\tr W(y)^{3/2}\,dy\le\beta\,\Lcl(3)\,\Lcl(\tfrac32,k)\int_{\R^d}\tr V(x)^{d/2}\,dx .
+\]
+Since $\frac{5+k}2=1+\frac d2$,
+\[
+ \Lcl(3)\,\Lcl(\tfrac32,k)=\frac1{(4\pi)^{3/2}\Gamma(\frac52)}\cdot\frac{\Gamma(\frac52)}{(4\pi)^{k/2}\Gamma(\frac{5+k}2)}=\Lcl(d).
+\]
+This is the method of Laptev and Weidl \cite{LW}. For the CLR bound it was used in \cite{H,FLS,HKRV}.
+
+\medskip
+\textbf{From now on $V$ is as in Theorem~\ref{thm:matrix} and $V\not\equiv0$.} We write $L^2=L^2(\R^3;\R^\nu)$, $\Sch=\Sch(\R^3;\R^\nu)$, and $T=-\Delta$, acting on each component. $\Sone$ and $\Stwo$ are the trace class and the Hilbert--Schmidt operators on $L^2$. An operator in $\Stwo$ has a kernel $A(x,y)$ with values in $\R^{\nu\times\nu}$, $\norm A_{\Stwo}^2=\iint\tr A(x,y)^{\mathsf T}A(x,y)\,dx\,dy$, and $\tr AB=\iint\tr A(x,y)B(y,x)\,dx\,dy$ for $A,B\in\Stwo$. A function with values in $\R^{\nu\times\nu}$ also denotes the multiplication operator. $c$ is a constant that may change from line to line and may depend on $V$ and $\nu$. Such constants are used only to show that traces and integrals exist and that error terms vanish in a limit. None of them enters the final bound.
+
+\section{Theorem~\ref{thm:matrix} follows from three statements on eigenvalue sums}
+
+\step{proved here}{The numbers $\kappa_j$.}\label{st:kappa} Let $v(x)=V(x)^{1/2}$. The square root is continuous on nonnegative matrices, so $v$ is continuous with compact support. For $g\in L^2$ and $u=T^{-1/2}g$, Sobolev's inequality for each component gives $\int\ip{u,Vu}\le c\norm{u}_6^2\le c\norm g_2^2$. So $B=vT^{-1/2}$ is bounded, and we put $K_V=B^*B=T^{-1/2}VT^{-1/2}$. For $f,g\in C_c^\infty(\R^3;\R^\nu)$ and $E>0$
+\[
+ \Bigl\langle f,\,B\,\frac T{T+E}\,B^*g\Bigr\rangle=\bigl\langle vf,\,(T+E)^{-1}vg\bigr\rangle ,
+\]
+so the operator $B\frac T{T+E}B^*$ has the kernel $v(x)v(y)\,e^{-\sqrt E|x-y|}/(4\pi|x-y|)$. As $E\downarrow0$ these operators converge strongly to $BB^*$, and the kernels converge in $L^2(\R^6)$, because $v$ is bounded with compact support. So $BB^*\in\Stwo$ has the kernel $v(x)v(y)/(4\pi|x-y|)$. By the polar decomposition of $B$, $K_V$ and $BB^*$ have the same positive eigenvalues with the same multiplicities. We call them $1/\kappa_1\ge1/\kappa_2\ge\dots>0$. Then
+\begin{equation}\label{eq:HS}
+ \sum_j\kappa_j^{-2}=\norm{BB^*}_{\Stwo}^2=\iint\frac{\tr V(x)V(y)}{16\pi^2|x-y|^2}\,dx\,dy<\infty .
+\end{equation}
+Moreover
+\begin{equation}\label{eq:BS}
+ N(V)\le\#\{j:\kappa_j<1\}.
+\end{equation}
+Let $\MM$ satisfy \eqref{eq:N}. For $0\ne u\in\MM$ and $g=T^{1/2}u$ we have $\ip{g,K_Vg}=\int\ip{u,Vu}>\int|\nabla u|^2=\norm g^2$. These $g$ form a space of dimension $\dim\MM$. If $K_V$ had fewer than $\dim\MM$ eigenvalues above $1$, some $g\ne0$ in this space would be orthogonal to their eigenvectors, and then $\ip{g,K_Vg}\le\norm g^2$, a contradiction.
+
+\medskip
+As in \cite{S} let $\theta=\alpha\,\frac d{d\alpha}$, $\rho(x)=\frac{x^2}{1+x}-\frac32\bigl(x-\ln(1+x)\bigr)$, and for $\alpha>0$
+\begin{equation}\label{eq:LPR}
+ L(\alpha)=\sum_j\Bigl[\frac\alpha{\kappa_j}-\ln\Bigl(1+\frac\alpha{\kappa_j}\Bigr)\Bigr],\qquad
+ P(\alpha)=\sum_j\frac{\sqrt\alpha}{\kappa_j(\kappa_j+\alpha)},\qquad
+ R(\alpha)=\sum_j\rho\Bigl(\frac\alpha{\kappa_j}\Bigr).
+\end{equation}
+By \eqref{eq:HS} these sums converge and may be differentiated term by term. So
+\begin{equation}\label{eq:Lprime}
+ L'(\alpha)=\sum_j\frac\alpha{\kappa_j(\kappa_j+\alpha)}=\sqrt\alpha\,P(\alpha),\qquad R(\alpha)=\alpha L'(\alpha)-\tfrac32L(\alpha).
+\end{equation}
+
+\begin{theorem}\label{thm:three}
+Let $V$ be as in Theorem~\ref{thm:matrix}. Then for all $\alpha>0$
+\begin{enumerate}
+\item[(a)] $\theta R(\alpha)\ge0$, and $P$ is nondecreasing;
+\item[(b)] $\displaystyle P(\alpha)\le\frac1{4\pi}\int_{\R^3}\tr V(x)^{3/2}\,dx$;
+\item[(c)] $p_1(\theta)R(\alpha)\ge0$ and $p_2(\theta)R(\alpha)\ge0$ for the two polynomials of \cite{S},
+\begin{align*}
+ p_1(s)&=1-1.01452\,s-0.01086\,s^2+0.45596\,s^3-0.19161\,s^4+0.02296\,s^5-0.000157\,s^6,\\
+ p_2(s)&=-1-0.0743\,s+5.1667\,s^2+2.3119\,s^3+1.1307\,s^4-0.0041\,s^5-0.0542\,s^6 .
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
+\step{cited, S-Steps 1--3, with an exact computation}{Theorem~\ref{thm:three} implies Theorem~\ref{thm:matrix}.}\label{st:deduce} By S-Step 1 the function $R$ is smooth, and $p(\theta)R(\alpha)=\sum_j(p(\theta)\rho)(\alpha/\kappa_j)$ converges absolutely for every polynomial $p$. S-Step 2 is an exact computation for the function
+\[
+ \Phi(\kappa)=\frac{17A}{\kappa(\kappa+17^2)}-\sum_{i=1}^8c_i\,\bigl(p_{(i)}(\theta)\rho\bigr)\Bigl(\frac{\alpha_i}\kappa\Bigr),\qquad A=1.0551,
+\]
+with explicit $\alpha_i,c_i>0$ and $p_{(i)}\in\{p_1,p_2\}$: $\Phi\ge1$ on $(0,1]$ and $\Phi\ge0$ on $[1,\infty)$. By \eqref{eq:BS} and Theorem~\ref{thm:three}
+\[
+ N(V)\le\sum_j\Phi(\kappa_j)=A\,P(17^2)-\sum_{i=1}^8c_i\,p_{(i)}(\theta)R(\alpha_i)\le A\,P(17^2)\le\frac A{4\pi}\int\tr V^{3/2}=C\int\tr V^{3/2}.
+\]
+\why The potential enters only through the numbers $\kappa_j$, and S-Step 1 uses only $\sum_j\kappa_j^{-2}<\infty$, which is \eqref{eq:HS}. S-Step 2 does not contain $V$.
+
+\medskip
+It remains to prove Theorem~\ref{thm:three}. This is done in Steps~\ref{st:order}--\ref{st:exact}.
+
+\section{Operators of finite order}
+
+Let $\Lambda=(1+T)^{1/2}$ and let $H^s=H^s(\R^3;\R^\nu)$, $s\in\R$, be the Sobolev space with norm $\norm{\Lambda^su}_2$. As in \cite{S}, an operator has \emph{order $k$} if it maps $H^s$ to $H^{s-k}$ boundedly for every $s\in\R$. The operators $\partial_j$ and $\Lambda^k$ have orders $1$ and $k$. Multiplication by a function $\R^3\to\R^{\nu\times\nu}$ with bounded derivatives has order $0$. Let $\K_k$ be the set of finite sums of operators $A\varphi B$, where $\varphi\in C_c^\infty(\R^3;\R^{\nu\times\nu})$ and $A$, $B$ have orders $a$, $b$ with $a+b\le k$. In \cite{S} the functions $\varphi$ are scalar. If $K\in\K_k$ and $X$ has order $c$, then $XK,KX\in\K_{k+c}$.
+
+\step{cited, S-Step 5}{Resolvents have order $-2$.}\label{st:order} Let $W:\R^3\to\Sym$ have bounded derivatives of all orders, $W(x)\ge0$ for all $x$, $\mu>0$ and $G=(T+W+\mu)^{-1}$. Then $G$ has order $-2$. The norms depend only on a positive lower and an upper bound of $\mu$ and on bounds of the derivatives of $W$. As an operator $H^s\to H^{s+2}$, $G$ depends smoothly on parameters in $W$ and $\mu$. If $W\in C_c^\infty$, then $G$ maps $\Sch$ into itself.
+
+\why The proof uses $\norm G\le1/\mu$, the equation $(T+1)Gf=f+(1-\mu-W)Gf$, duality, interpolation and the resolvent identity $G'-G=-G'(W'-W+\mu'-\mu)G$. The first holds because $W(x)\ge0$ as a matrix. In the second, multiplication by $W$ maps every $H^s$ into itself. The rest is the same for vector-valued functions. For the last statement let $f\in\Sch$. Then $g=Gf$ is in all $H^s$, so $Wg\in C_c^\infty$ and $g=(T+\mu)^{-1}(f-Wg)\in\Sch$.
+
+\step{cited, S-Steps 6 and 7}{Trace class and cyclicity.}\label{st:trace} (a) If $k<-3$, then $\K_k\subset\Sone$. More precisely, for $a+b<-3$ the operator $A\varphi B\in\Sone$ depends continuously on $A$ and $B$ (with respect to the norms $H^s\to H^{s-a}$ and $H^s\to H^{s-b}$) and on $\varphi\in C_c^\infty$, if the supports stay in a fixed ball. (b) If $K\in\K_k$, $X$ has order $c$ and $k+c<-3$, then $\tr XK=\tr KX$.
+
+\why Write $\varphi=\sum_{a,b}\varphi_{ab}\,e_{ab}$ with the matrix units $e_{ab}$. These are constant matrices, so they commute with every function of $T$ and with $\partial_j$, and $A\varphi B=\sum_{a,b}(Ae_{ab})\varphi_{ab}B$ is a sum of operators with scalar $\varphi_{ab}$. The estimate behind S-Step 6,
+\begin{equation}\label{eq:HSbound}
+ \norm{\Lambda^p\varphi\Lambda^q}_{\Stwo}\le c_{p,q}\,\norm\varphi_{H^{|q|}}\qquad(p+q<-\tfrac32),
+\end{equation}
+is an estimate for the kernel $(2\pi)^{-3}\ip\xi^p\,\widehat\varphi(\xi-\eta)\,\ip\eta^q$ in Fourier space and holds with matrix-valued $\widehat\varphi$ too. S-Step 7 uses only (a), and that functions of $T$ commute with each other.
+
+\step{(a) cited, S-Step 8; (b) proved here}{Commutators with $x_j$ and with $\partial_j$.}\label{st:comm} (a) Let $K=A\varphi B$ with $\varphi\in C_c^\infty(\R^3;\R^{\nu\times\nu})$, where $A$ and $B$ are products of operators $\partial_i$ and $G$ as in Step~\ref{st:order} with $W\in C_c^\infty$. If the orders of $A$ and $B$ add up to $k<-3$, then $x_jK$ and $Kx_j$ are in $\Sone$ and $\tr[x_j,K]=0$. (b) Let $K\in\Sone$ map $\Sch$ into itself, and suppose that $\partial_jK-K\partial_j$, which is defined on $\Sch$, extends to an operator $Y\in\Sone$. Then $\tr Y=0$.
+
+(a) \why The function $x_j$ is scalar, so it commutes with the multiplication operators $\varphi$ and $W$. Therefore, as in \cite{S}, on $\Sch$
+\begin{equation}\label{eq:xcomm}
+ [x_j,\partial_i]=-\delta_{ij},\qquad[x_j,T]=2\partial_j,\qquad[x_j,G]=-G[x_j,T]G=-2G\partial_jG .
+\end{equation}
+So a commutator with $x_j$ lowers the order of $A$ and $B$, and $x_jK=[x_j,A]\varphi B+A(x_j\varphi)B$ is in $\Sone$. The cutoff functions $J_n=(1+|x|^2/n)^{-1}$ in S-Step 8 are scalar too.
+
+(b) Let $J_n=e^{-T/n}$. It maps $\Sch$ into itself, and $\partial_jJ_n=J_n\partial_j$ is bounded. On $\Sch$, and hence on $L^2$, $J_nYJ_n=(\partial_jJ_n)KJ_n-J_nK(\partial_jJ_n)$. Since $K\in\Sone$ and $J_n$ commutes with $\partial_jJ_n$,
+\[
+ \tr(\partial_jJ_n)KJ_n=\tr KJ_n(\partial_jJ_n)=\tr K(\partial_jJ_n)J_n=\tr J_nK(\partial_jJ_n).
+\]
+So $\tr J_nYJ_n=0$, and $J_nYJ_n\to Y$ in $\Sone$ by (C2).
+
+\section{A formula for \texorpdfstring{$R$}{R}}\label{sec:R}
+
+For $\alpha\ge0$ and $E>0$ let $G_0=(T+E)^{-1}$, $G=(T+\alpha V+E)^{-1}$, $Z=G-G_0$, $C_j=[\partial_j,G]$ and
+\[
+ F(\alpha,E)=\sum_{j=1}^3\norm{C_j}_{\Stwo}^2,\qquad D(\alpha,E)=\tr Z+\frac\alpha{8\pi\sqrt E}\int\tr V .
+\]
+In \cite{D} the facts below are proved with pointwise bounds for the kernels of $G$ and $G^2$, which come from the Feynman--Kac formula. For matrices we use operator inequalities instead.
+
+\step{proved here, instead of D-Step 8}{Trace class properties and derivatives.}\label{st:tc} By Steps~\ref{st:order} and \ref{st:trace} the operators
+\begin{equation}\label{eq:Z}
+ Z=-\alpha G_0VG=-\alpha GVG_0,\qquad C_j=[\partial_j,Z]=-\alpha G(\partial_jV)G,\qquad G^2-G_0^2=GZ+ZG_0
+\end{equation}
+and $GVG$, $GVGVG$, $G_0VG_0$ are in $\K_{-4}\subset\Sone$. They depend smoothly on $(\alpha,E)\in[0,\infty)\times(0,\infty)$ with values in $\Sone$, and
+\begin{equation}\label{eq:dZ}
+ \partial_\alpha\tr Z=-\tr GVG,\qquad\partial_\alpha^2\tr Z=2\tr GVGVG,\qquad\partial_E\tr Z=-\tr(G^2-G_0^2).
+\end{equation}
+$C_j$ is self-adjoint, because $G^*=G$ and $\partial_j^*=-\partial_j$. If $w$ is a bounded matrix-valued function with compact support, then $wG_0\in\Stwo$, because its kernel is in $L^2(\R^6)$, and $wG=wG_0(1-\alpha VG)\in\Stwo$. Both depend continuously on $(\alpha,E)$ in $\Stwo$, by the resolvent identity. In particular
+\begin{equation}\label{eq:first}
+ \tr G_0VG_0=\norm{vG_0}_{\Stwo}^2=\int\tr V(x)\,dx\int\frac{e^{-2\sqrt E|y|}}{16\pi^2|y|^2}\,dy=\frac1{8\pi\sqrt E}\int\tr V,\qquad D=\tr\bigl(Z+\alpha G_0VG_0\bigr).
+\end{equation}
+
+\step{proved here, instead of D-Step 9}{Properties of $D$.}\label{st:D} \emph{$D\ge0$, $0\le\alpha\,\partial_\alpha D\le2D$ and $\partial_ED\le0$. For fixed $\alpha$, $D=O(E^{-1/2})$ as $E\to0$ and $D=O(E^{-3/2})$ as $E\to\infty$. For fixed $E$, $D=O(\alpha^2)$ as $\alpha\to0$.}
+
+By \eqref{eq:Z}, $Z+\alpha G_0VG_0=-\alpha G_0V(G-G_0)=\alpha^2G_0VGVG_0$. So
+\begin{equation}\label{eq:D}
+ D=\alpha^2\tr\,(VG_0)^*G\,(VG_0)=\alpha^2\norm{G^{1/2}VG_0}_{\Stwo}^2\ge0 .
+\end{equation}
+Since $V(x)\ge0$ as a matrix, $G$ is nonincreasing in $\alpha$ and in $E$ as an operator, and $G\le G_0$. If $0\le A\le A'$ and $X$ are bounded operators, then $X^*AX\le X^*A'X$, so $\norm{A^{1/2}X}_{\Stwo}^2=\tr X^*AX\le\tr X^*A'X=\norm{A'^{1/2}X}_{\Stwo}^2$ with values in $[0,\infty]$. So $D/\alpha^2$ is nonincreasing in $\alpha$. Let $E\le E'$, with $G',G_0'$ for $E'$. Then $G'\le G$ and $G_0'^2\le G_0^2$, so
+\[
+ \norm{G'^{1/2}VG'_0}_{\Stwo}^2\le\norm{G^{1/2}VG'_0}_{\Stwo}^2=\norm{G'_0VG^{1/2}}_{\Stwo}^2\le\norm{G_0VG^{1/2}}_{\Stwo}^2=\norm{G^{1/2}VG_0}_{\Stwo}^2 .
+\]
+So $D$ is nonincreasing in $E$. By \eqref{eq:dZ} and \eqref{eq:first}
+\begin{equation}\label{eq:dD}
+ \partial_\alpha D=\tr G_0VG_0-\tr GVG,\qquad\partial_\alpha^2D=2\tr GVGVG=2\norm{G^{1/2}VG}_{\Stwo}^2\ge0 ,
+\end{equation}
+and $\partial_\alpha D=0$ at $\alpha=0$. So $\partial_\alpha D\ge0$. The inequality $\alpha\,\partial_\alpha D\le2D$ is the monotonicity of $D/\alpha^2$. Finally $G\le G_0$, \eqref{eq:D} and $V=v^2$ give
+\begin{equation}\label{eq:Dbound}
+ D\le\alpha^2\tr G_0VG_0VG_0=\alpha^2\tr\,(vG_0^2v)(vG_0v)=\alpha^2\iint\tr V(x)V(y)\,\frac{e^{-2\sqrt E|x-y|}}{32\pi^2\sqrt E\,|x-y|}\,dx\,dy .
+\end{equation}
+This is $O(E^{-1/2})$, and also $O(E^{-3/2})$, because $\int e^{-2\sqrt E|y|}|y|^{-1}dy=\pi/E$.
+
+\step{proved here, as D-Step 10}{$L'(\alpha)=\int_0^\infty\partial_\alpha D\,dE$ and $L(\alpha)=\int_0^\infty D\,dE$.}\label{st:L} Let $Q_E=v(T+E)^{-1}v$ for $E>0$ and $Q_0=BB^*$ with $B$ from Step~\ref{st:kappa}. For all $E\ge0$ the kernel of $Q_E$ is $v(x)v(y)e^{-\sqrt E|x-y|}/(4\pi|x-y|)$. So $E\mapsto Q_E\in\Stwo$ is continuous on $[0,\infty)$ and tends to $0$ as $E\to\infty$. Multiply $G=G_0-\alpha G_0VG$ by $v$ from both sides and use $V=v^2$: $vGv=Q_E-\alpha Q_E\,vGv$. Hence $vGv=(1+\alpha Q_E)^{-1}Q_E$ and
+\[
+ A_E:=v(G_0-G)v=\alpha Q_E^2(1+\alpha Q_E)^{-1}\qquad(E>0).
+\]
+The right side is continuous on $[0,\infty)$ with values in $\Sone$ and tends to $0$ as $E\to\infty$. At $E=0$ its trace is $\sum_j\alpha/(\kappa_j(\kappa_j+\alpha))=L'(\alpha)$. For $E>0$ the resolvent identity gives $A_{E'}-A_E=-(E'-E)\,v(G_0'G_0-G'G)v$. By the continuity of $vG_0$ and $vG$ in $\Stwo$ and by \eqref{eq:dD}
+\[
+ -\frac d{dE}\tr A_E=\tr v(G_0^2-G^2)v=\tr G_0VG_0-\tr GVG=\partial_\alpha D\ge0 .
+\]
+Integrate over $E\in(0,\infty)$ to get the first formula. Since $D$ and $L$ vanish at $\alpha=0$, the second follows by integration over $\alpha$ and Tonelli's theorem.
+
+\step{proved here, instead of D-Step 12}{$\tr x_jC_j=-\tr Z$ for each $j$.}\label{st:trans} Let $K=x_jZ$. By \eqref{eq:Z} and Step~\ref{st:comm}(a), $K$ and $x_jC_j$ are in $\Sone$, and $K$ maps $\Sch$ into itself by Step~\ref{st:order}. On $\Sch$
+\[
+ \partial_jK-K\partial_j=Z+x_j(\partial_jZ-Z\partial_j)=Z+x_jC_j\in\Sone .
+\]
+So $\tr(Z+x_jC_j)=0$ by Step~\ref{st:comm}(b). (Cyclicity as in Step~\ref{st:trace}(b) is not enough here, because $\partial_jK$ only has order $-3$.)
+
+\step{proved here, as D-Step 13}{Virial identity.}\label{st:virial} By \eqref{eq:xcomm}, and because $x_j$ commutes with the matrix-valued function $\partial_jV$, on $\Sch$
+\[
+ x_jC_j=-\alpha\,x_jG(\partial_jV)G=-\alpha\,G(x_j\partial_jV)G-2G\partial_jC_j .
+\]
+$G\partial_j$ and $\partial_jG$ are bounded and $C_j=C_j^*\in\Sone$. Taking adjoints, and then using $\partial_jG=G\partial_j+C_j$,
+\[
+ \tr G\partial_jC_j=-\tr C_j\,\partial_jG=-\tr\partial_jG\,C_j=-\tr G\partial_jC_j-\tr C_j^2 .
+\]
+So $2\tr G\partial_jC_j=-\norm{C_j}_{\Stwo}^2$. Taking traces, using Step~\ref{st:trans} and summing over $j=1,2,3$,
+\begin{equation}\label{eq:virial}
+ 3\tr Z=\alpha\tr G(x\cdot\nabla V)G-F .
+\end{equation}
+
+\step{proved here, as D-Steps 14 and 15}{$R(\alpha)=\frac12\int_0^\infty F(\alpha,E)\,dE$.}\label{st:F} For $s>0$ let $V_s(x)=s^2V(sx)$, and let $G^{(s)}$, $Z^{(s)}$ be the operators for $V_s$ and $s^2E$. With $(U_su)(x)=s^{3/2}u(sx)$ we have $T+\alpha V_s+s^2E=s^2U_s(T+\alpha V+E)U_s^{-1}$, so $\tr Z^{(s)}=s^{-2}\tr Z$. By Steps~\ref{st:order} and \ref{st:trace}, $Z^{(s)}=-\alpha(T+s^2E)^{-1}V_sG^{(s)}$ is differentiable in $s$ near $1$ with values in $\Sone$, and the derivative of $Z^{(s)}=G^{(s)}-(T+s^2E)^{-1}$ at $s=1$ is $-\alpha G(2V+x\cdot\nabla V)G-2E(G^2-G_0^2)$. Taking traces and inserting \eqref{eq:dZ},
+\begin{equation}\label{eq:dil}
+ -2\tr Z=2\alpha\,\partial_\alpha\tr Z-\alpha\tr G(x\cdot\nabla V)G+2E\,\partial_E\tr Z .
+\end{equation}
+With \eqref{eq:virial} this gives $F=(-1+2\alpha\partial_\alpha+2E\partial_E)\tr Z$. The operator in brackets annihilates $\alpha E^{-1/2}$, so $\tr Z$ may be replaced by $D$, and by Step~\ref{st:D}
+\begin{equation}\label{eq:F}
+ 0\le F=-D+2\alpha\,\partial_\alpha D+2E\,\partial_ED\le3D .
+\end{equation}
+Integrate over $E\in(0,\infty)$. By Step~\ref{st:D}, $ED\to0$ at both ends, so $\int_0^\infty E\,\partial_ED\,dE=-\int_0^\infty D\,dE$. With Step~\ref{st:L} and \eqref{eq:Lprime}, $\int_0^\infty F\,dE=-L+2\alpha L'-2L=2R(\alpha)<\infty$.
+
+\section{The upper bound for \texorpdfstring{$L$}{L}}\label{sec:L}
+
+\begin{proposition}\label{prop:L}
+$\displaystyle L(\alpha)\le\frac{\alpha^{3/2}}{6\pi}\int_{\R^3}\tr V(x)^{3/2}\,dx$ for all $\alpha>0$.
+\end{proposition}
+
+For $\nu=1$ this is Lieb's argument \cite{Lieb} with Jensen's inequality for the Feynman--Kac integral (D-Step 11). For matrices it is known too: it is \cite[Corollary 3.2]{FLS} for $d=3$ and $f(\mu)=e^{-\alpha\mu}-1+\alpha\mu$. There, Jensen's inequality is replaced by H\"older's inequality for traces and the inequality between the geometric and the arithmetic mean. Since \cite{FLS} leave out some technical points, we give a complete proof.
+
+Let $H=T+\alpha V$ with domain $H^2$ and $b=\alpha\sup\norm V$. Let $p_t(x)=(4\pi t)^{-3/2}e^{-|x|^2/4t}$, so that $e^{-tT}$ has the kernel $p_t(x-y)$ times the unit matrix. Let $\chi$ be the indicator function of a ball which contains the support of $V$. Since $\int p_s^2\,dx=p_{2s}(0)$, every operator $X$ with a kernel that satisfies $\norm{X(x,y)}\le p_s(x-y)$ has the property
+\begin{equation}\label{eq:heatHS}
+ \norm{X\chi}_{\Stwo}+\norm{\chi X}_{\Stwo}\le c\,s^{-3/4}
+\end{equation}
+with $c$ independent of $s$. Fix $t>0$. For $n\in\mathbb N$ let $\tau=t/n$, and for $0\le k<n$ let
+\[
+ M_\tau(x)=e^{-\tau\alpha V(x)},\qquad Y_\tau=e^{-\tau T/2}M_\tau\,e^{-\tau T/2},\qquad s_k=(k+\tfrac12)\tau,\qquad X_k=Y_\tau^k\,e^{-\tau T/2}.
+\]
+
+\step{proved here}{An inequality for $Y_\tau^n$.}\label{st:trotter} \emph{$Y_\tau^n-e^{-tT}\in\Sone$ and}
+\begin{equation}\label{eq:GT}
+ \tr\bigl(Y_\tau^n-e^{-tT}\bigr)\le(4\pi t)^{-3/2}\int_{\R^3}\tr\bigl(e^{-\alpha tV(x)}-1\bigr)dx .
+\end{equation}
+Since $Y_\tau-e^{-\tau T}=-e^{-\tau T/2}(1-M_\tau)e^{-\tau T/2}$, a telescoping sum gives
+\begin{equation}\label{eq:tele}
+ Y_\tau^n-e^{-tT}=-\sum_{k=0}^{n-1}X_k\,(1-M_\tau)\,e^{-(t-s_k)T}.
+\end{equation}
+For $k\ge1$ the kernel of $X_k$ is
+\[
+ X_k(x,y)=\int p_{\tau/2}(x-x_1)M_\tau(x_1)\,p_\tau(x_1-x_2)M_\tau(x_2)\cdots M_\tau(x_k)\,p_\tau(x_k-y)\,dx_1\cdots dx_k .
+\]
+Since $V\ge0$ we have $\norm{M_\tau(x)}\le1$, and so $\norm{X_k(x,y)}\le p_{s_k}(x-y)$. This also holds for $k=0$. We have $1-M_\tau=\chi(1-M_\tau)\chi$ and $\norm{1-M_\tau}\le b\tau$. By \eqref{eq:heatHS} every term in \eqref{eq:tele} is in $\Sone$ with
+\begin{equation}\label{eq:term}
+ \norm{X_k(1-M_\tau)e^{-(t-s_k)T}}_{\Sone}\le c\,\tau\,s_k^{-3/4}(t-s_k)^{-3/4},
+\end{equation}
+and its trace is given by the absolutely convergent integral over the kernels of the two Hilbert--Schmidt factors. Write also $e^{-(t-s_k)T}$ as a product of $n-k-1$ factors $e^{-\tau T}$ and one factor $e^{-\tau T/2}$. The two half steps at the ends combine to one step, so with $x_{n+1}=x_1$
+\[
+ \tr X_k(1-M_\tau)e^{-(t-s_k)T}=\int\prod_{i=1}^np_\tau(x_i-x_{i+1})\;\tr\bigl[M_\tau(x_1)\cdots M_\tau(x_k)\bigl(1-M_\tau(x_{k+1})\bigr)\bigr]\,dx_1\cdots dx_n .
+\]
+The sum over $k$ telescopes under the integral, and
+\begin{equation}\label{eq:pathtrace}
+ \tr\bigl(Y_\tau^n-e^{-tT}\bigr)=\int\prod_{i=1}^np_\tau(x_i-x_{i+1})\;\bigl(\tr\bigl[M_\tau(x_1)M_\tau(x_2)\cdots M_\tau(x_n)\bigr]-\nu\bigr)\,dx_1\cdots dx_n .
+\end{equation}
+The matrices $M_\tau(x_i)$ are positive, and $M_\tau(x_i)^n=e^{-\alpha tV(x_i)}$. H\"older's inequality (C2) and the inequality between the geometric and the arithmetic mean give
+\begin{equation}\label{eq:hoelder}
+ \tr\bigl[M_\tau(x_1)\cdots M_\tau(x_n)\bigr]\le\prod_{i=1}^n\bigl(\tr e^{-\alpha tV(x_i)}\bigr)^{1/n}\le\frac1n\sum_{i=1}^n\tr e^{-\alpha tV(x_i)} .
+\end{equation}
+Insert this into \eqref{eq:pathtrace}. In the term with $\tr e^{-\alpha tV(x_i)}-\nu$ integrate over all variables except $x_i$. This gives the factor $p_t(0)=(4\pi t)^{-3/2}$ for every $i$ and proves \eqref{eq:GT}.
+
+\step{proved here}{The limit $n\to\infty$.}\label{st:limit} \emph{For all $t>0$, $e^{-tH}-e^{-tT}\in\Sone$ with $\norm{e^{-tH}-e^{-tT}}_{\Sone}\le c\,t^{-1/2}$, where $c$ does not depend on $t$, and with $\psi(s)=e^{-s}-1+s$}
+\begin{equation}\label{eq:h}
+ h(t):=\tr\bigl(e^{-tH}-e^{-tT}\bigr)+\frac{\alpha t}{(4\pi t)^{3/2}}\int\tr V\le\bar h(t):=(4\pi t)^{-3/2}\int_{\R^3}\tr\psi\bigl(\alpha tV(x)\bigr)dx .
+\end{equation}
+
+First we show that
+\begin{equation}\label{eq:trotter}
+ \norm{Y_\tau^k-e^{-k\tau H}}\to0\quad\text{as }\tau\to0,\text{ uniformly for }k\tau\le t .
+\end{equation}
+Let $f\in H^2$. By Duhamel's formula and by the definition of $Y_\tau$
+\[
+ e^{-\tau H}f=e^{-\tau T}f-\int_0^\tau e^{-(\tau-s)T}\alpha V\,e^{-sH}f\,ds,\qquad Y_\tau f=e^{-\tau T}f-e^{-\tau T/2}(1-M_\tau)e^{-\tau T/2}f .
+\]
+We have $\norm{(1-e^{-sT})g}\le s\norm{Tg}$ and $\norm{(1-e^{-sH})g}\le s\norm{Hg}$ for $g\in H^2$, $V$ maps $H^2$ into itself, and $\norm{1-M_\tau-\tau\alpha V}\le c\,\tau^2$. So both correction terms are $\tau\alpha Vf$ up to an error $c\,\tau^2\norm f_{H^2}$, and $\norm{(Y_\tau-e^{-\tau H})f}\le c\,\tau^2\norm f_{H^2}$. By the spectral theorem $\norm{e^{-sH}f}_{H^2}\le c(1+s^{-1})\norm f$ for $s>0$. Moreover $\norm{Y_\tau-e^{-\tau H}}\le2b\tau$. Since $\norm{Y_\tau}\le1$,
+\[
+ \norm{Y_\tau^k-e^{-k\tau H}}\le\sum_{j=0}^{k-1}\bigl\lVert Y_\tau^{k-1-j}(Y_\tau-e^{-\tau H})e^{-j\tau H}\bigr\rVert\le2b\tau+\sum_{j=1}^{k-1}c\,\tau^2\Bigl(1+\frac1{j\tau}\Bigr)\le c\,\tau\,(1+t+\ln n).
+\]
+This proves \eqref{eq:trotter}.
+
+Now let $0<s<t$ and choose $k=k_n(s)$ with $k\tau\le s<(k+1)\tau$. As $n\to\infty$, $X_k\to e^{-sH}$ strongly by \eqref{eq:trotter}. By \eqref{eq:heatHS} the operators $X_k\chi$ are bounded in $\Stwo$, so $X_k\chi\to e^{-sH}\chi$ weakly in $\Stwo$, and $\norm{e^{-sH}\chi}_{\Stwo}\le c\,s^{-3/4}$. Moreover $\frac1\tau(1-M_\tau)\to\alpha V$ uniformly, and $\chi e^{-(t-s_k)T}\to\chi e^{-(t-s)T}$ in $\Stwo$. Therefore
+\[
+ \tr X_k\,\tfrac1\tau(1-M_\tau)\,e^{-(t-s_k)T}\to\tr e^{-sH}\alpha V\,e^{-(t-s)T}\qquad(0<s<t).
+\]
+Since $s_k\ge\frac s2$ and $t-s_k\ge\frac{t-s}2$, the left side is at most $c\,s^{-3/4}(t-s)^{-3/4}$ by \eqref{eq:term}. By \eqref{eq:tele} and dominated convergence
+\[
+ \tr\bigl(Y_\tau^n-e^{-tT}\bigr)=-\int_0^t\tr X_k\,\tfrac1\tau(1-M_\tau)\,e^{-(t-s_k)T}\,ds\;\longrightarrow\;-\int_0^t\tr e^{-sH}\alpha V\,e^{-(t-s)T}\,ds .
+\]
+The integrand on the right is the trace of an operator with trace norm at most $c\,s^{-3/4}(t-s)^{-3/4}$. So by Duhamel's formula $e^{-tH}-e^{-tT}=-\int_0^te^{-sH}\alpha Ve^{-(t-s)T}ds$ is in $\Sone$, its trace norm is at most $c\int_0^ts^{-3/4}(t-s)^{-3/4}ds=c\,t^{-1/2}$, and the limit above is its trace. Now let $n\to\infty$ in \eqref{eq:GT} and add $\alpha t(4\pi t)^{-3/2}\int\tr V$ to both sides.
+
+\step{proved here}{Proof of Proposition~\ref{prop:L}.}\label{st:propL} By the spectral theorem $Z=\int_0^\infty e^{-tE}(e^{-tH}-e^{-tT})\,dt$. By Step~\ref{st:limit} and Fubini's theorem, applied to $\sum_i\ip{e_i,\,\cdot\;e_i}$ with an orthonormal basis $(e_i)$, we may take the trace under the integral. Since $\int_0^\infty e^{-tE}\alpha t(4\pi t)^{-3/2}dt=\frac\alpha{8\pi\sqrt E}$, we get $D(\alpha,E)=\int_0^\infty e^{-tE}h(t)\,dt\le\int_0^\infty e^{-tE}\,\bar h(t)\,dt$. Since $\bar h\ge0$, Step~\ref{st:L} and Tonelli's theorem give
+\[
+ L(\alpha)=\int_0^\infty D\,dE\le\int_0^\infty\bar h(t)\,\frac{dt}t=\frac1{(4\pi)^{3/2}}\int_{\R^3}\int_0^\infty t^{-5/2}\,\tr\psi\bigl(\alpha tV(x)\bigr)\,dt\,dx .
+\]
+For each eigenvalue $\lambda$ of $V(x)$ the inner integral is $(\alpha\lambda)^{3/2}\int_0^\infty s^{-5/2}\psi(s)\,ds=(\alpha\lambda)^{3/2}\,\frac{4\sqrt\pi}3$. So the right side is $\frac{\alpha^{3/2}}{8\pi^{3/2}}\cdot\frac{4\sqrt\pi}3\int\tr V^{3/2}=\frac{\alpha^{3/2}}{6\pi}\int\tr V^{3/2}$.\qed
+
+\section{Words}\label{sec:words}
+
+Fix $\delta>0$. For $\alpha,E>0$ let, as in \cite{S},
+\begin{equation}\label{eq:u}
+ G=\bigl(T+\alpha(V+\delta)+E\bigr)^{-1},\qquad u=E\,G,\qquad P_j=E^{-1/2}\partial_j\quad(j=1,2,3),
+\end{equation}
+where $\delta$ stands for $\delta$ times the unit matrix. A \emph{word} with $m\ge1$ factors $u$ and $e\ge0$ pairs is an operator
+\begin{equation}\label{eq:word}
+ w=\sum_{j_1,\dots,j_e=1}^3p_0\,u\,p_1\,u\cdots p_{m-1}\,u ,
+\end{equation}
+where each $p_g$ is a product of operators $P_{j_i}$ and each index $j_i$ occurs exactly twice. The $P_j$ commute with each other. So $w$ is given by $m$ and by $e$ pairs $\{g,h\}$ of \emph{gaps} $g,h\in\{0,\dots,m-1\}$, and we write $w=(m;\{g_1,h_1\},\dots,\{g_e,h_e\})$. For instance $(2;\{0,1\})=\sum_jP_juP_ju$ and $(2;\{0,0\})=\sum_jP_jP_juu$. We write $w[V]$ for \eqref{eq:word} and $w[0]$ for the same expression with $V=0$. A word is \emph{admissible} if $m\ge e+1$. A linear combination of admissible words is \emph{balanced} if for every $(m,e)$ the coefficients of the words with these $m$ and $e$ add up to zero.
+
+The sums in \eqref{eq:word} run over the three directions in space. Matrix indices and the number $\nu$ do not occur in the definitions of this section. So words, the combinations $\mathfrak G(m;\mathcal E)$ and the maps $\Theta$, $\Omega$ below are the same objects as in \cite{S}, and an identity between them which holds in \cite{S} holds here. What we have to check is that the analytic statements about the operators remain true on $L^2(\R^3;\R^\nu)$.
+
+\step{cited, S-Step 9}{The functional $\tau_E$.}\label{st:tau} If $w$ is admissible, then $w[V]-w[0]\in\Sone$. The number $\tau_E(w)=\tr(w[V]-w[0])$ does not change if the gaps are rotated, $g\mapsto g+1$ mod $m$, or reflected, $g\mapsto-g$ mod $m$. We extend $\tau_E$ linearly and identify words that differ by a rotation or a reflection.
+
+\why With $G_0=(T+\alpha\delta+E)^{-1}$ and $u_0=EG_0$ we have $u-u_0=-\alpha E\,GVG_0\in\K_{-4}$, so $w[V]-w[0]\in\K_{2e-2m-2}\subset\K_{-4}\subset\Sone$. A rotation uses only the cyclicity in Step~\ref{st:trace}(b). A reflection is the adjoint: $u^*=u$, because $V(x)$ is symmetric, $P_j^*=-P_j$ with an even number of factors $P$, and $\tr A^*=\tr A$ on the real space $L^2$. So the order of the operators is reversed, but no two values $V(x)$, $V(y)$ are ever commuted.
+
+\step{cited, S-Step 10}{Gauge identities.}\label{st:gauge} Let $m\ge1$ and let $\mathcal E$ be a list of $e'$ pairs of gaps in $\{0,\dots,m-1\}$. Let $W_j$ be the operator \eqref{eq:word} for $(m;\mathcal E)$ with one more factor $P_j$ in gap $0$. For $0\le g<m$ let $s_g(h)=h$ for $h\le g$ and $s_g(h)=h+1$ for $h>g$. By the product rule and \eqref{eq:xcomm}, $\sum_j[\sqrt E\,x_j,W_j]$ is the combination of words
+\begin{equation}\label{eq:gauge}
+\begin{split}
+ \mathfrak G(m;\mathcal E)=-3\,(m;\mathcal E)&-2\sum_{g=0}^{m-1}\bigl(m+1;s_g\mathcal E,\{0,g+1\}\bigr)\\
+ &-\sum_{\{h,h'\}\in\mathcal E}\Bigl[\bigl(m;\mathcal E\setminus\{h,h'\},\{0,h\}\bigr)+\bigl(m;\mathcal E\setminus\{h,h'\},\{0,h'\}\bigr)\Bigr].
+\end{split}
+\end{equation}
+(a) If $m\ge e'+2$, then $\tau_E(\mathfrak G(m;\mathcal E))=0$. (b) If $m=e'+1$ and $\mathcal E'$ is another list of $e'$ pairs, then $\tau_E(\mathfrak G(m;\mathcal E)-\mathfrak G(m;\mathcal E'))=0$.
+
+\why The proof uses three facts. First, $[\sqrt E\,x_j,P_i]=-\delta_{ij}$ and $[\sqrt E\,x_j,u]=-2uP_ju$, which is \eqref{eq:xcomm}. Second, $\tr[x_j,K]=0$ from Step~\ref{st:comm}(a), for $K=W_j[V]-W_j[0]$ in (a) and for $K=W_j-W_j'$ in (b). These are finite sums of products as in Step~\ref{st:comm}(a), of order at most $-5$ in (a) and $-4$ in (b). Third, in (b), $[P_i,u]=-\alpha\sqrt E\,G(\partial_iV)G\in\K_{-4}$, now with the matrix-valued function $\partial_iV$. In all of this the order of the factors $u$ is kept.
+
+\step{cited, S-Steps 11 and 12, one formula changes}{Derivatives and limits.}\label{st:der} For a word $w$ let $w^{(g)}$, respectively $w^{[g]}$, be the word in which $u$ number $g$, the one behind gap $g$, is replaced by $u^2$, respectively by $\sum_auP_aP_au$. Let
+\begin{equation}\label{eq:maps}
+ \Theta w=-e\,w-\sum_{g=0}^{m-1}w^{[g]},\qquad\Omega w=(m-e)\,w-\sum_{g=0}^{m-1}w^{(g)} .
+\end{equation}
+For admissible $w$ the function $\tau_E(w)$ is smooth in $(\alpha,E)\in(0,\infty)^2$, and
+\begin{equation}\label{eq:der}
+ E\partial_E\,\tau_E(w)=\tau_E(\Omega w),\qquad(\alpha\partial_\alpha+E\partial_E)\,\tau_E(w)=\tau_E(\Theta w).
+\end{equation}
+If $f$ is balanced, then $\tau_E(f)\to0$ as $E\to0$ and as $E\to\infty$, locally uniformly in $\alpha\in(0,\infty)$.
+
+\why Smoothness is Steps~\ref{st:order} and \ref{st:trace}. The formulas \eqref{eq:der} follow from $E\partial_EP_j=-\frac12P_j$, $E\partial_Eu=u-u^2$ and
+\begin{equation}\label{eq:A}
+ -\alpha\partial_\alpha u=E\,G\,\alpha(V+\delta)\,G=u-u^2+\sum_auP_aP_au ,
+\end{equation}
+which is $\alpha(V+\delta)=G^{-1}-T-E$, multiplied by $G$ from both sides. This is an identity of operators and does not use that $V$ is scalar. The limit $E\to0$ is Step~\ref{st:order} with $\mu=\alpha\delta+E$, which gives $\tau_E(w)=O(E^{m-e})$.
+
+For $E\to\infty$, \cite{S} uses the variable $y=\sqrt E\,x$ and writes $\varphi_E(y)=\varphi(y/\sqrt E)$. Then $P_j=\partial/\partial y_j$, $u=(T_y+1+\alpha\delta/E+\alpha V_E/E)^{-1}$, and $\tau_E(f)$ is a finite sum of terms $\pm\alpha E^{-3/2}\tr\psi_EX$, where $\psi=\partial_iV$ and $X$ is a product of factors $u$ and $\partial/\partial y_j$ of order at most $-5$. This uses only cyclicity and $[P_i,u]=-\alpha E^{-3/2}u\,(\partial_iV)_E\,u$. Let $X_0$ be the same product with $V=0$. It is a scalar Fourier multiplier $h(\xi)$, $|h(\xi)|\le c\ip\xi^{-5}$, times the unit matrix. So the formula that changes is
+\[
+ \tr\psi_EX_0=(2\pi)^{-3}\int h(\xi)\,d\xi\int\tr\psi_E(y)\,dy=0,\qquad\text{because}\quad\int\partial_iV\,dx=0 .
+\]
+The difference $X-X_0$ is a finite sum of terms $-\alpha E^{-1}A'V_EB'$, where the orders of $A'$ and $B'$ add up to at most $-7$. By \eqref{eq:HSbound}, $\norm{\psi_EA'V_EB'}_{\Sone}\le c\,E^{3/2}$, where $c$ may depend on $\nu$. So $\tau_E(f)=O(E^{-3/2}E^{-1}E^{3/2})=O(E^{-1})$.
+
+\begin{proposition}\label{prop:cert}
+Let $r=(2;\{0,1\})-(2;\{0,0\})$ and let $p$ be a real polynomial. Suppose that
+\begin{equation}\label{eq:identity}
+ p(\Theta)r=q+\sum_i\lambda_i\,\mathfrak G_i+\Omega f,
+\end{equation}
+where the $\mathfrak G_i$ are combinations of words as in Step~\ref{st:gauge} (a) or (b), $\lambda_i\in\R$, $f$ is balanced, and $q$ is a combination of admissible words with $\tau_E(q)\ge0$ for all $\alpha,E,\delta>0$. Then $p(\theta)R(\alpha)\ge0$ for all $\alpha>0$.
+\end{proposition}
+
+\step{cited, S-Steps 13 and 14}{Proof of Proposition~\ref{prop:cert}.}\label{st:cert} \why S-Step 13 computes
+\[
+ \tau_E(r)=\frac12\sum_j\tr[P_j,u]^2=\frac E2\sum_j\norm{[\partial_j,G]}_{\Stwo}^2=\frac E2\,F(\alpha,E+\alpha\delta)\ge0
+\]
+with $F$ from Section~\ref{sec:R}. This holds here, because $[\partial_j,G]$ is self-adjoint. Hence, by Step~\ref{st:F},
+\[
+ R_\delta(\alpha):=\int_0^\infty\tau_E(r)\,\frac{dE}E=\frac12\int_{\alpha\delta}^\infty F(\alpha,E)\,dE\le R(\alpha),\qquad R_\delta(\alpha)\uparrow R(\alpha)\quad(\delta\downarrow0).
+\]
+S-Step 14 uses only this, Steps~\ref{st:gauge} and \ref{st:der}, and the smoothness of $R$ (Step~\ref{st:deduce}). It works with numbers $\tau_E(w)$ and not with operators, so nothing changes. We recall the idea. By \eqref{eq:der}, $\theta\,\tau_{\alpha\eta}(w)=\tau_{\alpha\eta}(\Theta w)$ for fixed $\eta=E/\alpha$. So $p(\theta)$, applied to $\int_\varepsilon^{\varepsilon'}\tau_{\alpha\eta}(r)\,\frac{d\eta}\eta$, gives $\int_\varepsilon^{\varepsilon'}\tau_{\alpha\eta}(q)\,\frac{d\eta}\eta\ge0$ plus the difference of the values of $\tau_{\alpha\eta}(f)$ at $\eta=\varepsilon'$ and $\eta=\varepsilon$. This difference vanishes as $\varepsilon\to0$, $\varepsilon'\to\infty$. Then $\delta\downarrow0$. The limits are taken after integration against a test function of $\alpha$.\qed
+
+\step{cited, S-Step 15}{Squares.}\label{st:squares} A \emph{monomial} with $n\in\{0,1,2,3\}$ free indices is a family of operators $X_I=\sum p_0\,u\,p_1\,u\cdots u\,p_t$, $I=(i_1,\dots,i_n)\in\{1,2,3\}^n$, with $t\ge0$ factors $u$, where $p_0,\dots,p_t$ are products of $P$'s, the indices $i_1,\dots,i_n$ occur once each, and all other indices occur twice and are summed. Let $k$ be the number of factors $P$ in $X_I$. Let $\Pi$ be one of the orthogonal projections in $(\R^3)^{\otimes n}$ listed in \cite{S}, let $X^{(1)},\dots,X^{(\ell)}$ be real linear combinations of monomials with the same $n$ such that $\sum_J\Pi_{IJ}X^{(\mu)}_J[0]=0$, let $(z_{\mu\sigma})$ be a real positive semidefinite matrix and $l,l'\in\{0,1\}$. Consider
+\begin{align}
+ q&=\sum_{\mu,\sigma}z_{\mu\sigma}\sum_{I,J}\Pi_{IJ}\;u^l\,X^{(\mu)}_I\,u^{l'}\bigl(X^{(\sigma)}_J\bigr)^*,\label{eq:sq1}\\
+ q&=\sum_{\mu,\sigma}z_{\mu\sigma}\sum_{I,J}\Pi_{IJ}\;X^{(\mu)}_I\,\Bigl(u-u^2+\sum_auP_aP_au\Bigr)\bigl(X^{(\sigma)}_J\bigr)^*.\label{eq:sq2}
+\end{align}
+Assume that every monomial satisfies $2t+l+l'\ge k+1$ in the first case and $2t\ge k$ in the second. Then $q$ is a combination of admissible words and $\tau_E(q)\ge0$.
+
+\why $\Pi$ acts on the indices of the space directions, and $(z_{\mu\sigma})$ on the list of combinations. So, as in \cite{S}, $q[V]$ is a finite sum of operators $u^l\,Y\,u^{l'}\,Y^*$ or $Y\!A\,Y^*$ on $L^2(\R^3;\R^\nu)$, with $Y[0]=0$, hence $q[0]=0$ and $\tau_E(q)=\tr q[V]$, and with
+\[
+ A=u-u^2+\sum_auP_aP_au=\frac\alpha E\,u(V+\delta)u\ge0
+\]
+by \eqref{eq:A}. Here the matrix inequality $V(x)+\delta\ge0$ is used. By Step~\ref{st:trace} these operators are in $\Sone$, with the same orders as in \cite{S}. Their traces are nonnegative: $Yu^{l'}Y^*$ is a nonnegative operator $S\in\Sone$ with $\tr u^lS=\tr S^{1/2}u^lS^{1/2}\ge0$, and $Y\!A\,Y^*\ge0$. For $V=0$ every monomial is a scalar Fourier multiplier times the unit matrix, so the condition on $X^{(\mu)}[0]$ does not depend on $\nu$.
+
+\section{End of the proof}
+
+\step{proved here, also exact computation}{Theorem~\ref{thm:three}(a): $\theta R\ge0$.}\label{st:mono} We apply Proposition~\ref{prop:cert} with $p(s)=s$. Let $X=\sum_i(P_iuP_i-uP_iP_i)$. This is \eqref{eq:sq1} with $n=0$, $l=0$, $l'=1$: the two monomials have $t=1$ and $k=2$, so $2t+l+l'=3=k+1$, and $X[0]=0$. By Step~\ref{st:squares}, $\tau_E(XuX^*)\ge0$. \emph{We claim that}
+\begin{equation}\label{eq:mono}
+ \Theta r=2\,XuX^*+\tfrac12\bigl[\mathfrak G(2;\{0,1\})-\mathfrak G(2;\{1,1\})\bigr].
+\end{equation}
+The bracket is of the form (b) in Step~\ref{st:gauge}, with $m=2$ and $e'=1$. So \eqref{eq:mono} and Proposition~\ref{prop:cert} give $\theta R\ge0$.
+
+To check \eqref{eq:mono} we multiply out and use rotations and reflections of the gaps. From \eqref{eq:maps}, \eqref{eq:gauge} and $X^*=\sum_j(P_juP_j-P_jP_ju)$,
+\begin{align*}
+ \Theta r&=-(2;\{0,1\})+(2;\{0,0\})-2\,(3;\{0,1\},\{2,2\})+2\,(3;\{0,0\},\{1,1\}),\\
+ XuX^*&=(3;\{0,1\},\{0,2\})-2\,(3;\{0,1\},\{2,2\})+(3;\{0,0\},\{1,1\}),\\
+ \mathfrak G(2;\{0,1\})&=-4\,(2;\{0,1\})-(2;\{0,0\})-4\,(3;\{0,1\},\{0,2\}),\\
+ \mathfrak G(2;\{1,1\})&=-2\,(2;\{0,1\})-3\,(2;\{0,0\})-4\,(3;\{0,1\},\{2,2\}).
+\end{align*}
+The five coefficients in \eqref{eq:mono} agree. (In \cite{D} this inequality is proved by a different calculation, D-Steps 16--21. For $\delta=0$ the square is $\tau_E(XuX^*)=E\,\norm{\sum_iC_i\partial_iG^{1/2}}_{\Stwo}^2$.)
+
+Finally \eqref{eq:Lprime} gives $R'=\alpha L''-\frac12L'=\alpha^{3/2}P'$. So $P'\ge0$.
+
+\step{proved here, as D-Step 23}{Theorem~\ref{thm:three}(b).}\label{st:P} Let $0<\alpha_0<\alpha$. By Step~\ref{st:mono}, \eqref{eq:Lprime}, $L\ge0$ and Proposition~\ref{prop:L}
+\[
+ \tfrac23P(\alpha_0)\bigl(\alpha^{3/2}-\alpha_0^{3/2}\bigr)\le\int_{\alpha_0}^\alpha\sqrt s\,P(s)\,ds=L(\alpha)-L(\alpha_0)\le\frac{\alpha^{3/2}}{6\pi}\int\tr V^{3/2}.
+\]
+Divide by $\alpha^{3/2}$ and let $\alpha\to\infty$: $P(\alpha_0)\le\frac1{4\pi}\int\tr V^{3/2}$.
+
+\step{exact computation, S-Step 16}{Theorem~\ref{thm:three}(c).}\label{st:exact} For $p=p_1$ and for $p=p_2$ the certificates of \cite{S}, the files \texttt{ineq\_b8\_1.json} and \texttt{ineq\_b8\_2.json}, contain an identity \eqref{eq:identity} in which $q$ is a sum of $36$ expressions \eqref{eq:sq1} and \eqref{eq:sq2} with rational data, together with gauge terms as in Step~\ref{st:gauge} (a), (b) and a balanced $f$. The program checks that the matrices $(z_{\mu\sigma})$ are positive definite, that all conditions in Steps~\ref{st:gauge} and \ref{st:squares} hold, and that the coefficients of all words on the two sides agree after words have been replaced by a normal form under rotations and reflections.
+
+\why The identity is an identity between formal linear combinations of words, modulo rotations and reflections. It contains neither $V$ nor $\nu$. By Steps~\ref{st:tau}--\ref{st:squares} all rules which are used in the computation hold for matrix-valued $V$. So Proposition~\ref{prop:cert} gives $p_1(\theta)R\ge0$ and $p_2(\theta)R\ge0$.
+
+This completes the proof of Theorem~\ref{thm:three}. By Step~\ref{st:deduce} it implies Theorem~\ref{thm:matrix}, and by Step~\ref{st:main} Theorem~\ref{thm:main}.\qed
+
+\section{What rests on what}\label{sec:ledger}
+
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+steps & content & mark & uses\\
+\midrule
+\ref{st:smooth}--\ref{st:main} & Theorem~\ref{thm:matrix} $\Rightarrow$ Theorem~\ref{thm:main} & proved here & (C1), (C2)\\
+\ref{st:kappa} & $\kappa_j$, Birman--Schwinger bound & proved here & (C2)\\
+\ref{st:deduce} & Theorem~\ref{thm:three} $\Rightarrow$ Theorem~\ref{thm:matrix} & cited, S-Steps 1--3, & Step~\ref{st:kappa}\\
+ & & exact computation & \\
+\ref{st:order}--\ref{st:comm} & operators of finite order & cited, S-Steps 5--8 & (C2)\\
+ & Step~\ref{st:comm}(b) & proved here & (C2)\\
+\ref{st:tc}--\ref{st:F} & $L=\int D\,dE$, $R=\frac12\int F\,dE$ & proved here & Steps~\ref{st:kappa}, \ref{st:order}--\ref{st:comm}, (C2)\\
+\ref{st:trotter}--\ref{st:propL} & bound for $L$ & proved here, known \cite{FLS} & Step~\ref{st:L}, (C2)\\
+\ref{st:tau}--\ref{st:squares} & words, Proposition~\ref{prop:cert}, squares & cited, S-Steps 9--15 & Steps~\ref{st:deduce}--\ref{st:comm}, \ref{st:F}\\
+\ref{st:mono} & $\theta R\ge0$ & proved here, & Steps~\ref{st:gauge}--\ref{st:squares}\\
+ & & also exact computation & \\
+\ref{st:P} & bound for $P$ & proved here & Steps~\ref{st:mono}, \ref{st:propL}\\
+\ref{st:exact} & $p_1(\theta)R\ge0$, $p_2(\theta)R\ge0$ & exact computation, S-Step 16 & Steps~\ref{st:tau}--\ref{st:squares}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}[numerical only, not used]
+Let $\omega(x)\in S^3\subset\R^4$ be the inverse stereographic projection of $x\in\R^3$, and let $V(x)=\frac4{(1+|x|^2)^2}\,\omega(x)\omega(x)^{\mathsf T}$. This is a potential of rank one with $\nu=4$, and in general $V(x)V(y)\ne V(y)V(x)$. As in \cite[Section 1]{D} the numbers $1/\kappa$ are the eigenvalues of $\omega^{\mathsf T}(-\Delta_{S^3}+\frac34)^{-1}\omega$ on $L^2(S^3)$. If $g$ is a spherical harmonic of degree $n-1$, then the part of $\omega_ig$ of degree $n$ has the weight $\frac{n+1}{2n}$ in $\sum_i\norm{\omega_ig}^2$, and the part of degree $n-2$ has the weight $\frac{n-1}{2n}$. So
+\[
+ \frac1\kappa=\frac{n+1}{2n}\cdot\frac1{(n+1)^2-\frac14}+\frac{n-1}{2n}\cdot\frac1{(n-1)^2-\frac14}=\frac12\Bigl(\frac1{n^2-\frac14}+\frac1{n^2-\frac94}\Bigr),
+\]
+with multiplicity $n^2$, $n\ge1$.
+The program \texttt{test\_spin.py} evaluates the sums \eqref{eq:LPR} for this example, for eight potentials of a similar kind with spin matrices ($\nu\le7$) and for the scalar potential $V=\frac4{(1+|x|^2)^2}$. On a grid of values of $\alpha$ all inequalities in Theorem~\ref{thm:three} and Proposition~\ref{prop:L} were satisfied. An earlier program, \texttt{test\_matrix.py}, found no violation of Theorem~\ref{thm:three} for some radial $2\times2$ potentials. The program \texttt{test\_order4.py} checks the identities in Steps~\ref{st:F}, \ref{st:gauge} and \ref{st:mono} at order $\alpha^4$ for a fixed cyclic order of the four factors $V$, with relative errors below $10^{-4}$. This is the lowest order at which these identities say more for matrices than for scalar $V$.
+
+The case $d=3$, $\nu=1$ of Theorem~\ref{thm:main} has been checked with the proof assistant Lean (files published together with \cite{S}). The extension in this paper has not.
+\end{remark}
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{D} L. J. Domeisen, \emph{A smaller constant in the Cwikel--Lieb--Rozenblum bound in three dimensions}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25528419}{doi:10.5281/zenodo.25528419}.
+\bibitem{S} L. J. Domeisen, \emph{The Cwikel--Lieb--Rozenblum bound in three dimensions with constant $0.084$}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25579233}{doi:10.5281/zenodo.25579233}.
+\bibitem{AL} M. Aizenman and E. H. Lieb, On semiclassical bounds for eigenvalues of Schr\"odinger operators, \emph{Phys. Lett. A} \textbf{66} (1978), 427--429.
+\bibitem{An} Anonymous, \emph{Comparing Brownian bridge deficits in the Cwikel--Lieb--Rozenblum inequality}, unrefereed preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25523248}{doi:10.5281/zenodo.25523248}.
+\bibitem{CR} T. Carvalho Corso and T. Ried, On a variational problem related to the Cwikel--Lieb--Rozenblum and Lieb--Thirring inequalities, \emph{Comm. Math. Phys.} \textbf{406} (2025), article 50.
+\bibitem{F} R. L. Frank, \emph{The Lieb--Thirring inequalities: recent results and open problems}, preprint, 2020, \href{https://arxiv.org/abs/2007.09326}{arXiv:2007.09326}.
+\bibitem{FLS} R. L. Frank, E. H. Lieb and R. Seiringer, Number of bound states of Schr\"odinger operators with matrix-valued potentials, \emph{Lett. Math. Phys.} \textbf{82} (2007), 107--116.
+\bibitem{GGM} V. Glaser, H. Grosse and A. Martin, Bounds on the number of eigenvalues of the Schr\"odinger operator, \emph{Comm. Math. Phys.} \textbf{59} (1978), 197--212.
+\bibitem{H} D. Hundertmark, On the number of bound states for Schr\"odinger operators with operator-valued potentials, \emph{Ark. Mat.} \textbf{40} (2002), 73--87.
+\bibitem{HKRV} D. Hundertmark, P. Kunstmann, T. Ried and S. Vugalter, Cwikel's bound reloaded, \emph{Invent. Math.} \textbf{231} (2023), 111--167.
+\bibitem{HLW} D. Hundertmark, A. Laptev and T. Weidl, New bounds on the Lieb--Thirring constants, \emph{Invent. Math.} \textbf{140} (2000), 693--704.
+\bibitem{LW} A. Laptev and T. Weidl, Sharp Lieb--Thirring inequalities in high dimensions, \emph{Acta Math.} \textbf{184} (2000), 87--111.
+\bibitem{Lieb} E. H. Lieb, Bounds on the eigenvalues of the Laplace and Schr\"odinger operators, \emph{Bull. Amer. Math. Soc.} \textbf{82} (1976), 751--753.
+\bibitem{Simon} B. Simon, \emph{Trace Ideals and Their Applications}, 2nd ed., Mathematical Surveys and Monographs 120, Amer. Math. Soc., 2005.
+\end{thebibliography}
+
+\end{document}
