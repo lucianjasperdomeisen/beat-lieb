@@ -6,6 +6,8 @@
 
 **DOI:** [10.5281/zenodo.25528419](https://doi.org/10.5281/zenodo.25528419)
 
+**Lean proof on Palomar:** [PALOMAR-2026-12-23-000120](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000120)
+
 The Cwikel–Lieb–Rozenblum (CLR) bound controls the number $N(V)$ of negative eigenvalues of the Schrödinger operator $-\Delta-V$ on $\mathbb R^3$:
 
 ```math
