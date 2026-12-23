@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge2",
+  "solution_module": "Solution2",
+  "theorem_names": ["BeatLieb.V2.theorem1"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

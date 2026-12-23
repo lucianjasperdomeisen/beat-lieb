@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: The Cwikel–Lieb–Rozenblum bound in three dimensions with constant 0.084
+  description: >-
+    The Cwikel–Lieb–Rozenblum (CLR) bound controls the number N(V) of negative eigenvalues of the
+    Schrödinger operator -Δ-V on ℝ³ by C ∫ V₊^(3/2) dx. This project proves it with
+    C = 10551/(40000π) < 0.084, for all real V with V₊ in L^(3/2) and V₋ in L¹_loc. N(V) is defined
+    as the largest dimension of a linear space of real C_c^∞ functions u with ∫|∇u|² < ∫Vu² for
+    u ≠ 0. For comparison, the constant published by Lieb in 1976 is 0.115622, the author's earlier
+    constant is 0.1112, and by the Sobolev inequality no constant below 0.077997 is possible. The new
+    ingredient is a pair of differential inequalities of order six for a spectral function of the
+    coupling constant. Each follows from an algebraic identity for traces of words in resolvents and
+    derivatives, whose right-hand side is a sum of squares with rational coefficients. Lean's kernel
+    checks these identities and the positivity of the matrices.
+  authors:
+    - Lucian Jasper Domeisen
+  responsible_maintainers:
+    - Lucian Jasper Domeisen
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.SP, math-ph, math.FA]
+  msc2020: [35P15, 81Q10, 35J10, 47B10]
+
+sources:
+  - title: The Cwikel–Lieb–Rozenblum bound in three dimensions with constant 0.084
+    authors:
+      - Lucian Jasper Domeisen
+    type: original-proof
+    id: https://github.com/lucianjasperdomeisen/beat-lieb/blob/main/work/round2/proof3.pdf
+    relationship: other
+    note: >-
+      The result is first presented in this repository. The informal paper is work/round2/proof3.pdf
+      (source work/round2/proof3.tex). It is not refereed, and no human expert has read it yet. The
+      formal statement is Theorem 1 of the paper.
+  - title: A smaller constant in the Cwikel–Lieb–Rozenblum bound in three dimensions
+    authors:
+      - Lucian Jasper Domeisen
+    type: other
+    id: https://doi.org/10.5281/zenodo.25528419
+    relationship: background
+    note: >-
+      The first paper, with the constant 0.1112 (work/proof.pdf). The new paper uses its monotonicity
+      theorem and its Lemma 2. Both are proved in this repository, in the form that is needed.
+  - title: Bounds on the eigenvalues of the Laplace and Schroedinger operators
+    authors:
+      - Elliott H. Lieb
+    type: paper
+    id: https://doi.org/10.1090/S0002-9904-1976-14149-3
+    relationship: background
+    note: Source of the constant 0.115622 in three dimensions, which is used only for comparison.
+  - title: "The Lieb-Thirring inequalities: Recent results and open problems"
+    authors:
+      - Rupert L. Frank
+    type: paper
+    id: arXiv:2007.09326
+    relationship: background
+    note: Survey that lists the best known constants.
+  - title: The state of the Lieb–Thirring conjecture
+    authors:
+      - Lukas Schimmer
+    type: paper
+    id: arXiv:2203.06051
+    relationship: background
+    note: Survey that lists the best known constants.
+  - title: Cwikel's bound reloaded
+    authors:
+      - Dirk Hundertmark
+      - Peer Kunstmann
+      - Tobias Ried
+      - Semjon Vugalter
+    type: paper
+    id: arXiv:1809.05069
+    relationship: background
+    note: More recent work on constants in the CLR bound.
+
+related_formalizations:
+  - title: A smaller constant in the Cwikel–Lieb–Rozenblum bound in three dimensions
+    id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000120
+    relationship: earlier work by the same author
+    note: The same bound with the earlier constant 0.1112, in the same repository.
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      framework: Claude Code
+      tool_setup: >-
+        AI-assisted. Used at max effort as a tool to find the argument and the certificates, to write
+        the paper and to write the Lean proof.
+  notes: >-
+    Lucian Jasper Domeisen set the goal and the rules, directed the work and is responsible for it.
+    Within that, the tool worked largely on its own.
+
+review:
+  status: unchecked
+  notes: >-
+    No independent review. An earlier version of the paper, with a larger constant and the same
+    method, was checked step by step by the same AI model that wrote it. No human expert has read the
+    paper or the Lean code. Details: work/lean/ROUND2.md.
+
+status:
+  scope: Theorem 1 of the paper, from the definition of N(V) to the final number.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BeatLieb.V2.theorem1
+      file: BeatLieb/V2/Final.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: round2/comparator.json
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    The formal statement has the hypotheses and the definition of N(V) of Theorem 1 in the paper. Not
+    formalized: that N(V) counts the negative eigenvalues of -Δ-V, the comparison with Lieb's
+    constant, and Theorem 2 of the paper (the two differential inequalities) as stated. Theorem 2 is
+    checked in the form that Theorem 1 needs, averaged over short intervals of the logarithm of the
+    coupling constant, for V = φ² with φ real, smooth and compactly supported. The matrices and
+    multipliers of the certificates were rounded again to shorter numbers for Lean, so Lean does not
+    check the published certificate files themselves; work/round2/verify3.py does. Several steps are
+    proved by another route than in the paper; ROUND2.md lists them step by step.
+
+alignment:
+  namespace: BeatLieb
+  statements:
+    - source: Definition of N(V), Section 1
+      lean: BeatLieb.N
+      module: BeatLieb.Theorem1
+      status: definition
+      note: Uses BeatLieb.Admissible for the spaces in the definition.
+    - source: Theorem 1, constant 10551/(40000π)
+      lean: BeatLieb.V2.theorem1
+      module: BeatLieb.V2.Final
+      status: proved
+    - source: Theorem 2 (the inequalities p(θ)R ≥ 0) as stated
+      status: not-formalized
+      note: Checked only in averaged form, for V = φ² with φ real, smooth and compactly supported.

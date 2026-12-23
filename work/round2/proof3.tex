@@ -1,0 +1,317 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,left=25mm,right=25mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+
+\newcounter{step}
+\newcommand{\step}[2]{\par\medskip\noindent\refstepcounter{step}\textbf{Step \thestep\ [#1].}\ \emph{#2}\ }
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Sone}{\mathfrak S^1}
+\newcommand{\Stwo}{\mathfrak S^2}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\K}{\mathcal K}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\jb}[1]{\langle #1\rangle}
+\newcommand{\Lcl}{L_{\mathrm{cl}}}
+\newcommand{\eps}{\varepsilon}
+
+\title{The Cwikel--Lieb--Rozenblum bound in three dimensions\\ with constant $0.084$}
+\author{Lucian Jasper Domeisen}
+\date{Draft of 23 December 2026. AI-assisted, computer-assisted proof,\\ not refereed. Apache License 2.0.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We prove $N(-\Delta-V)\le 0.084\int_{\R^3}V_+^{3/2}$. The previous constants were $0.1112$ from \cite{D} and $0.1156$ from \cite{Lieb}. In \cite{D} a function $R(\alpha)$ of the coupling constant was shown to be nondecreasing. Here we prove two inequalities of order six for the same function, $p(\theta)R\ge0$ with $\theta=\alpha\,d/d\alpha$ and a polynomial $p$ of degree six. Each of them follows from an algebraic identity which writes the left side as a sum of squares. The identities were found by semidefinite programming. They have rational coefficients and are checked in exact arithmetic.
+\end{abstract}
+
+\section{Results}
+
+We use the notation of \cite{D}. All functions are real-valued, $T=-\Delta$ on $L^2=L^2(\R^3)$, and $N(V)$ is the number of negative eigenvalues of $-\Delta-V$, defined through the quadratic form on $C_c^\infty(\R^3)$. For $0\le V\in L^{3/2}(\R^3)$ let $1/\kappa_1\ge1/\kappa_2\ge\dots>0$ be the positive eigenvalues of $K_V=T^{-1/2}VT^{-1/2}$. So the $\kappa_j$ are the eigenvalues of $-\Delta u=\kappa Vu$. Put
+\begin{equation}\label{eq:R}
+ \rho(x)=\frac{x^2}{1+x}-\frac32\bigl(x-\ln(1+x)\bigr),\qquad R(\alpha)=\sum_j\rho\Bigl(\frac\alpha{\kappa_j}\Bigr),\qquad \theta=\alpha\,\frac d{d\alpha}\qquad(\alpha>0).
+\end{equation}
+
+\begin{theorem}\label{thm:clr}
+Let $V_+\in L^{3/2}(\R^3)$ and $V_-\in L^1_{\mathrm{loc}}(\R^3)$. Then
+\[
+ N(V)\le C\int_{\R^3}V_+^{3/2}\,dx,\qquad C=\frac{10551}{40000\,\pi}=0.08396\ldots<0.084 .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:second}
+Let $0\le V\in L^{3/2}(\R^3)$ and let $p$ be one of the two polynomials
+\begin{align*}
+ p_1(s)&=1-1.01452\,s-0.01086\,s^2+0.45596\,s^3-0.19161\,s^4+0.02296\,s^5-0.000157\,s^6,\\
+ p_2(s)&=-1-0.0743\,s+5.1667\,s^2+2.3119\,s^3+1.1307\,s^4-0.0041\,s^5-0.0542\,s^6
+\end{align*}
+$($exact decimals$)$. Then $p(\theta)R(\alpha)\ge0$ for all $\alpha>0$.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+constant in three dimensions & value & in units of $\Lcl=1/(6\pi^2)$\\
+\midrule
+Lieb 1976 \cite{Lieb} & $0.115622$ & $6.84686$\\
+\cite{D} & $0.111193$ & $6.58458$\\
+Theorem~\ref{thm:clr} & $0.083962$ & $4.97204$\\
+lower bound for the best constant (Sobolev) & $0.077997$ & $4.61880$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What is used from \cite{D}.} Steps and lemmas of \cite{D} are cited as D-Step and D-Lemma.
+\begin{enumerate}
+\item[(D1)] $N(V)\le N(V_+)$, and $N(V)\le\#\{j:\kappa_j<1\}$ for $0\le V\in L^{3/2}$ (D-Steps 1, 3). Moreover $K_V\in\Stwo$, that is $\sum_j\kappa_j^{-2}<\infty$ (D-Step 2), and $V_n\to V$ in $L^{3/2}$, $V_n,V\ge0$, implies $K_{V_n}\to K_V$ in $\Stwo$ (D-Step 6).
+\item[(D2)] $\displaystyle P(\alpha)=\sum_j\frac{\sqrt\alpha}{\kappa_j(\kappa_j+\alpha)}\le\frac1{4\pi}\int V^{3/2}$ for all $\alpha>0$ (D-Theorem 2).
+\item[(D3)] Let $0\le V\in C_c^\infty$, $G=(T+\alpha V+E)^{-1}$ and $F(\alpha,E)=\sum_{j=1}^3\norm{[\partial_j,G]}_{\Stwo}^2$. Then $R(\alpha)=\frac12\int_0^\infty F(\alpha,E)\,dE<\infty$ (D-Lemma 2; there $R=\alpha L'-\frac32L$ with $L(\alpha)=\sum_j[\alpha/\kappa_j-\ln(1+\alpha/\kappa_j)]$, which is \eqref{eq:R}).
+\item[(D4)] Standard facts on trace ideals (D-Fact V): $\Stwo\Stwo\subset\Sone$; if $A\in\Sone$ and $B$ is bounded, then $\tr AB=\tr BA$ and $\tr A^*=\tr A$; if $J_n=J_n^*$ are bounded and $J_n\to1$ strongly, then $J_nA\to A$ and $AJ_n\to A$ in $\Sone$.
+\end{enumerate}
+The earlier result $\theta R\ge0$ of \cite{D} enters only through (D2). Each step is marked [proved here] or [exact computation], as in \cite{D}. The exact computations are done by the program \texttt{verify3.py}, see Section~\ref{sec:cert}.
+
+\section{Theorem~\ref{thm:second} implies Theorem~\ref{thm:clr}}
+
+\step{proved here}{Differentiation term by term.}\label{st:term} With $x=\alpha/\kappa$ we have $\theta=x\,d/dx$. The function $\rho$ is smooth on $(-1,\infty)$ and $\rho(0)=\rho'(0)=0$. So $\rho(x)=x^2\sigma(x)$ with $\sigma$ smooth on $[0,\infty)$. Since $\theta(x^2\sigma)=x^2(2\sigma+x\sigma')$, for every polynomial $p$
+\begin{equation}\label{eq:gp}
+ (p(\theta)\rho)(x)=x^2g_p(x)\qquad\text{with $g_p$ smooth on }[0,\infty).
+\end{equation}
+Since $\sum_j\kappa_j^{-2}<\infty$, the function $R$ is smooth on $(0,\infty)$, and
+\begin{equation}\label{eq:pR}
+ p(\theta)R(\alpha)=\sum_j(p(\theta)\rho)\Bigl(\frac\alpha{\kappa_j}\Bigr).
+\end{equation}
+With $t=x/(1+x)$ we have $\theta\rho=x\bigl(\frac t2-t^2\bigr)$ and $\theta(x\,q(t))=x\bigl(q(t)+t(1-t)q'(t)\bigr)$ for every polynomial $q$. So
+\begin{equation}\label{eq:rho}
+ p(\theta)\rho=p(0)\,\rho+x\,Q_p(t)
+\end{equation}
+with an explicit polynomial $Q_p$, $Q_p(0)=0$.
+
+\step{exact computation}{A function of one variable.}\label{st:Phi} Let
+\[
+ \Phi(\kappa)=\frac{17A}{\kappa(\kappa+17^2)}-\sum_{i=1}^8c_i\,\bigl(p_{(i)}(\theta)\rho\bigr)\Bigl(\frac{\alpha_i}\kappa\Bigr),\qquad A=1.0551,
+\]
+with the following exact decimals.
+\begin{center}
+\begin{tabular}{lcccccccc}
+\toprule
+$i$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$\\
+$p_{(i)}$ & $p_1$ & $p_1$ & $p_1$ & $p_2$ & $p_2$ & $p_2$ & $p_2$ & $p_2$\\
+$\alpha_i$ & $1.278$ & $1.288$ & $1.29$ & $6.6$ & $32$ & $100$ & $102$ & $275$\\
+$c_i$ & $11.12211$ & $9.922574$ & $3.929599$ & $\tfrac{7810.101}{10^{6}}$ & $\tfrac{436.951}{10^{6}}$ & $\tfrac{18.20364}{10^{6}}$ & $\tfrac{15.78897}{10^{6}}$ & $\tfrac{0.6436601}{10^{6}}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Then
+\begin{equation}\label{eq:Phi}
+ \Phi(\kappa)\ge1\quad(0<\kappa\le1),\qquad\Phi(\kappa)\ge0\quad(\kappa\ge1).
+\end{equation}
+\texttt{verify3.py} proves this with interval arithmetic on rational numbers. For $\kappa\ge1/16$ it uses the variable $y=1/\kappa$ and shows that $\kappa^2\Phi$, respectively $\kappa^2(\Phi-1)$, is positive for $0\le y\le1$, respectively $1\le y\le16$. This includes $y=0$, that is $\kappa\to\infty$. For $0<\kappa\le1/16$ it shows $\kappa\Phi-\kappa>0$. By \eqref{eq:rho} only polynomials in $t$ and one logarithm are needed. The logarithm enters through $\frac{x-\ln(1+x)}{x^2}=\int_0^1\frac{s\,ds}{1+xs}$, which is decreasing and convex in $x\ge0$, and through $\kappa\ln(1+\alpha/\kappa)$, which is increasing in $\kappa$.
+
+\step{proved here}{Proof of Theorem~\ref{thm:clr}.}\label{st:clr} By (D1) we may assume $V\ge0$, and $N(V)\le\sum_j\Phi(\kappa_j)$ by \eqref{eq:Phi}. The sum over $i$ is finite and all sums over $j$ converge absolutely. So by Step~\ref{st:term}, Theorem~\ref{thm:second}, $c_i>0$ and (D2)
+\[
+ N(V)\le A\,P(17^2)-\sum_{i=1}^8c_i\,p_{(i)}(\theta)R(\alpha_i)\le A\,P(17^2)\le\frac A{4\pi}\int V^{3/2} .\qed
+\]
+
+\step{proved here}{Smooth $V$ suffice for Theorem~\ref{thm:second}.}\label{st:smooth} Let $0\le V\in L^{3/2}$ and $0\le V_n\in C_c^\infty$ with $V_n\to V$ in $L^{3/2}$. By \eqref{eq:pR} and \eqref{eq:gp}, with $g=g_p$ continuous on $[0,\infty)$,
+\[
+ p(\theta)R(\alpha)=\tr\,(\alpha K_V)^2g(\alpha K_V).
+\]
+By (D1), $K_n=K_{V_n}\to K=K_V$ in $\Stwo$, hence $K_n^2\to K^2$ in $\Sone$. All $\alpha K_n$ have their spectrum in one compact interval, and $g$ is a uniform limit of polynomials there, so $g(\alpha K_n)\to g(\alpha K)$ in norm. So the inequality for $V_n$ implies the inequality for $V$. \textbf{From now on $0\le V\in C_c^\infty(\R^3)$.}
+
+\section{Operators of finite order}
+
+Let $\Lambda=(1+T)^{1/2}$ and let $H^s$, $s\in\R$, be the Sobolev space with norm $\norm{\Lambda^su}_2$. An operator $A$ has \emph{order $k$} if it maps $H^s$ to $H^{s-k}$ boundedly for every $s\in\R$. Orders add up in products. The operators $\partial_j$, $\Lambda^k$ and the multiplication by a function with bounded derivatives have orders $1$, $k$ and $0$. For $k\in\R$ let $\K_k$ be the set of finite sums of operators $A\varphi B$, where $\varphi\in C_c^\infty(\R^3)$ and $A$, $B$ have orders $a$, $b$ with $a+b\le k$. If $K\in\K_k$ and $C$ has order $c$, then $CK,KC\in\K_{k+c}$.
+
+\step{proved here}{Resolvents have order $-2$.}\label{st:order} Let $W\ge0$ have bounded derivatives of all orders, let $\mu>0$ and $G=(T+W+\mu)^{-1}$. Then $G$ has order $-2$, and the norms depend only on a positive lower bound of $\mu$, an upper bound of $\mu$ and bounds of the derivatives of $W$. Indeed, $\norm G\le1/\mu$ and $(T+1)Gf=f+(1-\mu-W)Gf$. This gives $G:L^2\to H^2$, then $G:H^2\to H^4$, and so on. By duality $G:H^{-s-2}\to H^{-s}$ for $s=0,2,4,\dots$, and interpolation gives all $s\in\R$. If $G'$ belongs to $(W',\mu')$, then $G'-G=-G'(W'-W+\mu'-\mu)G$. So $G$ depends smoothly on parameters in $W$ and $\mu$, as a bounded operator $H^s\to H^{s+2}$ for every $s$.
+
+\step{proved here}{$\K_k\subset\Sone$ for $k<-3$.}\label{st:trace} Let $\varphi\in C_c^\infty$ and $p+q<-\frac32$. In Fourier space $\Lambda^p\varphi\Lambda^q$ has a kernel of modulus $(2\pi)^{-3}\jb\xi^p\,|\widehat\varphi(\xi-\eta)|\,\jb\eta^q$ with $\jb\xi=(1+|\xi|^2)^{1/2}$ and $\widehat\varphi(\zeta)=\int e^{-i\zeta x}\varphi(x)\,dx$. Since $\jb\eta^q\le c\,\jb\xi^q\jb{\xi-\eta}^{|q|}$,
+\begin{equation}\label{eq:HS}
+ \norm{\Lambda^p\varphi\Lambda^q}_{\Stwo}\le c_{p,q}\norm\varphi_{H^{|q|}} .
+\end{equation}
+Let $A$, $B$ have orders $a$, $b$ with $a+b<-3$, and let $\chi\in C_c^\infty$ with $\chi\varphi=\varphi$. With $s=(b-a)/2$
+\[
+ A\varphi B=\bigl(A\Lambda^{-a}\bigr)\bigl(\Lambda^a\varphi\Lambda^s\bigr)\bigl(\Lambda^{-s}\chi\Lambda^b\bigr)\bigl(\Lambda^{-b}B\bigr),
+\]
+where the outer factors are bounded on $L^2$ and the inner ones are in $\Stwo$, because $a+s=b-s=\frac{a+b}2<-\frac32$. So $A\varphi B\in\Sone$. It depends continuously in $\Sone$ on $A$ and $B$.
+
+\step{proved here}{Cyclicity.}\label{st:cyc} \emph{If $K\in\K_k$, $C$ has order $c$ and $k+c<-3$, then $\tr CK=\tr KC$.} Both products are in $\Sone$. Put $M=CK$ and $M'=\Lambda^{-c}M\Lambda^c$. Both are in $\K_{k+c}\subset\Sone$. Since $\Lambda^{-c}C$ is bounded on $L^2$ and $K\Lambda^c\in\K_{k+c}$, (D4) gives $\tr KC=\tr(K\Lambda^c)(\Lambda^{-c}C)=\tr M'$. Let $J_n$ be the spectral projection of $T$ for $[0,n]$. The operators $J_n\Lambda^{\pm c}$ are bounded and commute, so
+\[
+ \tr J_nM'J_n=\tr(J_n\Lambda^{-c})M(\Lambda^cJ_n)=\tr MJ_n .
+\]
+Let $n\to\infty$. By (D4), $\tr M'=\tr M$.
+
+\step{proved here}{Commutators with $x_j$.}\label{st:x} Let $K=A\varphi B$, where $\varphi\in C_c^\infty$ and $A$, $B$ are products of operators $\partial_i$ and $G$ as in Step~\ref{st:order} with $W\in C_c^\infty$. These operators map the Schwartz space $\Sch$ into itself (D-Step 8). On $\Sch$
+\begin{equation}\label{eq:xcomm}
+ [x_j,\partial_i]=-\delta_{ij},\qquad[x_j,G]=-G[x_j,T]G=-2G\partial_jG .
+\end{equation}
+So a commutator with $x_j$ lowers the order of $A$ and $B$ by one, and $x_jK=[x_j,A]\varphi B+A(x_j\varphi)B$. If the orders of $A$ and $B$ add up to $k<-3$, then $x_jK$ and, in the same way, $Kx_j$ are in $\Sone$. With $J_n=(1+|x|^2/n)^{-1}$ we get $\tr J_n(x_jK)=\tr(Kx_j)J_n$, and for $n\to\infty$
+\begin{equation}\label{eq:trx}
+ \tr[x_j,K]=0 .
+\end{equation}
+
+\section{Words}\label{sec:words}
+
+Fix $\delta>0$. For $\alpha,E>0$ let
+\begin{equation}\label{eq:u}
+ G=\bigl(T+\alpha(V+\delta)+E\bigr)^{-1},\qquad u=E\,G,\qquad P_j=E^{-1/2}\partial_j\quad(j=1,2,3).
+\end{equation}
+The number $\delta$ keeps the low energies under control. It goes to zero at the end. A \emph{word} with $m\ge1$ factors $u$ and $e\ge0$ pairs is an operator
+\begin{equation}\label{eq:word}
+ w=\sum_{j_1,\dots,j_e=1}^3p_0\,u\,p_1\,u\cdots p_{m-1}\,u ,
+\end{equation}
+where each $p_g$ is a product of operators $P_{j_i}$ and each index $j_i$ occurs exactly twice. The $P_j$ commute with each other. So $w$ is given by $m$ and by $e$ pairs $\{g,h\}$ of \emph{gaps} $g,h\in\{0,\dots,m-1\}$, where $g=h$ is allowed. We write $w=(m;\{g_1,h_1\},\dots,\{g_e,h_e\})$. For instance $(2;\{0,1\})=\sum_jP_juP_ju$ and $(2;\{0,0\})=\sum_jP_jP_juu$. We write $w[V]$ for \eqref{eq:word} and $w[0]$ for the same expression with $V=0$. In $w[0]$ all factors commute, so
+\begin{equation}\label{eq:w0}
+ w[0]=\Bigl(\sum_jP_j^2\Bigr)^eu_0^m,\qquad u_0=E(T+\alpha\delta+E)^{-1},
+\end{equation}
+depends only on $(m,e)$. A word is \emph{admissible} if $m\ge e+1$. A linear combination of admissible words is \emph{balanced} if, for every $(m,e)$, the coefficients of the words with these $m$ and $e$ add up to zero.
+
+\step{proved here}{The functional $\tau_E$.}\label{st:tau} \emph{If $w$ is admissible, then $w[V]-w[0]\in\Sone$. The number $\tau_E(w):=\tr(w[V]-w[0])$ does not change if the gaps are rotated, $g\mapsto g+1$ mod $m$, or reflected, $g\mapsto-g$ mod $m$.} We have $u-u_0=-\alpha E\,GVG_0$ with $G_0=u_0/E$, which is in $\K_{-4}$. Replacing the factors $u$ by $u_0$ one after the other shows that $w[V]-w[0]\in\K_k$ with $k=2e-2m-2\le-4$. Now use Step~\ref{st:trace}. For the rotation let $w=AB$ be a product of two parts, with $A_0,B_0$ the parts for $V=0$. Then $AB-A_0B_0=(A-A_0)B+A_0(B-B_0)$ and, by Step~\ref{st:cyc},
+\[
+ \tr(AB-A_0B_0)=\tr B(A-A_0)+\tr(B-B_0)A_0=\tr(BA-B_0A_0).
+\]
+Here $A$ or $B$ may consist of factors $P$ only. So a product of factors $u$ and $P$ that does not end with $u$ can be rotated into the form \eqref{eq:word} without changing the trace. For the reflection take adjoints. This reverses the order of the factors, and the signs from $P_j^*=-P_j$ cancel, because there are $2e$ factors $P$.
+
+We extend $\tau_E$ linearly to combinations of admissible words, and from now on identify words that differ by a rotation or a reflection.
+
+\step{proved here}{Gauge identities.}\label{st:gauge} Let $m\ge1$ and let $\mathcal E$ be a list of $e'$ pairs of gaps in $\{0,\dots,m-1\}$. Let $W_j$ be the operator \eqref{eq:word} for $(m;\mathcal E)$ with one more factor $P_j$ in gap $0$. For $0\le g<m$ let $s_g(h)=h$ for $h\le g$ and $s_g(h)=h+1$ for $h>g$. Put
+\begin{equation}\label{eq:gauge}
+\begin{split}
+ \mathcal G(m;\mathcal E)=-3\,(m;\mathcal E)&-2\sum_{g=0}^{m-1}\bigl(m+1;s_g\mathcal E,\{0,g+1\}\bigr)\\
+ &-\sum_{\{h,h'\}\in\mathcal E}\Bigl[\bigl(m;\mathcal E\setminus\{h,h'\},\{0,h\}\bigr)+\bigl(m;\mathcal E\setminus\{h,h'\},\{0,h'\}\bigr)\Bigr].
+\end{split}
+\end{equation}
+\emph{(a) If $m\ge e'+2$, then $\tau_E(\mathcal G(m;\mathcal E))=0$. (b) If $m=e'+1$ and $\mathcal E'$ is another list of $e'$ pairs, then $\tau_E(\mathcal G(m;\mathcal E)-\mathcal G(m;\mathcal E'))=0$.}
+
+By \eqref{eq:xcomm}, $[\sqrt E\,x_j,P_i]=-\delta_{ij}$ and $[\sqrt E\,x_j,u]=-2uP_ju$. By the product rule $\sum_j[\sqrt E\,x_j,W_j]$ is the combination \eqref{eq:gauge}: the free factor $P_j$ gives $-3(m;\mathcal E)$. The factor $u$ behind gap $g$ gives $-2uP_ju$, that is a new gap $g+1$ whose $P_j$ is paired with the free one. A factor $P_i$ of a pair is removed, and its partner $P_i$ becomes $P_j$ and is paired with the free one. All words in \eqref{eq:gauge} are admissible. The same computation holds for $V=0$. (a) As in Step~\ref{st:tau}, $D_j=W_j[V]-W_j[0]\in\K_k$ with $k=2e'+1-2m-2\le-5$, and $D_j$ is a sum of products as in Step~\ref{st:x}. So $\tr[x_j,D_j]=0$. (b) Let $W_j'$ belong to $\mathcal E'$. Then $W_j[0]=W_j'[0]$. The operators $W_j$ and $W_j'$ contain the same factors in a different order. So $W_j-W_j'$ is a finite sum of terms $\pm A[P_i,u]B$, where $A$ and $B$ are products of $P$'s and $u$'s. Here
+\begin{equation}\label{eq:Pu}
+ [P_i,u]=-\alpha\sqrt E\,G(\partial_iV)G\in\K_{-4}.
+\end{equation}
+The terms contain $m-1$ other factors $u$ and $2e'$ other factors $P$, so $W_j-W_j'\in\K_k$ with $k=-4-2(m-1)+2e'=-4$. Again \eqref{eq:trx} applies.
+
+\step{proved here}{Derivatives in $\alpha$ and $E$.}\label{st:der} For a word $w$ let $w^{(g)}$ be the word in which $u$ number $g$, that is the one behind gap $g$, is replaced by $u^2$, and $w^{[g]}$ the word in which it is replaced by $\sum_auP_aP_au$. In both cases there is a new gap $g+1$. It is empty for $w^{(g)}$, and in $w^{[g]}$ it contains a pair $\{g+1,g+1\}$. Define linear maps on combinations of words by
+\begin{equation}\label{eq:maps}
+ \Theta w=-e\,w-\sum_{g=0}^{m-1}w^{[g]},\qquad \Omega w=(m-e)\,w-\sum_{g=0}^{m-1}w^{(g)} .
+\end{equation}
+Both map admissible words to combinations of admissible words, and balanced combinations to balanced combinations. \emph{For admissible $w$ the function $\tau_E(w)$ is smooth in $(\alpha,E)\in(0,\infty)^2$, and}
+\begin{equation}\label{eq:der}
+ E\partial_E\,\tau_E(w)=\tau_E(\Omega w),\qquad(\alpha\partial_\alpha+E\partial_E)\,\tau_E(w)=\tau_E(\Theta w).
+\end{equation}
+Smoothness in $\Sone$ and the product rule follow from Steps~\ref{st:order} and \ref{st:trace}. We have $E\partial_EP_j=-\frac12P_j$ and $E\partial_Eu=EG-E^2G^2=u-u^2$, which gives the first formula. Since $\alpha(V+\delta)=G^{-1}-T-E$ and $T=-E\sum_aP_aP_a$,
+\begin{equation}\label{eq:A}
+ -\alpha\partial_\alpha u=E\,G\,\alpha(V+\delta)\,G=u-u^2+\sum_auP_aP_au .
+\end{equation}
+Hence $(\alpha\partial_\alpha+E\partial_E)u=-\sum_auP_aP_au$, and this gives the second formula. All of this holds for $V=0$ too.
+
+\step{proved here}{Behaviour at $E\to0$ and $E\to\infty$.}\label{st:ends} \emph{If $f$ is balanced, then $\tau_E(f)\to0$ as $E\to0$ and as $E\to\infty$, locally uniformly in $\alpha\in(0,\infty)$.}
+
+\emph{$E\to0$.} Written with $\partial_j$ and $G$, a word is $E^{m-e}$ times a product of $\partial$'s and $G$'s. By Step~\ref{st:order} with $\mu=\alpha\delta+E$ the operator $G$ is bounded from $H^s$ to $H^{s+2}$ uniformly for $0<E\le1$ and $\alpha$ in a compact subset of $(0,\infty)$. So $\tau_E(w)=O(E^{m-e})$ by Steps~\ref{st:trace} and \ref{st:tau}, and $m-e\ge1$.
+
+\emph{$E\to\infty$.} We use the variable $y=\sqrt E\,x$. By a unitary dilation, $P_j$ becomes $\partial/\partial y_j$ and $u$ becomes $(T_y+1+\alpha\delta/E+\alpha V_E/E)^{-1}$, where $\varphi_E(y):=\varphi(y/\sqrt E)$ for any function $\varphi$ on $\R^3$. For $E\ge1$ and $\alpha$ in a compact set, the derivatives of $V_E$ are bounded uniformly in $E$. So by Step~\ref{st:order} the norms of $u$ and $u_0$ as operators $H^s\to H^{s+2}$ are bounded uniformly in $E\ge1$. For $\varphi\in C_c^\infty$ and $r\ge0$, $\norm{\varphi_E}_{H^r}\le E^{3/4}\norm\varphi_{H^r}$.
+
+Since $f$ is balanced, $f[0]=0$ by \eqref{eq:w0}, and $f[V]$ is a linear combination of differences $w[V]-w'[V]$ of words with the same $(m,e)$. As in Step~\ref{st:gauge}(b), $f[V]$ is a finite sum of terms $\pm A[P_i,u]B$, and in the new variable $[P_i,u]=-\alpha E^{-3/2}u\,(\partial_iV)_E\,u$. By Step~\ref{st:cyc}, $\tau_E(f)$ is a finite sum of terms
+\[
+ \pm\alpha E^{-3/2}\,\tr\,\psi_E\,X,\qquad\psi=\partial_iV,\quad X=uBAu .
+\]
+$X$ is a product of $m+1$ factors $u$ and $2e-1$ derivatives, so its order is $2e-1-2(m+1)\le-5$. Let $X_0$ be the same product with $V=0$. It is a Fourier multiplier $h$ with $|h(\xi)|\le c\,\jb\xi^{-5}$. Writing $h=h_1h_2$ with $h_1,h_2\in L^2$ and computing the trace from the kernels, we get $\tr\psi_EX_0=(2\pi)^{-3}\int h\,d\xi\int\psi_E\,dy=0$, because $\int\partial_iV\,dx=0$. Next, $u-u_0=-\alpha E^{-1}uV_Eu_0$. So $X-X_0$ is a finite sum of terms $-\alpha E^{-1}A'V_EB'$ with $A'$, $B'$ of orders $a'$, $b'$, $a'+b'\le-7$, and bounds that are uniform in $E$. With $s=(b'-a')/2$, \eqref{eq:HS} gives
+\[
+ \norm{\psi_EA'V_EB'}_{\Sone}\le\norm{\psi_EA'\Lambda^s}_{\Stwo}\norm{\Lambda^{-s}V_EB'}_{\Stwo}\le c\,\norm{\psi_E\Lambda^{a'+s}}_{\Stwo}\norm{\Lambda^{-s}V_E\Lambda^{b'}}_{\Stwo}\le c\,E^{3/2} .
+\]
+Altogether $\tau_E(f)=O(E^{-3/2}\cdot E^{-1}\cdot E^{3/2})=O(E^{-1})$.
+
+\section{Integration over \texorpdfstring{$E$}{E}}
+
+\step{proved here}{A formula for $R$.}\label{st:Rdelta} Let $r=(2;\{0,1\})-(2;\{0,0\})$, which is balanced. Since $[P_j,u]=0$ for $V=0$, expanding the commutators and Step~\ref{st:tau} give
+\[
+ \tau_E(r)=\frac12\sum_j\tr[P_j,u]^2=\frac E2\sum_j\norm{[\partial_j,G]}_{\Stwo}^2=\frac E2\,F(\alpha,E+\alpha\delta)\ge0,
+\]
+with $F$ from (D3), because $[\partial_j,G]$ is self-adjoint and $G=(T+\alpha V+E+\alpha\delta)^{-1}$. Hence
+\[
+ R_\delta(\alpha):=\int_0^\infty\tau_E(r)\,\frac{dE}E=\frac12\int_{\alpha\delta}^\infty F(\alpha,E)\,dE\le R(\alpha),\qquad R_\delta(\alpha)\uparrow R(\alpha)\quad(\delta\downarrow0).
+\]
+
+\begin{proposition}\label{prop:cert}
+Let $p(s)=\sum_{k=0}^dp_ks^k$ be a real polynomial and $p(\Theta)r=\sum_{k=0}^dp_k\Theta^kr$. Suppose that
+\begin{equation}\label{eq:identity}
+ p(\Theta)r=q+\sum_i\lambda_i\,\mathcal G_i+\Omega h,
+\end{equation}
+where the $\mathcal G_i$ are combinations of words as in Step~\ref{st:gauge} (a) or (b), $\lambda_i\in\R$, $h$ is balanced, and $q$ is a combination of admissible words with $\tau_E(q)\ge0$ for all $\alpha,E,\delta>0$ and all $0\le V\in C_c^\infty$. Then $p(\theta)R\ge0$ on $(0,\infty)$ for all $0\le V\in C_c^\infty$.
+\end{proposition}
+
+\step{proved here}{Proof of Proposition~\ref{prop:cert}.}\label{st:prop} We use the variable $\eta=E/\alpha$. For fixed $\eta>0$ and every combination $w$ of admissible words, the second formula in \eqref{eq:der} says
+\begin{equation}\label{eq:eta}
+ \theta\,\tau_{\alpha\eta}(w)=\tau_{\alpha\eta}(\Theta w),\qquad\theta=\alpha\,\frac d{d\alpha}.
+\end{equation}
+Let $0<\eps<M<\infty$ and $I_{\eps,M}(\alpha)=\int_\eps^M\tau_{\alpha\eta}(r)\,\frac{d\eta}\eta$. By Step~\ref{st:der} we may differentiate under the integral. So \eqref{eq:eta}, \eqref{eq:identity}, Step~\ref{st:gauge} and the first formula in \eqref{eq:der} give
+\[
+ p(\theta)I_{\eps,M}(\alpha)=\int_\eps^M\tau_{\alpha\eta}\bigl(p(\Theta)r\bigr)\frac{d\eta}\eta=\int_\eps^M\tau_{\alpha\eta}(q)\,\frac{d\eta}\eta+\Bigl[\tau_{\alpha\eta}(h)\Bigr]_{\eta=\eps}^{\eta=M}.
+\]
+The integral on the right is nonnegative. By Step~\ref{st:ends} the bracket tends to zero as $\eps\to0$ and $M\to\infty$, locally uniformly in $\alpha$. Let $0\le\chi\in C_c^\infty((0,\infty))$. With respect to $d\alpha/\alpha$ the adjoint of $\theta$ is $-\theta$, so
+\[
+ \int_0^\infty\bigl(p(-\theta)\chi\bigr)\,I_{\eps,M}\,\frac{d\alpha}\alpha=\int_0^\infty\chi\;p(\theta)I_{\eps,M}\,\frac{d\alpha}\alpha\ge-o(1).
+\]
+Step~\ref{st:Rdelta} gives $0\le I_{\eps,M}\uparrow R_\delta\le R$, and $R$ is continuous. So by dominated convergence the same inequality holds for $R_\delta$ with $0$ on the right, and then, as $\delta\downarrow0$, for $R$. By Step~\ref{st:term} $R$ is smooth, so $\int\chi\;p(\theta)R\,\frac{d\alpha}\alpha\ge0$ for all $\chi\ge0$. This proves the claim.\qed
+
+\section{Squares}\label{sec:squares}
+
+For $n\in\{0,1,2,3\}$ a \emph{monomial} with $n$ free indices is a family of operators
+\[
+ X_I=\sum p_0\,u\,p_1\,u\cdots u\,p_t,\qquad I=(i_1,\dots,i_n)\in\{1,2,3\}^n,
+\]
+with $t\ge0$ factors $u$, where $p_0,\dots,p_t$ are products of $P$'s. The indices $i_1,\dots,i_n$ occur once each, and all other indices occur twice and are summed. Let $k$ be the number of factors $P$ in $X_I$. A \emph{type} is an orthogonal projection $\Pi$ in $(\R^3)^{\otimes n}$ of one of the following kinds, which commute with rotations and are therefore given by products of Kronecker deltas: the identity for $n=0$ and $n=1$; the symmetric traceless tensors or the antisymmetric tensors for $n=2$; for $n=3$ the antisymmetric tensors, or the tensors $x_{ijk}=\sum_l\epsilon_{ljk}\,b_{il}$ with $b$ symmetric and traceless.
+
+\step{proved here}{Two kinds of squares.}\label{st:squares} Let $X^{(1)},\dots,X^{(N)}$ be real linear combinations of monomials with the same $n$, let $\Pi$ be a type, and suppose that $\sum_J\Pi_{IJ}X^{(\mu)}_J[0]=0$ for all $\mu$ and $I$. Let $Z$ be a real positive semidefinite $N\times N$ matrix and $l,l'\in\{0,1\}$. Consider
+\begin{align}
+ q&=\sum_{\mu,\nu}Z_{\mu\nu}\sum_{I,J}\Pi_{IJ}\;u^l\,X^{(\mu)}_I\,u^{l'}\bigl(X^{(\nu)}_J\bigr)^*,\label{eq:sq1}\\
+ q&=\sum_{\mu,\nu}Z_{\mu\nu}\sum_{I,J}\Pi_{IJ}\;X^{(\mu)}_I\,\Bigl(u-u^2+\sum_auP_aP_au\Bigr)\bigl(X^{(\nu)}_J\bigr)^*.\label{eq:sq2}
+\end{align}
+Multiplied out, these are linear combinations of words. Assume that every monomial which occurs satisfies $2t+l+l'\ge k+1$ in the first case and $2t\ge k$ in the second. \emph{Then all these words are admissible and $\tau_E(q)\ge0$.}
+
+A word from two monomials $X$, $Y$ has $m=t_X+t_Y+l+l'$ and $e=\frac12(k_X+k_Y)$ in the first case, so $m\ge e+1$. In the second case $m-e$ is $t_X+t_Y+1$, $t_X+t_Y+2$ or $t_X+t_Y+2-1$ minus $\frac12(k_X+k_Y)$, so again $m\ge e+1$. Write $Z=\sum_\sigma z_\sigma z_\sigma^{\mathsf T}$ and $Y^\sigma_I=\sum_{\mu,J}(z_\sigma)_\mu\Pi_{IJ}X^{(\mu)}_J$. As $\Pi^2=\Pi=\Pi^{\mathsf T}$,
+\[
+ q=\sum_{\sigma,I}u^l\,Y^\sigma_I\,u^{l'}(Y^\sigma_I)^*\qquad\text{or}\qquad q=\sum_{\sigma,I}Y^\sigma_I\,A\,(Y^\sigma_I)^*,\quad A=\frac\alpha E\,u(V+\delta)u\ge0,
+\]
+by \eqref{eq:A}. Since $Y^\sigma_I[0]=0$, we have $q[0]=0$ and therefore $\tau_E(q)=\tr q[V]$. Moreover $Y^\sigma_I=Y^\sigma_I[V]-Y^\sigma_I[0]$, and as in Step~\ref{st:tau} a monomial contributes a term in $\K_{k-2t-2}$ to this difference. In the first case $k-2t-2\le l+l'-3$. So $Y^\sigma_Iu^{l'}(Y^\sigma_I)^*$ is in $\K_{2(l+l'-3)-2l'}=\K_{2l-6}\subset\Sone$, and it is a nonnegative operator $S$. Hence $\tr u^lS=\tr S^{1/2}u^lS^{1/2}\ge0$. In the second case $Y^\sigma_I\in\K_{-2}$ and $A$ has order $-2$, so $Y^\sigma_IA(Y^\sigma_I)^*$ is in $\K_{-6}\subset\Sone$ and nonnegative.
+
+\section{The certificates}\label{sec:cert}
+
+\step{exact computation}{Theorem~\ref{thm:second}.}\label{st:cert} For $p=p_1$ and for $p=p_2$ there is an identity \eqref{eq:identity}, in which $q$ is a sum of $36$ expressions \eqref{eq:sq1} and \eqref{eq:sq2} with rational data. It uses words with at most seven pairs and at most eight factors $u$. The files \texttt{ineq\_b8\_1.json} and \texttt{ineq\_b8\_2.json} contain
+\begin{itemize}
+\item[] for each of the $36$ expressions: the form, the type, $l$ and $l'$, the monomials, the combinations $X^{(\mu)}$ and the matrix $Z$. The sizes of $Z$ are between $2$ and $53$;
+\item[] the numbers $\lambda_i$ with the corresponding $(m;\mathcal E)$, and $h$ as a combination of differences of two words with the same $(m,e)$. Together these are $1137$ terms.
+\end{itemize}
+The program \texttt{verify3.py} reads these files and \texttt{onevar\_b8.json}, which contains the numbers of Step~\ref{st:Phi}. It uses only the standard library of Python and takes less than a minute. For Theorem~\ref{thm:second} it checks the following with integers and fractions only.
+\begin{enumerate}
+\item[(i)] The kernel of each type, written with Kronecker deltas, is a positive multiple of an orthogonal projection. (The multiple can be absorbed in $Z$.)
+\item[(ii)] The condition $\sum_J\Pi_{IJ}X^{(\mu)}_J[0]=0$. For $V=0$ a monomial is $E^{-k/2}\partial_{i_1}\cdots\partial_{i_n}\Delta^{(k-n)/2}u_0^t$, a symmetric tensor. So the condition holds automatically for the types $\Pi$ which annihilate symmetric tensors, and in the other cases if for every $(t,k)$ the coefficients of the monomials in $X^{(\mu)}$ add up to zero.
+\item[(iii)] $2t+l+l'\ge k+1$, respectively $2t\ge k$, for all monomials, and $m\ge e+1$ for all words.
+\item[(iv)] Each $\mathcal G_i$ is of the form (a) or (b) of Step~\ref{st:gauge}, and $h$ is balanced and consists of admissible words.
+\item[(v)] Each $Z$ is positive definite. Rows and columns are first scaled by powers of $2$. For the scaled matrix $Z'$ the program shows this for $D-\eta$, where $D$ is a dyadic approximation of $Z'$ and $\eta$ bounds all row sums of $|Z'-D|$, by computing all leading principal minors.
+\item[(vi)] After all products are multiplied out and words are replaced by a normal form under rotations and reflections, the coefficients of all words on the two sides of \eqref{eq:identity} agree. The left side is computed from $r$ with the map $\Theta$.
+\end{enumerate}
+By Step~\ref{st:squares}, $\tau_E(q)\ge0$. So Proposition~\ref{prop:cert} and Step~\ref{st:smooth} prove Theorem~\ref{thm:second}.\qed
+
+\begin{remark}[numerical only, not used]
+The polynomials $p_1$, $p_2$ and the matrices $Z$ come from a semidefinite program coupled with a linear program for the function $\Phi$. For these two polynomials the smallest possible $A$ is about $1.0550$.
+\end{remark}
+
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{D} L. J. Domeisen, \emph{A smaller constant in the Cwikel--Lieb--Rozenblum bound in three dimensions}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25528419}{doi:10.5281/zenodo.25528419}.
+\bibitem{Lieb} E. H. Lieb, Bounds on the eigenvalues of the Laplace and Schr\"odinger operators, \emph{Bull. Amer. Math. Soc.} \textbf{82} (1976), 751--753.
+\end{thebibliography}
+
+\end{document}

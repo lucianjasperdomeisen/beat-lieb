@@ -18,3 +18,10 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
+
+# round 2, the constant 10551/(40000π)
+[[lean_lib]]
+name = "Challenge2"
+
+[[lean_lib]]
+name = "Solution2"
