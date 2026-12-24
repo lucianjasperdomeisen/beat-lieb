@@ -12,6 +12,8 @@ The Cwikel–Lieb–Rozenblum (CLR) bound controls the number $N(V)$ of negative
 N(V)\le C\int_{ℝ^d}V_+^{d/2}\,dx .
 ```
 
+For $d=1$ and $d=2$ no such bound can hold, because there every attractive potential has a bound state, however weak.
+
 The proofs are AI-assisted (Claude Opus 5.6 and ChatGPT Astra 6.3).
 
 This repository contains three papers with smaller constants, each building on the one before. The first two are about three dimensions. The third covers all dimensions $d\ge3$ and operator-valued potentials. The bounds of all three papers are also proved in Lean 4. For $d\ge4$ the Lean proof assumes one published theorem, the sharp Lieb–Thirring inequality of Laptev and Weidl.
