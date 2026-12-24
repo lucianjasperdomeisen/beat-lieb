@@ -1,4 +1,4 @@
-# A smaller constant in the CLR bound
+# A smaller constant in the Cwikel–Lieb–Rozenblum (CLR) bound
 
 **Author:** Lucian Jasper Domeisen
 
@@ -16,7 +16,7 @@ For $d=1$ and $d=2$ no such bound can hold, because there every attractive poten
 
 The proofs are AI-assisted (Claude Opus 5.6 and ChatGPT Astra 6.3).
 
-This repository contains three papers with smaller constants, each building on the one before. The first two are about three dimensions. The third extends the three-dimensional bound to operator-valued potentials, and the bound in all dimensions $d>3$ follows as a corollary. The bounds of all three papers are also proved in Lean 4. For $d\ge4$ the Lean proof assumes one published theorem, the sharp Lieb–Thirring inequality of Laptev and Weidl.
+This repository contains three papers with smaller constants, each building on the one before. The first two are about three dimensions. The third extends the three-dimensional bound to operator-valued potentials, and the bound in all dimensions $d\ge4$ follows as a corollary. The bounds of all three papers are also proved in Lean 4. For $d\ge4$ the Lean proof assumes one published theorem, the sharp Lieb–Thirring inequality of Laptev and Weidl.
 
 In three dimensions the best constant in the literature is still the one Lieb found in 1976, as far as a search on 23 December 2026 could tell.
 
@@ -25,7 +25,7 @@ In three dimensions the best constant in the literature is still the one Lieb fo
 | Lieb 1976 | 0.115622 | 6.84686 |
 | First paper, short certificate (can be checked by hand) | 444925/(1259712π) ≈ 0.112426 | 6.65758 |
 | First paper, long certificate (exact computer check) | 0.111193 | 6.58458 |
-| **Second paper** (exact computer check) | 10551/(40000π) ≈ **0.083962** | **4.97204** |
+| **Second paper** (exact computer check) | 10551/(40000π) ≈ **0.083962** | **4.9721** |
 | No constant below this can hold (Sobolev) | 0.077997 | 4.61880 |
 
 Here $L_{\mathrm{cl}}=1/(6\pi^2)$ is the semiclassical constant. Of the distance between Lieb's constant and the Sobolev limit, 84% is gone.
@@ -36,10 +36,10 @@ The third paper has the same constant in every dimension, in units of $L_{\mathr
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Best before, scalar $V$ | 6.84686 | 6.03398 | 5.88812 | 5.70334 | 5.60029 | 5.53645 | 5.49398 | 5.34282 |
 | Best before, operator-valued $V$ | 7.51651 | 6.28319 | 5.88812 | 5.70334 | 5.60029 | 5.53645 | 5.49398 | 5.34282 |
-| **Third paper**, both cases | **4.97204** | **4.97204** | **4.97204** | **4.97204** | **4.97204** | **4.97204** | **4.97204** | **4.97204** |
+| **Third paper**, both cases | **4.9721** | **4.9721** | **4.9721** | **4.9721** | **4.9721** | **4.9721** | **4.9721** | **4.9721** |
 | No constant below this can hold | 4.6188 | 3 | 2.2033 | 1.6667 | 1.4701 | 1.3605 | 1.2903 | 1 |
 
-The older values are due to Lieb (scalar $V$, $d=3,4$) and to Carvalho Corso and Ried (all others). The last row is from Glaser, Grosse and Martin (for $d\le6$ it is the Sobolev bound). An unrefereed [preprint of 22 December 2026](https://zenodo.org/records/25523248) claims 6.757, 5.839 and 5.705 for scalar $V$ in $d=3,4,5$.
+All values are rounded. The new constant is $31653\pi/20000=4.97204\ldots$, rounded up to 4.9721. The older values are due to Lieb (scalar $V$, $d=3,4$) and to Carvalho Corso and Ried (all others). The last row is from Glaser, Grosse and Martin (for $d\le6$ it is the Sobolev bound). An unrefereed [preprint of 22 December 2026](https://zenodo.org/records/25523248) claims 6.757, 5.839 and 5.705 for scalar $V$ in $d=3,4,5$.
 
 - **Third paper, all dimensions:** [proof4.pdf](work/ndim/proof4.pdf) (15 pages, [LaTeX source](work/ndim/proof4.tex)). Lean: [the theorems](work/lean/BeatLieb/Nd/Theorem1.lean), [the definitions and the assumption](work/lean/BeatLieb/Nd/Stat.lean) and a [report on what is checked](work/lean/ROUND3.md)
 - **Second paper, constant 0.084:** [proof3.pdf](work/round2/proof3.pdf) (8 pages, [LaTeX source](work/round2/proof3.tex)). Lean: [the formal statement](work/lean/Challenge2.lean) and a [report on what is checked](work/lean/ROUND2.md)
@@ -94,14 +94,14 @@ N(V)\le\sum_j\Phi(\kappa_j)=A\,P(17^2)-\sum_{i=1}^{8}c_i\,\bigl(p_{(i)}(\theta)R
 
 ### Third paper: all dimensions
 
-The core is a theorem in three dimensions, for matrix-valued potentials (Theorem 2 of the paper, idea 5). All dimensions $d>3$ follow from it and a published inequality (idea 6). The scalar bound of the second paper would not be enough, because the lifting turns even a scalar $V$ into an operator-valued potential on $ℝ^3$. The constant is the same in every dimension because it is the three-dimensional one carried up. It is not optimized for each $d$.
+The core is a theorem in three dimensions, for matrix-valued potentials (Theorem 2 of the paper, idea 5). All dimensions $d\ge4$ follow from it and a published inequality (idea 6). The scalar bound of the second paper would not be enough, because the lifting turns even a scalar $V$ into an operator-valued potential on $ℝ^3$. The constant is the same in every dimension because it is the three-dimensional one carried up. It is not optimized for each $d$.
 
 **5. Matrices in three dimensions.** The proof of the second paper still works if $V(x)$ is a nonnegative symmetric matrix and $V^{3/2}$ is replaced by its trace, with the same constant for matrices of every size. The identities stay the same, because they never exchange the values of $V$ at two different points. The upper bound for $P$ now uses Hölder's inequality for traces, as in the work of Frank, Lieb and Seiringer, instead of Jensen's inequality.
 
 **6. Lifting.** Following Laptev and Weidl, write $x=(y,z)$ with $y\in ℝ^3$ and $z\in ℝ^{d-3}$. For every $y$ the negative part of $-\Delta_z-V(y,z)$ is an operator, and together these operators are an operator-valued potential on $ℝ^3$. The sharp Lieb–Thirring inequality with exponent $3/2$ controls its trace, and the constants multiply to
 
 ```math
-C=\frac{31653\,\pi}{20000}\,L_{\mathrm{cl}}(d)\approx4.97204\,L_{\mathrm{cl}}(d)\qquad\text{for all }d\ge3 .
+C=\frac{31653\,\pi}{20000}\,L_{\mathrm{cl}}(d)<4.9721\,L_{\mathrm{cl}}(d)\qquad\text{for all }d\ge3 .
 ```
 
 ## What Lean checks
@@ -248,7 +248,7 @@ The programs that searched for the certificates of the second paper are not incl
 
 ## What is left
 
-In three dimensions the constant is now $4.972 L_{\mathrm{cl}}$, and nothing below $4.619 L_{\mathrm{cl}}$ is possible. Numerically, longer identities of the same kind seem to gain very little, so closing the rest of the gap probably needs a new idea. For $d\ge4$ the gap is wider, because the third paper only carries the three-dimensional constant over.
+In three dimensions the constant is now $4.9721 L_{\mathrm{cl}}$, and nothing below $4.6188 L_{\mathrm{cl}}$ is possible. Numerically, longer identities of the same kind seem to gain very little, so closing the rest of the gap probably needs a new idea. For $d\ge4$ the gap is wider, because the third paper only carries the three-dimensional constant over.
 
 ## References
 
