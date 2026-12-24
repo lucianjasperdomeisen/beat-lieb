@@ -27,7 +27,7 @@ The main theorems of all five papers are also proved in Lean 4. For $d=3$ and $d
 
 ### Without a magnetic field
 
-In three dimensions the best constant in the literature is still the one Lieb found in 1976, as far as a search on 23 December 2026 could tell.
+In three dimensions the best constant in the literature is still the one Lieb found in 1976, as far as a search on 24 December 2026 could tell.
 
 | Constant in three dimensions | $C$ | $C/L_{\mathrm{cl}}$ |
 | :--- | :--- | :--- |

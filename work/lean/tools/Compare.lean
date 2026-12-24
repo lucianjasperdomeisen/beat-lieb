@@ -1,4 +1,6 @@
-import Lean
+module
+
+public import Lean
 
 /-!
 Compares the statements in a challenge file with the theorems that are proved.
@@ -36,7 +38,7 @@ def same (a b : ConstantInfo) (isMain : Bool) : Bool :=
     | .opaqueInfo x, .opaqueInfo y => x.value == y.value
     | _, _ => false)
 
-def main (args : List String) : IO UInt32 := do
+public def main (args : List String) : IO UInt32 := do
   let (c :: s :: ts) := args.map String.toName | throw (.userError "usage: CHALLENGE SOLUTION THEOREM ...")
   let e ← load c
   let f ← load s

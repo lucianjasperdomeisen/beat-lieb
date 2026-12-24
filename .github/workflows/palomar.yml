@@ -1,4 +1,4 @@
-# Palomar's own mechanical check of the Lean proof of the second paper. Started by hand, or by a push to the branch "palomar".
+# Palomar's own mechanical check of the Lean proofs of the fourth and fifth paper. Started by hand, or by a push to the branch "palomar".
 name: Palomar check
 
 on:
@@ -10,13 +10,24 @@ permissions:
   contents: read
 
 jobs:
-  palomar:
+  fourth-paper:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@da3848c7ad9afbcc0b500209447885d2578bd38a
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: da3848c7ad9afbcc0b500209447885d2578bd38a
-      request_id: beatlieb0002
+      request_id: beatlieb0005
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"project_path":"work/lean","comparator_config_path":"work/lean/round2/comparator.json","formalization_metadata_path":"work/lean/round2/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: '{"project_path":"work/lean","comparator_config_path":"work/lean/magnetic/comparator.json","formalization_metadata_path":"work/lean/magnetic/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  fifth-paper:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@da3848c7ad9afbcc0b500209447885d2578bd38a
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: da3848c7ad9afbcc0b500209447885d2578bd38a
+      request_id: beatlieb0006
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"work/lean","comparator_config_path":"work/lean/dim4/comparator.json","formalization_metadata_path":"work/lean/dim4/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
