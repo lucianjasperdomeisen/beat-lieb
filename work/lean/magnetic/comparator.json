@@ -1,0 +1,6 @@
+{
+  "challenge_module": "ChallengeMagnetic",
+  "solution_module": "SolutionMagnetic",
+  "theorem_names": ["BeatLieb.Mag.theorem1_mag3"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -25,3 +25,17 @@ name = "Challenge2"
 
 [[lean_lib]]
 name = "Solution2"
+
+# three dimensions with a magnetic field, the constant 429/(1600π)
+[[lean_lib]]
+name = "ChallengeMagnetic"
+
+[[lean_lib]]
+name = "SolutionMagnetic"
+
+# four dimensions with a magnetic field, and all d ≥ 4 without a field
+[[lean_lib]]
+name = "ChallengeDim4"
+
+[[lean_lib]]
+name = "SolutionDim4"

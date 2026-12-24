@@ -1,0 +1,151 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: The Cwikel–Lieb–Rozenblum bound in three dimensions with a magnetic field
+  description: >-
+    The Cwikel–Lieb–Rozenblum (CLR) bound controls the number N_A(V) of negative eigenvalues of the
+    magnetic Schrödinger operator (-i∇-A)²-V on ℝ³ by C ∫ V₊^(3/2) dx. This project proves it with
+    C = 429/(1600π) < 0.0854, for every vector potential A in L²_loc and all real V with V₊ in L^(3/2)
+    and V₋ in L¹_loc. The values of the components of A may be Hermitian ν×ν matrices, then the
+    constant is νC. N_A(V) is defined as the largest dimension of a complex linear space of C_c^∞
+    functions u with ∫|(∇-iA)u|² < ∫V|u|² for u ≠ 0. For comparison, Lieb's constant from 1976, which
+    also holds with a magnetic field, is 0.115622, and the author's constant without a field is 0.0840.
+    By the diamagnetic inequality and an argument of Rozenblum, the number is bounded by an exponential
+    sum over the eigenvalues without a field. This sum is estimated with a pair of differential
+    inequalities of order six for a spectral function of the coupling constant. Each follows from an
+    algebraic identity for traces of words in resolvents and derivatives, whose right-hand side is a
+    sum of squares with rational coefficients. Lean's kernel checks these identities and the positivity
+    of the matrices.
+  authors:
+    - Lucian Jasper Domeisen
+  responsible_maintainers:
+    - Lucian Jasper Domeisen
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.SP, math-ph, math.FA]
+  msc2020: [35P15, 81Q10, 35J10, 47B10]
+
+sources:
+  - title: The Cwikel–Lieb–Rozenblum bound in three dimensions with a magnetic field
+    authors:
+      - Lucian Jasper Domeisen
+    type: original-proof
+    id: https://github.com/lucianjasperdomeisen/beat-lieb/blob/main/work/magnetic/proof5.pdf
+    location: Theorem 1
+    relationship: other
+    note: >-
+      The result is first presented in this repository. The informal paper is
+      work/magnetic/proof5.pdf (source work/magnetic/proof5.tex). It is not refereed, and no human
+      expert has read it yet. The formal statement is Theorem 1 of the paper.
+  - title: The Cwikel–Lieb–Rozenblum bound in three dimensions with constant 0.084
+    authors:
+      - Lucian Jasper Domeisen
+    type: other
+    id: https://doi.org/10.5281/zenodo.25579233
+    relationship: background
+    note: >-
+      The second paper of this repository (work/round2/proof3.pdf), without a magnetic field. The new
+      paper uses its method for the sum without a field. The steps that are needed are proved in this
+      repository.
+  - title: Domination of semigroups and estimates for eigenvalues
+    authors:
+      - G. V. Rozenblum
+    type: paper
+    id: St. Petersburg Math. J. 12 (2001), 831–845
+    relationship: background
+    note: >-
+      Source of the argument that a magnetic field lowers the exponential sums over the eigenvalues.
+      It is proved here in the form that is needed.
+  - title: Remarks on eigenvalue estimates and semigroup domination
+    authors:
+      - Rupert L. Frank
+    type: paper
+    id: arXiv:0903.0561
+    relationship: background
+    note: Exposition of Rozenblum's argument, and source for Lieb's constant with a magnetic field.
+  - title: Bounds on the eigenvalues of the Laplace and Schroedinger operators
+    authors:
+      - Elliott H. Lieb
+    type: paper
+    id: https://doi.org/10.1090/S0002-9904-1976-14149-3
+    relationship: background
+    note: Source of the constant 0.115622 in three dimensions, which is used only for comparison.
+
+related_formalizations:
+  - title: The Cwikel–Lieb–Rozenblum bound in three dimensions with constant 0.084
+    id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000147
+    relationship: builds-on
+    note: >-
+      The bound without a magnetic field, by the same author and in the same repository. Its files are
+      imported.
+  - title: A smaller constant in the Cwikel–Lieb–Rozenblum bound in three dimensions
+    id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000120
+    relationship: builds-on
+    note: The first bound without a magnetic field, by the same author and in the same repository.
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      framework: Claude Code
+      tool_setup: >-
+        AI-assisted. Used at max effort as a tool to find the argument and the certificates, to write
+        the paper and to write the Lean proof.
+  notes: >-
+    Lucian Jasper Domeisen set the goal and the rules, directed the work and is responsible for it.
+    Within that, the tool worked largely on its own.
+
+review:
+  status: unchecked
+  notes: >-
+    No independent review. The paper was checked step by step by the same AI model that wrote it, and
+    its certificates by separate programs. No human expert has read the paper or the Lean code.
+    Details: work/lean/ROUND4.md.
+
+status:
+  scope: Theorem 1 of the paper, from the definition of N_A(V) to the final number.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BeatLieb.Mag.theorem1_mag3
+      file: BeatLieb/Mag/Thm3.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: magnetic/comparator.json
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    The formal statement has the hypotheses and the definition of N_A(V) of Theorem 1 in the paper. Not
+    formalized: that N_A(V) counts the negative eigenvalues of (-i∇-A)²-V, the comparison with Lieb's
+    constant, and Theorem 3 with its corollary (special fields in dimension d ≥ 4). Theorem 2 of the
+    paper (the exponential sum and two differential inequalities without a field) is checked in the
+    form that Theorem 1 needs, for V = v² with v ≥ 0 real, smooth and compactly supported, for the
+    eigenvalues at an energy E > 0 with E → 0, and with the inequalities averaged over short intervals
+    of the logarithm of the coupling constant. The matrices and multipliers of the certificates were
+    rounded again to shorter numbers for Lean, so Lean does not check the published certificate files
+    themselves; work/magnetic/verify5.py does. Several steps are proved by another route than in the
+    paper; ROUND4.md lists them step by step.
+
+alignment:
+  namespace: BeatLieb.Mag
+  statements:
+    - source: Definition of N_A(V), Section 1
+      lean: BeatLieb.Mag.NA
+      module: BeatLieb.Mag.Stat
+      status: definition
+      note: >-
+        Uses BeatLieb.Mag.IsPotential for the vector potential, BeatLieb.Mag.covD for ∂ⱼ-iAⱼ and
+        BeatLieb.Mag.AdmissibleMag for the spaces in the definition.
+    - source: Theorem 1, constant 429/(1600π)
+      lean: BeatLieb.Mag.theorem1_mag3
+      module: BeatLieb.Mag.Thm3
+      status: proved
+    - source: Theorem 2 (exponential sum and the inequalities q(θ)R ≥ 0 without a field) as stated
+      status: not-formalized
+      note: Checked only in the form that Theorem 1 needs, see divergences.
+    - source: Theorem 3 and Corollary 1 (special fields in dimension d ≥ 4)
+      status: not-formalized

@@ -1,0 +1,224 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: >-
+    The Cwikel–Lieb–Rozenblum bound in four dimensions with a magnetic field, and a better constant for
+    d ≥ 4
+  description: >-
+    The Cwikel–Lieb–Rozenblum (CLR) bound controls the number of negative eigenvalues of the Schrödinger
+    operator -Δ-V on ℝ^d by a constant times the semiclassical value L_cl(d) ∫ V₊^(d/2) dx, where
+    L_cl(d) = 1/((4π)^(d/2) Γ(1+d/2)). This project proves two bounds. (1) In dimension four, for every
+    magnetic vector potential A in L²_loc, the number for (-i∇-A)²-V is at most β₄ L_cl(4) ∫ V₊² with
+    β₄ = 16500113199971/(4·10¹²) < 4.1251, for all real V with V₊ in L² and V₋ in L¹_loc. The best factor
+    known before was Lieb's 6.034. If the values of A are Hermitian ν×ν matrices, there is a factor ν.
+    (2) Without a field the factor is β₀ = 197649938375553/(5·10¹³) < 3.9530 in every dimension d ≥ 4, for
+    scalar potentials and for potentials whose values are positive operators on a separable real or
+    complex Hilbert space. In dimension four nothing is assumed. For d ≥ 5 the sharp Lieb–Thirring
+    inequality of Laptev and Weidl in dimension d-4 is an explicit hypothesis. The new ingredient is a
+    set of four differential inequalities of order five for a spectral function of the coupling
+    constant. Each follows from an algebraic identity for traces of words in resolvents and derivatives,
+    whose right-hand side is a sum of squares with rational coefficients. Lean's kernel checks these
+    identities and the positivity of the matrices.
+  authors:
+    - Lucian Jasper Domeisen
+  responsible_maintainers:
+    - Lucian Jasper Domeisen
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.SP, math-ph, math.FA]
+  msc2020: [35P15, 81Q10, 35J10, 47B10]
+
+sources:
+  - title: >-
+      The Cwikel–Lieb–Rozenblum bound in four dimensions, with a magnetic field, and a better constant for
+      d ≥ 4
+    authors:
+      - Lucian Jasper Domeisen
+    type: original-proof
+    id: https://github.com/lucianjasperdomeisen/beat-lieb/blob/main/work/dim4/proof6.pdf
+    location: Theorems 1 and 2
+    relationship: other
+    note: >-
+      The results are first presented in this repository. The informal paper is work/dim4/proof6.pdf
+      (source work/dim4/proof6.tex). It is not refereed, and no human expert has read it yet. The formal
+      statements are Theorems 1 and 2 of the paper.
+  - title: Sharp Lieb–Thirring inequalities in high dimensions
+    authors:
+      - Ari Laptev
+      - Timo Weidl
+    type: paper
+    id: Acta Math. 184 (2000), 87–111
+    location: Theorem 3.1
+    relationship: background
+    note: >-
+      The only assumption, and only for d ≥ 5. It is a hypothesis of the formal theorems, written out for
+      the exponent 2 and finite orthonormal families of test functions (BeatLieb.Dim4.LaptevWeidl).
+  - title: The Cwikel–Lieb–Rozenblum bound in three dimensions with constant 0.084
+    authors:
+      - Lucian Jasper Domeisen
+    type: other
+    id: https://doi.org/10.5281/zenodo.25579233
+    relationship: background
+    note: >-
+      The second paper of this repository (work/round2/proof3.pdf). The new paper is the four-dimensional
+      form of its method.
+  - title: The Cwikel–Lieb–Rozenblum bound with constant 4.9721 L_cl in all dimensions d ≥ 3
+    authors:
+      - Lucian Jasper Domeisen
+    type: other
+    id: https://github.com/lucianjasperdomeisen/beat-lieb/blob/main/work/ndim/proof4.pdf
+    relationship: background
+    note: >-
+      The third paper of this repository. It has the factor 4.9721 for all d ≥ 4 and the argument that
+      splits off variables.
+  - title: Domination of semigroups and estimates for eigenvalues
+    authors:
+      - G. V. Rozenblum
+    type: paper
+    id: St. Petersburg Math. J. 12 (2001), 831–845
+    relationship: background
+    note: >-
+      Source of the argument that a magnetic field lowers the exponential sums over the eigenvalues.
+      It is proved here in the form that is needed.
+  - title: The number of bound states of one-body Schroedinger operators and the Weyl problem
+    authors:
+      - Elliott H. Lieb
+    type: paper
+    id: Proc. Sympos. Pure Math. 36 (1980), 241–252
+    relationship: background
+    note: Source of the factor 6.034 in four dimensions, which is used only for comparison.
+
+related_formalizations:
+  - title: The Cwikel–Lieb–Rozenblum bound in three dimensions with constant 0.084
+    id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000147
+    relationship: builds-on
+    note: >-
+      The bound in three dimensions without a magnetic field, by the same author and in the same
+      repository. Its files are imported.
+  - title: A smaller constant in the Cwikel–Lieb–Rozenblum bound in three dimensions
+    id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000120
+    relationship: builds-on
+    note: The first bound in three dimensions, by the same author and in the same repository.
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      framework: Claude Code
+      tool_setup: >-
+        AI-assisted. Used at max effort as a tool to find the argument and the certificates, to write
+        the paper and to write the Lean proof.
+  notes: >-
+    Lucian Jasper Domeisen set the goal and the rules, directed the work and is responsible for it.
+    Within that, the tool worked largely on its own.
+
+review:
+  status: unchecked
+  notes: >-
+    No independent review. The paper was checked step by step by the same AI model that wrote it, and
+    its certificates by separate programs. No human expert has read the paper or the Lean code.
+    Details: work/lean/ROUND4.md.
+
+status:
+  scope: Theorems 1 and 2 of the paper, from the definitions to the final numbers.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BeatLieb.Dim4.theorem1
+      file: BeatLieb/Dim4.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: dim4/comparator.json
+      literature_dependencies: []
+    - declaration: BeatLieb.Dim4.theorem2
+      file: BeatLieb/Dim4.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: dim4/comparator.json
+      literature_dependencies:
+        - statement: >-
+            tr(-Δ-U)₋² ≤ L_cl(2,k) ∫ tr U^(2+k/2) for matrix-valued U ≥ 0 in C_c^∞(ℝ^k), k = d-4. An explicit
+            hypothesis of the theorem for d ≥ 5. For d = 4 it is not needed.
+          source: Sharp Lieb–Thirring inequalities in high dimensions, Theorem 3.1
+    - declaration: BeatLieb.Dim4.theorem2_op
+      file: BeatLieb/Dim4.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: dim4/comparator.json
+      literature_dependencies:
+        - statement: >-
+            tr(-Δ-U)₋² ≤ L_cl(2,k) ∫ tr U^(2+k/2) for matrix-valued U ≥ 0 in C_c^∞(ℝ^k), k = d-4. An explicit
+            hypothesis of the theorem for d ≥ 5. For d = 4 it is not needed.
+          source: Sharp Lieb–Thirring inequalities in high dimensions, Theorem 3.1
+    - declaration: BeatLieb.Dim4.theorem2_op_complex
+      file: BeatLieb/Dim4.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: dim4/comparator.json
+      literature_dependencies:
+        - statement: >-
+            tr(-Δ-U)₋² ≤ L_cl(2,k) ∫ tr U^(2+k/2) for matrix-valued U ≥ 0 in C_c^∞(ℝ^k), k = d-4. An explicit
+            hypothesis of the theorem for d ≥ 5. For d = 4 it is not needed.
+          source: Sharp Lieb–Thirring inequalities in high dimensions, Theorem 3.1
+
+fidelity:
+  divergences: >-
+    Theorem 1 has the hypotheses and the definition of N_A(V) of the paper. The scalar version of Theorem 2
+    has no condition on V₋ and allows functions with ν components, with a factor ν; for ν = 1 it is the
+    statement of the paper. The operator-valued versions do not ask that the values of V are compact. The
+    trace of a power is defined as a supremum over finite orthonormal families, and it is proved that this
+    is the sum over the eigenvalues whenever there is an orthonormal basis of eigenvectors. The inequality
+    of Laptev and Weidl is assumed for d ≥ 5, in a form for finite orthonormal families that follows from
+    their theorem by the min-max principle; this last step is not formalized. Not formalized: that the
+    numbers count negative eigenvalues, the comparison with Lieb's constants, and Theorem 3 of the paper
+    (special fields for d ≥ 5). Theorem 4 of the paper (the sums over the eigenvalues, four differential
+    inequalities and a trace formula) is checked in the form that Theorems 1 and 2 need, for V = φ² with a
+    smooth compactly supported matrix function φ, for the eigenvalues at an energy E > 0 with E → 0, with
+    the inequalities averaged over short intervals of the logarithm of the coupling constant, and with an
+    upper bound for the constant in the trace formula. The matrices and multipliers of the certificates were
+    rounded again to shorter numbers for Lean, so Lean does not check the published certificate files
+    themselves; work/dim4/verify6.py does. Several steps are proved by another route than in the paper;
+    ROUND4.md lists them step by step.
+
+alignment:
+  namespace: BeatLieb.Dim4
+  statements:
+    - source: Definition of N_A(V), Section 1
+      lean: BeatLieb.Dim4.NA
+      module: BeatLieb.Dim4
+      status: definition
+      note: >-
+        Uses BeatLieb.Dim4.IsPotential for the vector potential, BeatLieb.Dim4.covD for ∂ⱼ-iAⱼ and
+        BeatLieb.Dim4.AdmissibleMag for the spaces in the definition.
+    - source: Definition of N(V) for operator-valued V, Theorem 2
+      lean: BeatLieb.Dim4.NOp
+      module: BeatLieb.Dim4
+      status: definition
+      note: BeatLieb.Dim4.NOpC for complex Hilbert spaces. The traces are BeatLieb.Dim4.trp and trpC.
+    - source: Theorem 1, d = 4, every field, factor 16500113199971/(4·10¹²)
+      lean: BeatLieb.Dim4.theorem1
+      module: BeatLieb.Dim4
+      status: proved
+    - source: Theorem 2, d ≥ 4, no field, scalar V, factor 197649938375553/(5·10¹³)
+      lean: BeatLieb.Dim4.theorem2
+      module: BeatLieb.Dim4
+      status: proved
+      note: For d ≥ 5 with the inequality of Laptev and Weidl as a hypothesis.
+    - source: Theorem 2, operator-valued V, real Hilbert space
+      lean: BeatLieb.Dim4.theorem2_op
+      module: BeatLieb.Dim4
+      status: proved
+      note: For d ≥ 5 with the inequality of Laptev and Weidl as a hypothesis.
+    - source: Theorem 2, operator-valued V, complex Hilbert space
+      lean: BeatLieb.Dim4.theorem2_op_complex
+      module: BeatLieb.Dim4
+      status: proved
+      note: For d ≥ 5 with the inequality of Laptev and Weidl as a hypothesis.
+    - source: Theorem 3 (special fields for d ≥ 5)
+      status: not-formalized
+    - source: Theorem 4 (sums over the eigenvalues, the inequalities qᵢ(θ)R₄ ≥ 0, formula for R₄) as stated
+      status: not-formalized
+      note: Checked only in the form that Theorems 1 and 2 need, see divergences.
