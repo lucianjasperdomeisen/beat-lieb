@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,left=25mm,right=25mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcounter{step}
+\newcommand{\step}[2]{\par\medskip\noindent\refstepcounter{step}\textbf{Step \thestep\ [#1].}\ \emph{#2}\ }
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Sone}{\mathfrak S^1}
+\newcommand{\Stwo}{\mathfrak S^2}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\K}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\Sym}{\mathrm{Sym}_\nu}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\Lcl}{L_{\mathrm{cl}}}
+\newcommand{\Lfour}{\Lcl(4)}
+\newcommand{\bb}{\beta_4}
+\newcommand{\bn}{\beta_0}
+\newcommand{\eps}{\varepsilon}
+
+\title{The Cwikel--Lieb--Rozenblum bound in four dimensions,\\ with a magnetic field, and a better constant for $d\ge4$}
+\author{Lucian Jasper Domeisen}
+\date{Draft of 24 December 2026. AI-assisted, computer-assisted proof,\\ not refereed. Apache License 2.0.}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We prove that $(-i\nabla-A)^2-V$ in $\R^4$ has at most $4.1251\,\Lfour\int V_+^2$ negative eigenvalues, for every vector potential $A\in L^2_{\mathrm{loc}}$. Here $\Lfour=1/(32\pi^2)$ is the semiclassical constant. The best factor known before was Lieb's $6.034$. Without a field we get the factor $3.9530$ in all dimensions $d\ge4$, also for operator-valued potentials, instead of $4.9721$ in \cite{T}. The proof is the four-dimensional form of the method of \cite{S}. It becomes simpler, because the integral $\frac12\int_0^\infty\sum_j\norm{[\partial_j,(-\Delta+\alpha V+E)^{-1}]}^2dE$ now contains $\int V^2$ itself.
+\end{abstract}
+
+\section{Results}
+Let $\Lcl(d)=(4\pi)^{-d/2}\Gamma(1+\frac d2)^{-1}$, so $\Lfour=\frac1{32\pi^2}$, and
+\[
+ \bb=\frac{16500113199971}{4\cdot10^{12}}=4.12502\ldots,\qquad\bn=\frac{197649938375553}{5\cdot10^{13}}=3.95299\ldots
+\]
+For $A\in L^2_{\mathrm{loc}}(\R^d)$ with Hermitian $\nu\times\nu$ matrices $A_j(x)$ and a real function $V$ let $N_A(V)$ be the largest dimension of a complex linear space $\MM\subset C_c^\infty(\R^d;\mathbb C^\nu)$ with
+\begin{equation}\label{eq:N}
+ \sum_j\int|(\partial_j-iA_j)u|^2\,dx<\int V|u|^2\,dx\qquad\text{for all }0\ne u\in\MM .
+\end{equation}
+
+\begin{theorem}[$d=4$, every field]\label{thm:mag}
+If $V_+\in L^2(\R^4)$ and $V_-\in L^1_{\mathrm{loc}}(\R^4)$, then $\displaystyle N_A(V)\le\nu\,\bb\,\Lfour\int_{\R^4}V_+^2\,dx$.
+\end{theorem}
+
+\begin{theorem}[$d\ge4$, no field]\label{thm:high}
+Let $N(V)$ be the number for $A=0$ and $\nu=1$. If $V_+\in L^{d/2}(\R^d)$ and $V_-\in L^1_{\mathrm{loc}}$, then $N(V)\le\bn\,\Lcl(d)\int V_+^{d/2}$. The operator-valued version also holds: let $\HH$ be a separable real or complex Hilbert space, and let $V\ge0$ be weakly measurable with compact operators on $\HH$ as values. Let $u$ in \eqref{eq:N} have values in $\HH$, with $\ip{u,Vu}$ instead of $V|u|^2$, and let $\MM$ be a real space if $\HH$ is real. Then $N(V)\le\bn\,\Lcl(d)\int\tr V^{d/2}$.
+\end{theorem}
+
+\begin{theorem}[$d\ge5$, special fields]\label{thm:special}
+Let $\nu=1$, $A\in C^\infty(\R^d;\R^d)$ and $\partial_iA_j=\partial_jA_i$ for $1\le i,j\le4$. Then $N_A(V)\le\bn\,\Lcl(d)\int V_+^{d/2}$ for real functions $V$ as in Theorem~\ref{thm:high}. This includes every constant field $(B_{ij})$ of rank at most $2(d-4)$, in particular every constant field if $d\ge7$.
+\end{theorem}
+
+The best constants known before were, as far as we know and in units of $\Lcl(d)$: with a field, Lieb's constants $6.034$, $5.967$, $6.075$, $6.245$ for $d=4,\dots,7$ \cite{Lieb}, and for the fields of Theorem~\ref{thm:special} the constant $4.9721$ of \cite{M}; without a field, $4.9721$ for all $d\ge4$ \cite{T}. In $d=4$ no constant below $3$ is possible (one bound state, Sobolev's inequality).
+
+All three theorems follow from the next one. Let $T=-\Delta$ on $L^2(\R^4;\R^\nu)$, let $\Sym$ be the real symmetric $\nu\times\nu$ matrices, and let $0\le V\in C_c^\infty(\R^4;\Sym)$. Let $1/\kappa_1\ge1/\kappa_2\ge\dots>0$ be the positive eigenvalues of $K_V=T^{-1/2}VT^{-1/2}$. Put
+\begin{equation}\label{eq:g}
+ g(x)=1+x-\frac1{1+x}-2\ln(1+x),\qquad R_4(\alpha)=\Lfour\,\alpha^2\int\tr V^2dx-\sum_jg\Bigl(\frac\alpha{\kappa_j}\Bigr),\qquad\theta=\alpha\frac d{d\alpha}.
+\end{equation}
+
+\begin{theorem}\label{thm:sum}
+For every $\nu$ and $0\le V\in C_c^\infty(\R^4;\Sym)$:
+\begin{enumerate}
+\item[(a)] $\sum_je^{2(1-\kappa_j)}\le\bb\,\Lfour\int\tr V^2dx$, and $\#\{j:\kappa_j\le1\}\le\bn\,\Lfour\int\tr V^2dx$.
+\item[(b)] $q_i(\theta)R_4\ge0$ on $(0,\infty)$ for $i=1,\dots,4$, with the polynomials
+\begin{align*}
+ q_1(s)&=1+0.4704\,s-3.4693\,s^2+4.2252\,s^3-1.9419\,s^4+0.3116\,s^5,\\
+ q_2(s)&=-1+1.3667\,s-1.2288\,s^2+4.4536\,s^3-3.1486\,s^4+0.5778\,s^5,\\
+ q_3(s)&=1+1.2361\,s-4.0979\,s^2+3.4538\,s^3-1.2401\,s^4+0.1678\,s^5,\\
+ q_4(s)&=-1+5.0068\,s-7.0159\,s^2+6.7515\,s^3-3.3074\,s^4+0.5643\,s^5 .
+\end{align*}
+\item[(c)] $R_4(\alpha)=\dfrac12\displaystyle\int_0^\infty\sum_{j=1}^4\norm{[\partial_j,(T+\alpha V+E)^{-1}]}_{\Stwo}^2\,dE$ for $\alpha>0$.
+\end{enumerate}
+\end{theorem}
+
+By (c), $R_4\ge0$. This alone gives $\sum_jg(\alpha/\kappa_j)\le\Lfour\alpha^2\int\tr V^2$.
+
+\paragraph{Citations.} Steps of \cite{S}, \cite{T} and \cite{M} are cited as S-Step, T-Step and M-Step. A step is marked \textbf{[proved here]} or \textbf{[exact computation]}. The computations use integers and fractions only (\texttt{verify6.py}). From other papers we use the sharp inequality of Laptev and Weidl \cite[Theorems 3.1 and 3.2]{LW} and standard facts on trace ideals.
+
+\section{Theorem~\ref{thm:sum}(a) implies the other theorems}
+
+\step{proved here}{$K_V$ and its eigenvalues.}\label{st:kappa} Let $v=V^{1/2}$. This is a bounded function with bounded support, and $B=vT^{-1/2}$ is bounded by Hardy's inequality. So $K_V=B^*B$ and $BB^*$ have the same positive eigenvalues. For $E,\eps>0$ the operators $K_E=v(T+E)^{-1}v$ and $K^{(\eps)}=ve^{-\eps T}T^{-1}v$ increase strongly to $BB^*$ as $E\downarrow0$ and $\eps\downarrow0$. Their kernels are $v(x)k(x-y)v(y)$ with $0\le k(z)\le(4\pi^2|z|^2)^{-1}$. $K^{(\eps)}$ is of trace class, and
+\[
+ \tr(K^{(\eps)})^3\le c\iiint_{\mathrm{supp}\,V}\frac{dx\,dy\,dz}{|x-y|^2|y-z|^2|z-x|^2}<\infty
+\]
+uniformly in $\eps$. So $BB^*$ is compact, $\sum_j\kappa_j^{-3}<\infty$, and $\tr K_E^3\to\sum_j\kappa_j^{-3}$ as $E\downarrow0$. The function $g$ satisfies $g'(x)=x^2/(1+x)^2$, so $(\theta^kg)(x)=O(x^3)$ on bounded sets. Hence for every polynomial $q$ the function $R_4$ may be differentiated term by term:
+\begin{equation}\label{eq:qR}
+ q(\theta)R_4(\alpha)=q(2)\,\Lfour\,\alpha^2\int\tr V^2dx-\sum_j(q(\theta)g)\Bigl(\frac\alpha{\kappa_j}\Bigr),
+\end{equation}
+where $\theta=x\,d/dx$ acts on $g(x)$.
+
+\step{proved here}{Theorem~\ref{thm:mag}.}\label{st:mag} Let $\MM$ satisfy \eqref{eq:N} for $d=4$. The unit sphere of $\MM$ is compact, and $|u|^2$ is bounded with compact support for $u\in\MM$. As in M-Step 1 there are $E>0$ and $0\le V'\in C_c^\infty(\R^4)$, with $\int V'^2$ as close to $\int V_+^2$ as we like, such that $\sum_j\norm{D_ju}^2+E\norm u^2<\int V'|u|^2$ for $0\ne u\in\MM$: truncate $V_+$, then approximate in $L^2$. We write $V$ for $V'$ and $D_j=\partial_j-iA_j$.
+
+M-Steps 2 and 3 (diamagnetic inequality and the lemma on Hilbert--Schmidt norms) do not depend on the dimension, except that $\varphi\in H^2$ was used to be bounded. There it suffices to take $0\le h\in C_c^\infty$: then $0\le\varphi\le(T+E)^{-1}h\in L^\infty$, and these $h$ are enough to conclude. So with $S_A=v(T_A+aV+E)^{-1}v$ and $S=v(T+aV+E)^{-1}v$, $a\ge0$, we have $|S_A^mf|\le S^m|f|\le K_E^m|f|$ almost everywhere. In M-Step 4, $S$ was Hilbert--Schmidt. Now this holds only for $S^m$ with $m\ge2$, because the kernel of $K_E^2$ has at most a logarithmic singularity. This is enough: $\norm{S_A^m}_{\Stwo}^2\le\nu\norm{S^m}_{\Stwo}^2$ for $m\ge2$. In particular $S_A$ is compact. As in M-Step 4 (where now $m\ge2$, and $\sum_j\lambda_j^{-4}<\infty$ replaces $\sum_j\lambda_j^{-2}<\infty$) we get $\sum_je^{-s\mu_j}\le\nu\sum_je^{-s\lambda_j}$, where $1/\mu_j$ and $1/\lambda_j$ are the positive eigenvalues of $v(T_A+E)^{-1}v$ and $K_E$. As in M-Step 5, $\dim\MM\le\#\{\mu_j<1\}$ and $\lambda_j\ge\kappa_j$. So
+\[
+ \dim\MM\le\sum_je^{2(1-\mu_j)}\le\nu\sum_je^{2(1-\lambda_j)}\le\nu\sum_je^{2(1-\kappa_j)}\le\nu\,\bb\,\Lfour\int V^2dx
+\]
+by Theorem~\ref{thm:sum}(a) for scalar $V$. (The $\kappa_j$ are the same for real and complex functions.) That exponential sums are dominated is due to Rozenblum \cite{Ro}, see also \cite{F}.\qed
+
+\step{proved here}{Theorems~\ref{thm:high} and \ref{thm:special}.}\label{st:high} \emph{$d=4$, no field.} For $0\le V\in C_c^\infty(\R^4;\Sym)$ we have $N(V)\le\#\{\kappa_j<1\}$, so the second bound of Theorem~\ref{thm:sum}(a) gives the claim. (With a field this bound cannot be used, because only sums such as $\sum_je^{-s\kappa_j}$ are dominated.) T-Step 1 extends it to all scalar and operator-valued potentials on real spaces, and its proof holds for each $d\ge3$. A complex Hilbert space is a real one with twice the dimension. Then $\dim\MM$ and the trace are both multiplied by two.
+
+\emph{$d\ge5$.} Write $\R^d=\R^4\times\R^k$, $x=(y,z)$. In Theorem~\ref{thm:special} a gauge transformation removes the first four components of $A$ (M-Step 9 with four instead of three variables), so $A=(0,b)$, and we may assume that $b$ and $V\ge0$ are in $C_c^\infty$. For Theorem~\ref{thm:high} take $b=0$; there $V$ may be matrix-valued by T-Step 1. Let $W(y)$ be the negative part of $(-i\nabla_z-b(y,\cdot))^2-V(y,\cdot)$ on $L^2(\R^k)$. M-Step 10 and T-Step 2 show, for any number of split-off variables, that $W$ is norm continuous with compact support, that its values are compact operators, and that $N_A(V)\le N(W)$, where $N(W)$ belongs to the operator-valued potential $W$ on $\R^4$ without a field. The Laptev--Weidl inequality for the moment $\gamma=2\ge\frac32$ holds for matrix-valued $V$ without a field and for scalar $V$ with the field $b(y,\cdot)$ (for $k=1$ a gauge transformation removes this field). It gives
+\[
+ N_A(V)\le\bn\,\Lfour\int_{\R^4}\tr W(y)^2dy\le\bn\,\Lfour\,\Lcl(2,k)\int_{\R^d}\tr V^{2+\frac k2}dx
+\]
+with $\Lcl(2,k)=\Gamma(3)\,(4\pi)^{-k/2}\,\Gamma(3+\frac k2)^{-1}$. Since $2+\frac k2=\frac d2$ and $\Lfour\,\Lcl(2,k)=\Lcl(d)$, this is the claim. A constant field of rank $2r$ vanishes on a subspace of dimension $d-r$ (M-Step 11), and $d-r\ge4$ if $2r\le2(d-4)$. For $d\ge7$ we have $r\le\lfloor d/2\rfloor\le d-4$.\qed
+
+\step{exact computation}{Theorem~\ref{thm:sum}\textup{(b)} and \textup{(c)} imply \textup{(a)}.}\label{st:phi} Let
+\[
+ \Phi(\kappa)=\sum_{i=1}^5c_i\,(q_{(i)}(\theta)g)\Bigl(\frac{\alpha_i}\kappa\Bigr),\qquad
+ \Phi_0(\kappa)=\sum_{i=1}^5c_i'\,(q_{(i)}'(\theta)g)\Bigl(\frac{\alpha_i'}\kappa\Bigr),
+\]
+with the exact decimals
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$q_{(i)}$ & $q_1$ & $q_2$ & $q_2$ & $q_2$ & $q_2$\\
+$\alpha_i$ & $1.375$ & $6.95$ & $32$ & $140$ & $700$\\
+$c_i$ & $2.6743$ & $0.0078685$ & $5.8201\cdot10^{-5}$ & $5.0539\cdot10^{-7}$ & $2.7247\cdot10^{-9}$\\
+\midrule
+$q_{(i)}'$ & $q_3$ & $q_4$ & $q_4$ & $q_4$ & $q_4$\\
+$\alpha_i'$ & $1.112$ & $6.55$ & $27$ & $105$ & $450$\\
+$c_i'$ & $13.09012$ & $0.01390912$ & $2.290845\cdot10^{-4}$ & $4.986618\cdot10^{-6}$ & $7.656108\cdot10^{-8}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program proves with rational intervals that $\Phi(\kappa)\ge e^{2(1-\kappa)}$ for all $\kappa>0$, and computes $\sum_ic_i\,q_{(i)}(2)\,\alpha_i^2=\bb$ exactly. For $\kappa\ge\frac1{16}$ it uses $y=1/\kappa\in[0,16]$ and shows that $y^{-3}\Phi$, which is smooth up to $y=0$, is larger than $y^{-3}e^{2-2/y}$. For $\kappa\le\frac1{16}$ it shows $\kappa\Phi(\kappa)>\kappa e^2$. In the same way it proves $\Phi_0(\kappa)\ge1$ for $0<\kappa\le1$ and $\Phi_0(\kappa)\ge0$ for $\kappa\ge1$, and it computes $\sum_ic_i'\,q_{(i)}'(2)\,\alpha_i'^2=\bn$. So \eqref{eq:qR} and (b) give
+\[
+ \sum_je^{2(1-\kappa_j)}\le\sum_j\Phi(\kappa_j)=\bb\,\Lfour\int\tr V^2dx-\sum_ic_i\,q_{(i)}(\theta)R_4(\alpha_i)\le\bb\,\Lfour\int\tr V^2dx ,
+\]
+and in the same way $\#\{\kappa_j\le1\}\le\sum_j\Phi_0(\kappa_j)\le\bn\,\Lfour\int\tr V^2dx$.\qed
+
+\section{Orders and traces in four dimensions}
+From now on $0\le V\in C_c^\infty(\R^4;\Sym)$. \emph{Operators of order $k$} and the classes $\K_k$ (finite sums of $A\varphi B$, $\varphi\in C_c^\infty$ matrix-valued, orders of $A$ and $B$ with sum at most $k$) are defined as in \cite[Section 3]{S}. Resolvents $(T+W+\mu)^{-1}$ have order $-2$ (S-Step 5, T-Step 6).
+
+\step{proved here}{Trace class.}\label{st:trace} (i) $\K_k\subset\Sone$ for $k<-4$, with continuous dependence on $A$ and $B$. (ii) $\tr CK=\tr KC$ if $K\in\K_k$, $C$ has order $c$ and $k+c<-4$. (iii) $\tr[x_j,K]=0$ if $K=A\varphi B\in\K_k$, $k<-4$, where $A$, $B$ are products of $\partial$'s, resolvents and functions in $C_c^\infty$. The proofs are those of S-Steps 6--8, with $\frac d2=2$ instead of $\frac32$ as the bound for square integrability in Fourier space. In (iii) functions commute with $x_j$, and commutators of $x_j$ with $\partial_i$ and with resolvents lower the order.
+
+\step{proved here}{Words, and the functional $\tau_E$.}\label{st:tau} Fix $\delta>0$. For $\alpha,E>0$ and $s\in[0,1]$ let
+\[
+ G_s=(T+\alpha(sV+\delta)+E)^{-1},\qquad u=E\,G_s,\qquad P_j=E^{-1/2}\partial_j\quad(1\le j\le4).
+\]
+Words $w=(m;\mathcal E)$ with $m$ factors $u$ and $e$ pairs of $P$'s, summed over four values of each index, are defined as in \cite[Section 4]{S}, and $w[s]$ is the operator. A word is \emph{admissible} if $m\ge e+1$. A combination of words is \emph{balanced} if for each $(m,e)$ the coefficients add up to zero. In $\R^3$ the functional $\tr(w[V]-w[0])$ was used. In $\R^4$ this operator is not of trace class if $m=e+1$. We also subtract the term of first order in $V$:
+\begin{equation}\label{eq:tau}
+ \tau_E(w)=\tr\bigl(w[1]-w[0]-w'[0]\bigr),\qquad w'=\frac{dw}{ds} .
+\end{equation}
+\emph{This is well defined for every admissible word, and it does not change under rotations and reflections of the gaps.} We have $\frac{du}{ds}=-\frac\alpha E\,uVu$, so each derivative in $s$ lowers the order by $2$ and brings a factor $V$. So $w''\in\K_{2e-2m-4}\subset\K_{-6}\subset\Sone$, uniformly in $s$, and $w[1]-w[0]-w'[0]=\int_0^1(1-s)w''[s]\,ds$. If $w=XY$ is a product of two parts, then $w''=X''Y+2X'Y'+XY''$. By (ii) of Step~\ref{st:trace} each term has the same trace in the opposite order. For the reflection take adjoints.
+
+\emph{If $f$ is a balanced combination of admissible words, then $f[1]\in\K_{-5}\subset\Sone$ and $\tau_E(f)=\tr f[1]$.} For equal $m$ and $e$, two words contain the same factors in a different order. So $f[s]$ is a finite sum of terms $\pm X[P_i,u]Y$ with
+\begin{equation}\label{eq:Pu}
+ [P_i,u]=-\alpha s\,E^{-3/2}\,u(\partial_iV)u\in\K_{-4},
+\end{equation}
+where $X$ and $Y$ contain together $m-1$ factors $u$ and $2e-1$ factors $P$. This gives the order $-4-2(m-1)+2e-1\le-5$. Clearly $f[0]=0$. Since \eqref{eq:Pu} contains the factor $s$, the derivative $f'[0]$ is the sum of the terms $\mp\alpha E^{-3/2}X_0\,u_0(\partial_iV)u_0\,Y_0$, where the index $0$ means $s=0$. They are in $\K_{-5}$, and $X_0$, $u_0$, $Y_0$ are Fourier multipliers. So each trace contains the factor $\int\tr\partial_iV\,dx=0$, and $\tr f'[0]=0$.
+
+\step{proved here}{Gauge identities and derivatives.}\label{st:gauge} Let $\mathcal G(m;\mathcal E)$ be the combination of S-Step 10, with $-4$ instead of $-3$ as the coefficient of $(m;\mathcal E)$. It is the operator $\sum_j[\sqrt E\,x_j,W_j]$, where $W_j$ is $(m;\mathcal E)$ with one more factor $P_j$ in gap $0$. The coefficient is $-\sum_j\delta_{jj}=-4$. \emph{If $m\ge e'+1$, where $e'$ is the number of pairs in $\mathcal E$, then $\tau_E(\mathcal G(m;\mathcal E))=0$.} The operator identity holds for each $s$, so it holds for the second derivatives in $s$. We have $W_j''\in\K_{2e'+1-2m-4}\subset\K_{-5}$, and Step~\ref{st:trace}(iii) applies.
+
+Let $\Theta$ and $\Omega$ be the linear maps of S-Step 11. The formulas
+\[
+ E\partial_E\,\tau_E(w)=\tau_E(\Omega w),\qquad(\alpha\partial_\alpha+E\partial_E)\,\tau_E(w)=\tau_E(\Theta w)
+\]
+hold as in S-Step 11, because $E\partial_Eu=u-u^2$ and $-\alpha\partial_\alpha u=u-u^2+\sum_auP_aP_au$ hold for each $s$. Both maps preserve admissible and balanced combinations.
+
+\step{proved here}{Limits.}\label{st:ends} \emph{If $f$ is balanced, then $\tau_E(f)\to0$ as $E\to0$ and as $E\to\infty$, locally uniformly in $\alpha\in(0,\infty)$.} For $E\to0$, a word is $E^{m-e}$ times a product of $\partial$'s and $G$'s with uniformly bounded norms, since $\delta>0$. So $\tau_E(w)=O(E^{m-e})$. For $E\to\infty$ we follow S-Step 12. In the variable $\sqrt E\,x$ the operators $u$ are bounded from $H^s$ to $H^{s+2}$ uniformly in $E\ge1$, and $\norm{\varphi_E}_{H^r}\le E\,\norm\varphi_{H^r}$ for $\varphi_E(y)=\varphi(y/\sqrt E)$ and $r\ge0$. By Step~\ref{st:tau}, $\tau_E(f)=\tr f[1]$ is a finite sum of terms $\pm\alpha E^{-3/2}\tr(\partial_iV)_EX$ with $X$ a product of $m+1$ factors $u$ and $2e-1$ derivatives, of order at most $-5$. The part of $X$ with $V=0$ contributes zero, because $\int\partial_iV\,dx=0$. The rest is a finite sum of terms $\alpha E^{-1}A'V_EB'$ with orders $a'+b'\le-7$. Splitting the order equally, both Hilbert--Schmidt norms are $O(E)$, because $-\frac72<-2$. So $\tau_E(f)=O(E^{-3/2}E^{-1}E^2)=O(E^{-1/2})$.
+
+\step{proved here}{Squares.}\label{st:squares} Consider the two kinds of expressions $q$ of S-Step 15,
+\[
+ \sum_{\sigma,I}u^l\,Y^\sigma_I\,u^{l'}(Y^\sigma_I)^*,\qquad\sum_{\sigma,I}Y^\sigma_I\Bigl(u-u^2+\sum_auP_aP_au\Bigr)(Y^\sigma_I)^* ,
+\]
+where $l,l'\in\{0,1\}$, the indices in $I$ run from $1$ to $4$, each $Y^\sigma_I$ is a projected combination of monomials with $t$ factors $u$ and $k$ factors $P$ which vanishes for $V=0$, and $2t+l+l'\ge k+1$, respectively $2t\ge k$. \emph{Then $\tau_E(q)\ge0$.} We only need the types with at most two free indices: no index, one index, symmetric traceless and antisymmetric tensors.
+
+The words are admissible as in S-Step 15. Move all factors $P$ of a monomial to the left. The error terms contain a commutator \eqref{eq:Pu}, so they are in $\K_{k-2t-3}$. The main terms $P\cdots P\,u^t$ cancel in $Y^\sigma_I$: for the antisymmetric type because the $P$'s commute, for the others because the coefficients add up to zero for each $(t,k)$, which is condition (ii) in Step~\ref{st:exact}. So $Y^\sigma_I\in\K_{k-2t-3}$. In the first case $Yu^{l'}Y^*\in\K_{2(l+l'-4)-2l'}\subset\K_{-6}$ is a nonnegative trace class operator $S$, and $\tr u^lS=\tr S^{1/2}u^lS^{1/2}\ge0$. In the second case the middle factor is $\frac\alpha E\,u(V+\delta)u\ge0$, and the product is in $\K_{-8}$. Finally $Y^\sigma_I$ vanishes at $s=0$, so $q[0]=q'[0]=0$ and $\tau_E(q)=\tr q[1]\ge0$.
+
+\section{Proof of Theorem~\ref{thm:sum}(c)}
+
+Let $\alpha>0$, $G_0=(T+E)^{-1}$, $G=(T+\alpha V+E)^{-1}$, $C_j=[\partial_j,G]$ and $F(\alpha,E)=\sum_j\norm{C_j}_{\Stwo}^2$. We have $C_j=C_j^*=-\alpha G(\partial_jV)G\in\K_{-4}$.
+
+\step{proved here}{$\frac12F$ is the trace of an expression that is linear in $G$.}\label{st:lin} Let $Y=\sum_j(\partial_jG\partial_jG-\partial_j\partial_jGG)=-\sum_j\partial_jC_jG$, which is in $\K_{-5}$. By Step~\ref{st:trace}(ii) and by taking adjoints, $\tr\partial_jC_jG=\tr C_jG\partial_j$ and $\tr\partial_jC_jG=-\tr GC_j\partial_j=-\tr C_j\partial_jG$. The mean value is $-\frac12\tr C_j^2$. So $\tr Y=\frac12F$. On the other hand $[x_j,G]=-2G\partial_jG$ and $\partial_EG=-G^2$, so
+\begin{equation}\label{eq:Y}
+ Y=\mathcal Y(G):=-\frac12\sum_{j=1}^4\partial_j[x_j,G]-T\,\partial_EG .
+\end{equation}
+Insert $G=G_0-\alpha G_1+\alpha^2G_2-\alpha^3G_3$ with $G_1=G_0VG_0$, $G_2=G_0VG_0VG_0$ and $G_3=G_0VG_0VG_0VG$. We have $\mathcal Y(G_0)=0$.
+
+\emph{First order.} $\mathcal Y(G_1)$ is the derivative of $-Y$ at $\alpha=0$. Since $Y=-\sum_j\partial_jC_jG$, it equals $-\sum_j\partial_jG_0(\partial_jV)G_0^2$. It is in $\K_{-5}$, and its trace contains the factor $\int\partial_jV=0$. So $\tr\mathcal Y(G_1)=0$.
+
+\emph{Second order.} $\tr\mathcal Y(G_2)$ is the coefficient of $\alpha^2$ in $\frac12F$, that is
+\[
+ \tr\mathcal Y(G_2)=\frac12\sum_j\norm{G_0(\partial_jV)G_0}_{\Stwo}^2=\frac12\int\frac{d^4k}{(2\pi)^4}\,|k|^2\tr|\widehat V(k)|^2\int\frac{d^4p}{(2\pi)^4}\frac1{(p^2+E)^2((p+k)^2+E)^2} .
+\]
+With $\frac1{a^2b^2}=6\int_0^1\frac{t(1-t)\,dt}{(ta+(1-t)b)^4}$ and $\int\frac{d^4p}{(2\pi)^4}(p^2+D)^{-4}=\frac1{96\pi^2D^2}$, the inner integral is \[\frac1{16\pi^2}\int_0^1\frac{t(1-t)\,dt}{(t(1-t)k^2+E)^2}.\] Its integral over $E\in(0,\infty)$ is $\frac1{16\pi^2k^2}$. Therefore
+\begin{equation}\label{eq:second}
+ \int_0^\infty\tr\mathcal Y(G_2)\,dE=\frac1{32\pi^2}\int\tr V^2dx=\Lfour\int\tr V^2dx .
+\end{equation}
+
+\step{proved here}{The remainder.}\label{st:rem} $G_3\in\K_{-8}$, so in $\mathcal Y(G_3)$ each term is of trace class. By Step~\ref{st:trace}, applied to $[x_j,\partial_jG_3]=-G_3+\partial_j[x_j,G_3]$, we get $\tr\partial_j[x_j,G_3]=\tr G_3$. So
+\begin{equation}\label{eq:rem}
+ \tr\mathcal Y(G_3)=-2\tr G_3-\partial_E\tr TG_3,\qquad\tr TG_3=\tr(T+E)G_3-E\,\tr G_3 .
+\end{equation}
+Let $K=K_E=vG_0v$, with positive eigenvalues $\lambda_j(E)^{-1}$. Since $vGv=K(1+\alpha K)^{-1}$, we have by cyclicity
+\[
+ \alpha^3\tr(T+E)G_3=\alpha^3\tr K^3(1+\alpha K)^{-1}=\sum_j\frac{x_j^3}{1+x_j},\qquad x_j=\frac\alpha{\lambda_j(E)} .
+\]
+Let $h(x)=\ln(1+x)-x+\frac{x^2}2$, so $h'(x)=\frac{x^2}{1+x}$ and $h(x)=O(x^3)$. As $\partial_EK=-vG_0^2v$,
+\[
+ \partial_E\sum_jh(x_j)=-\alpha\tr h'(\alpha K)\,vG_0^2v=-\alpha^3\tr K^2(1+\alpha K)^{-1}vG_0^2v=-\alpha^3\tr G_3 .
+\]
+(For the last equality use $G_3=G_0v\,K^2(1+\alpha K)^{-1}vG_0$.) Hence
+\begin{equation}\label{eq:total}
+ -\alpha^3\tr\mathcal Y(G_3)=\partial_E\Bigl[\sum_j\Bigl(\frac{x_j^3}{1+x_j}-2h(x_j)\Bigr)-E\,\alpha^3\tr G_3\Bigr].
+\end{equation}
+
+\step{proved here}{Integration over $E$.}\label{st:int} \emph{$E\to\infty$:} $\sum_jx_j^3=\alpha^3\tr K_E^3\to0$, because the kernel of $G_0$ tends to zero pointwise and the integral in Step~\ref{st:kappa} is a majorant. So the sum in \eqref{eq:total} tends to zero. Moreover $0\le E\,vG_0^2v\le K$ gives $0\le E\,\alpha^3\tr G_3\le\alpha^3\tr K_E^3\to0$. \emph{$E\to0$:} $x_j\uparrow\alpha/\kappa_j$, and the sum in \eqref{eq:total} converges by Step~\ref{st:kappa}. Moreover $E\tr G_3\to0$: we have $0\le\tr G_3\le\tr K_E^2\,vG_0^2v$. With the heat kernel $p_t$, the operator $E\,G_0^2$ has the kernel $\int_0^\infty tE\,e^{-tE}p_t(z)\,dt$. It lies between $0$ and $\int_0^\infty p_t(z)\,dt=(4\pi^2|z|^2)^{-1}$, and it tends to $0$ as $E\to0$ for each $z\ne0$. So dominated convergence applies, again with the integral in Step~\ref{st:kappa}.
+
+So the integral of \eqref{eq:total} over $(0,\infty)$ is $\sum_j\bigl(2h(x)-\frac{x^3}{1+x}\bigr)$ at $x=\alpha/\kappa_j$, and
+\[
+ 2h(x)-\frac{x^3}{1+x}=2\ln(1+x)-2x+\frac{x^2}{1+x}=2\ln(1+x)-x-1+\frac1{1+x}=-g(x) .
+\]
+Together with Step~\ref{st:lin},
+\[
+ \frac12\int_0^\infty F\,dE=\alpha^2\Lfour\int\tr V^2dx-\sum_jg\Bigl(\frac\alpha{\kappa_j}\Bigr)=R_4(\alpha).\qedhere
+\]
+
+\section{Proof of Theorem~\ref{thm:sum}(b)}
+
+\step{proved here}{Reduction to an algebraic identity.}\label{st:prop} Let $r=(2;\{0,1\})-(2;\{0,0\})$. \emph{Let $q$ be a real polynomial, and suppose that}
+\begin{equation}\label{eq:identity}
+ q(\Theta)r=Q+\sum_i\lambda_i\,\mathcal G_i+\Omega f,
+\end{equation}
+\emph{where the $\mathcal G_i$ are as in Step~\ref{st:gauge}, $f$ is balanced, and $Q$ is a sum of expressions as in Step~\ref{st:squares}. Then $q(\theta)R_4\ge0$.} The combination $r$ is balanced, and by Step~\ref{st:lin} with $E+\alpha\delta$ instead of $E$ we have $\tau_E(r)=\tr r[1]=\frac E2F(\alpha,E+\alpha\delta)$. So $\int_0^\infty\tau_E(r)\frac{dE}E=\frac12\int_{\alpha\delta}^\infty F\,dE$, which increases to $R_4(\alpha)<\infty$ as $\delta\downarrow0$ by Theorem~\ref{thm:sum}(c). The rest is S-Step 14 word for word. It uses only this, Steps~\ref{st:gauge} and \ref{st:ends}, $\tau_E(Q)\ge0$, and that $R_4$ is smooth (Step~\ref{st:kappa}).
+
+\step{exact computation}{The certificates.}\label{st:exact} For $q_1,\dots,q_4$ the files \texttt{ineq\_41.json} to \texttt{ineq\_44.json} contain an identity \eqref{eq:identity}. In each of them $Q$ consists of $24$ expressions with rational positive definite matrices of size at most $29$, and there are $260$ further terms. The words have at most $7$ factors $u$ and $6$ pairs. The program \texttt{verify6.py} calls the program \texttt{verify3.py} of \cite{S}, in which it replaces the coefficient $-3$ of the gauge identity by $-4$ and the trace part $\frac13$ of the symmetric tensors by $\frac14$. It checks the conditions (i)--(vi) of S-Step 16: (i) the kernels of the types are orthogonal projections in dimension $4$; (ii) the coefficients add up to zero for each $(t,k)$, for all types except the antisymmetric one; (iii) $2t+l+l'\ge k+1$ or $2t\ge k$, and all words are admissible; (iv) the form of the $\mathcal G_i$ and of $f$; (v) all matrices are positive definite; (vi) the coefficients of all words in \eqref{eq:identity} agree. It takes $18$ seconds with the standard library of Python.
+
+The identity contains neither $V$ nor $\nu$, so it holds for matrix-valued $V$ of every size. This proves Theorem~\ref{thm:sum}(b), and with Step~\ref{st:phi} Theorem~\ref{thm:sum}(a).\qed
+
+\begin{remark}[a small case]
+Already for four factors $u$ and two pairs, the search gives $(\theta-\frac12)R_4\ge0$. With this inequality alone the factor would be about $7.74$.
+\end{remark}
+
+\begin{remark}[second check]
+The programs in the folder \texttt{review} share no code with \texttt{verify3.py} and use other methods. They confirm the identities \eqref{eq:identity} for $q_1,\dots,q_4$ and for the two polynomials of \cite{M} modulo two primes, with random matrices instead of $u$ and $P_j$. They also confirm the conditions (i)--(v), the inequalities of Step~\ref{st:phi} and the corresponding one of \cite{M} with ball arithmetic. Formula (c) and the numbers $q_i(\theta)R_4$ were compared in floating point with the integrals of the squares for one operator model.
+\end{remark}
+
+\begin{remark}[numerical only, not used]
+(1) For $V=c(1+|x|^2)^{-2}$ the largest value of $\sum_je^{2(1-\kappa_j)}/\int V^2$ is about $3.69\,\Lfour$, so the exponential sum cannot give a factor below this. (2) The functions $q_i(\theta)R_4$ were computed for this potential, a Gaussian, a shell, two bumps and a flat well. They were positive everywhere.
+\end{remark}
+
+\begin{remark}[what is not covered]
+Arbitrary fields in $d\ge5$. There $\int_0^\infty F\,dE$ contains the nonlocal term $\int|k|^{d-4}|\widehat V(k)|^2dk$ for $d=5$ and diverges for $d\ge6$. Splitting off variables needs an operator-valued theorem with a field that does not commute with the potential. As far as we know, Lieb's constants are still the best ones there.
+\end{remark}
+
+\begin{remark}[formal proof]
+Theorems~\ref{thm:mag} and~\ref{thm:high} have been checked with the proof assistant Lean from start to end, partly by another route than in the text. For $d\ge5$ the inequality of Laptev and Weidl for the moment $\gamma=2$ is an assumption of the formal theorem. For $d=4$ nothing is assumed. Theorem~\ref{thm:sum} is checked only in the form that these two theorems need, with (b) averaged over short intervals of $\ln\alpha$. Theorem~\ref{thm:special} and the other remarks are not checked in Lean. The files and a report (\texttt{work/lean/ROUND4.md}) are at \url{https://github.com/lucianjasperdomeisen/beat-lieb}.
+\end{remark}
+
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{S} L. J. Domeisen, \emph{The Cwikel--Lieb--Rozenblum bound in three dimensions with constant $0.084$}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25579233}{doi:10.5281/zenodo.25579233}.
+\bibitem{T} L. J. Domeisen, \emph{The Cwikel--Lieb--Rozenblum bound with constant $4.9721\,L_{\mathrm{cl}}$ in all dimensions $d\ge3$}, preprint, December 2026.
+\bibitem{M} L. J. Domeisen, \emph{The Cwikel--Lieb--Rozenblum bound in three dimensions with a magnetic field}, draft, December 2026.
+\bibitem{F} R. L. Frank, Remarks on eigenvalue estimates and semigroup domination, Contemp. Math. 500, Amer. Math. Soc., 2009, 63--86, \href{https://arxiv.org/abs/0903.0561}{arXiv:0903.0561}.
+\bibitem{LW} A. Laptev and T. Weidl, Sharp Lieb--Thirring inequalities in high dimensions, \emph{Acta Math.} \textbf{184} (2000), 87--111.
+\bibitem{Lieb} E. H. Lieb, The number of bound states of one-body Schr\"odinger operators and the Weyl problem, \emph{Proc. Sympos. Pure Math.} \textbf{36} (1980), 241--252.
+\bibitem{Ro} G. V. Rozenblum, Domination of semigroups and estimates for eigenvalues, \emph{St. Petersburg Math. J.} \textbf{12} (2001), 831--845.
+\end{thebibliography}
+\end{document}

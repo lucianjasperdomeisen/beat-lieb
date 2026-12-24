@@ -1,0 +1,382 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,left=25mm,right=25mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+
+\newcounter{step}
+\newcommand{\step}[2]{\par\medskip\noindent\refstepcounter{step}\textbf{Step \thestep\ [#1].}\ \emph{#2}\ }
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Cn}{\mathbb C^\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Stwo}{\mathfrak S^2}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\Lcl}{L_{\mathrm{cl}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Cm}{C_{\mathrm m}}
+
+\title{The Cwikel--Lieb--Rozenblum bound\\ in three dimensions with a magnetic field}
+\author{Lucian Jasper Domeisen}
+\date{Draft of 24 December 2026. AI-assisted, computer-assisted proof,\\ not refereed. Apache License 2.0.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We prove that the number of negative eigenvalues of $(-i\nabla-A)^2-V$ in $\R^3$ is at most $0.0854\int V_+^{3/2}$, for every magnetic vector potential $A\in L^2_{\mathrm{loc}}$. The best constant known before is Lieb's $0.1156$. Without a field the constant $0.0840$ was shown in \cite{S}, but the proof there uses dilations, which change the field. Here we use an argument of Rozenblum: by the diamagnetic inequality, a magnetic field can only lower the sums $\sum_je^{-s\kappa_j}$ over the eigenvalues of $-(\nabla-iA)^2u=\kappa Vu$. We estimate these sums without a field by the method of \cite{S}. This needs two new inequalities of order six. They follow from sums of squares which are checked in exact arithmetic. In dimension $d\ge4$ the constant $4.9721\,\Lcl(d)$ of \cite{T} remains true for fields without components in three of the $d$ directions, for example for all constant fields in $d\ge5$.
+\end{abstract}
+
+\section{Results}
+
+Let $\nu\in\mathbb N$, and let $A=(A_1,A_2,A_3)$ be a vector potential whose components $A_j\in L^2_{\mathrm{loc}}(\R^3)$ have Hermitian $\nu\times\nu$ matrices as values. For $\nu=1$ this is a magnetic field in the usual sense, for $\nu>1$ the field may be non-abelian. Put $D_j=\partial_j-iA_j$. Let $V=V_+-V_-$ be a real-valued function with $V_+\in L^{3/2}(\R^3)$ and $V_-\in L^1_{\mathrm{loc}}(\R^3)$. Let $N_A(V)$ be the largest dimension of a complex linear space $\MM\subset C_c^\infty(\R^3;\Cn)$ such that
+\begin{equation}\label{eq:N}
+ \sum_{j=1}^3\int|D_ju|^2\,dx<\int V|u|^2\,dx\qquad\text{for all }0\ne u\in\MM .
+\end{equation}
+All integrals are finite. $N_A(V)$ is the number of negative eigenvalues, counted with multiplicity, of the operator $(-i\nabla-A)^2-V$ defined by the closure of the quadratic form, but the proof uses only \eqref{eq:N}.
+
+\begin{theorem}\label{thm:main}
+Under these assumptions
+\[
+ N_A(V)\le\nu\,\Cm\int_{\R^3}V_+^{3/2}\,dx,\qquad\Cm=\frac{429}{1600\,\pi}=0.08534\ldots<0.0854 .
+\]
+\end{theorem}
+
+We compare this with other constants. As usual, $\Lcl=1/(6\pi^2)$ is the semiclassical constant.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+constant in three dimensions, $\nu=1$ & value & in units of $\Lcl$\\
+\midrule
+arbitrary magnetic field, Lieb \cite{Lieb}, see \cite{F} & $0.115622$ & $6.84686$\\
+arbitrary magnetic field, Theorem~\ref{thm:main} & $0.085347$ & $5.05404$\\
+no magnetic field \cite{S} & $0.083962$ & $4.97204$\\
+lower bound for the best constant (Sobolev, no field) & $0.077997$ & $4.61880$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Idea.} The proof in \cite{S} does not carry over. It uses $[\partial_i,\partial_j]=0$ and dilations, but $[D_i,D_j]\ne0$, and a dilation changes $A$. The inequality $N_A(V)\le N_0(V)$ is not available either: it is false in general \cite{AHS}, \cite[Section 1]{F}. What remains is a comparison of sums. For $V\ge0$ let $\kappa_j(A)$ be the eigenvalues of $-\sum_iD_i^2u=\kappa Vu$. An argument of Rozenblum \cite{Ro}, see also \cite[Lemma 2.6 and its proof]{F}, shows that the diamagnetic inequality implies $\sum_je^{-s\kappa_j(A)}\le\sum_je^{-s\kappa_j(0)}$ for all $s>0$ (here $\nu=1$). Since $N_A(V)$ is the number of $\kappa_j(A)<1$,
+\begin{equation}\label{eq:idea}
+ N_A(V)\le\sum_je^{s(1-\kappa_j(A))}\le\sum_je^{s(1-\kappa_j(0))}.
+\end{equation}
+In \cite{Ro,F} the right side is estimated by the bound for $N_0$. In three dimensions this costs the factor $(2e/3)^{3/2}\,\Gamma(5/2)=3.24\ldots$ We estimate the right side of \eqref{eq:idea} directly, with the method of \cite{S}. The result is only $1.7\,\%$ larger than the constant in \cite{S}.
+
+Let $T=-\Delta$ on $L^2(\R^3)$. For $0\le V\in L^{3/2}(\R^3)$ let $1/\kappa_1\ge1/\kappa_2\ge\dots>0$ be the positive eigenvalues of $K_V=T^{-1/2}VT^{-1/2}$. So the $\kappa_j$ are the eigenvalues of $-\Delta u=\kappa Vu$. As in \cite{S} put
+\begin{equation}\label{eq:R}
+ \rho(x)=\frac{x^2}{1+x}-\frac32\bigl(x-\ln(1+x)\bigr),\qquad R(\alpha)=\sum_j\rho\Bigl(\frac\alpha{\kappa_j}\Bigr),\qquad \theta=\alpha\,\frac d{d\alpha}\qquad(\alpha>0).
+\end{equation}
+
+\begin{theorem}[no magnetic field]\label{thm:sum}
+Let $0\le V\in L^{3/2}(\R^3)$.
+\begin{enumerate}
+\item[(a)] $\displaystyle\sum_je^{\frac32(1-\kappa_j)}\le\Cm\int_{\R^3}V^{3/2}\,dx$ with the constant $\Cm$ of Theorem~\ref{thm:main}.
+\item[(b)] Let $q$ be one of the polynomials
+\begin{align*}
+ q_1(s)&=1-1.3035\,s+0.5092\,s^2+0.1363\,s^3-0.0666\,s^4+0.00065\,s^5-0.000066\,s^6,\\
+ q_2(s)&=1-1.1142\,s+2.7873\,s^2+2.8072\,s^3-0.454\,s^4+1.8184\,s^5-0.0835\,s^6
+\end{align*}
+$($exact decimals$)$. Then $q(\theta)R(\alpha)\ge0$ for all $\alpha>0$.
+\end{enumerate}
+\end{theorem}
+
+If $V$ is replaced by $\frac3{2s}V$, part (a) becomes a bound for all $s>0$:
+\begin{equation}\label{eq:heat}
+ \sum_je^{-s\kappa_j}\le\Bigl(\frac3{2e}\Bigr)^{3/2}\Cm\;s^{-3/2}\int V^{3/2}\,dx .
+\end{equation}
+
+In higher dimensions we have a result only for special fields. Let $\Lcl(d)=(4\pi)^{-d/2}\,\Gamma(1+\frac d2)^{-1}$, and let $N_A(V)$ be defined by \eqref{eq:N} with $d$ instead of $3$.
+
+\begin{theorem}\label{thm:high}
+Let $d\ge4$, let $A\in C^\infty(\R^d;\R^d)$, and suppose that $B_{ij}=\partial_iA_j-\partial_jA_i$ vanishes for $1\le i,j\le3$. If $V_+\in L^{d/2}(\R^d)$ and $V_-\in L^1_{\mathrm{loc}}(\R^d)$, then
+\[
+ N_A(V)\le\beta\,\Lcl(d)\int_{\R^d}V_+^{d/2}\,dx,\qquad\beta=\frac{31653\,\pi}{20000}=4.97204\ldots
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:const}
+This bound holds for every constant field $(B_{ij})$ if $d\ge5$, and for every constant field of rank at most $2$ if $d=4$.
+\end{corollary}
+
+The constant $\beta$ is the one without a field \cite{T}. In \cite{D4} the factor $4.1251$ is shown for arbitrary fields in $d=4$, and the factor $3.9530$ in $d\ge5$ for fields which vanish on four-dimensional planes. For arbitrary fields in $d\ge5$ the best constants are, as far as we know, still those of Lieb. In units of $\Lcl(d)$ they are $6.03398$, $5.96675$, $6.07490$ and $6.24463$ for $d=4,5,6,7$, and they increase further with $d$.
+
+\paragraph{Marks and citations.} Steps of \cite{S} and \cite{T} are cited as S-Step $n$ and T-Step $n$. Every step has one of the marks \textbf{[proved here]}, with the addition ``known'' if the statement is in the literature, and \textbf{[exact computation]}. The exact computations are done with integers, fractions and intervals with rational end points by the program \texttt{verify5.py}, which calls the program \texttt{verify3.py} of \cite{S}. No step uses a floating-point result. The computations were repeated with other methods by the programs in the folder \texttt{review} of \cite{D4}.
+
+\paragraph{What is used.}
+\begin{enumerate}
+\item[(C1)] From \cite{S}, for $0\le V\in L^{3/2}(\R^3)$: The operator $V^{1/2}T^{-1/2}$ is bounded, and $K_V\in\Stwo$, so $\sum_j\kappa_j^{-2}<\infty$ (here $\Stwo$ is the set of Hilbert--Schmidt operators). In \cite{S} the functions are real-valued. Since $T$ and $V$ are real, the $\kappa_j$ and their multiplicities are the same for complex-valued functions. For every real polynomial $q$ we have $q(\theta)R(\alpha)=\sum_j(q(\theta)\rho)(\alpha/\kappa_j)$, and the sum converges absolutely (S-Step 1). For all $\alpha>0$
+\begin{equation}\label{eq:P}
+ P(\alpha)=\sum_j\frac{\sqrt\alpha}{\kappa_j(\kappa_j+\alpha)}\le\frac1{4\pi}\int_{\R^3}V^{3/2}\,dx .
+\end{equation}
+\item[(C2)] S-Steps 4--15. They reduce the inequality $q(\theta)R\ge0$, for any real polynomial $q$, to an algebraic identity.
+\item[(C3)] \cite[Theorem 1(b)]{T} for $d=3$ and potentials without a field whose values are operators on a Hilbert space, and \cite[Theorem 3.2]{LW}. They are used only for Theorem~\ref{thm:high}. In \cite{T} the Hilbert space is real. A complex Hilbert space is a real one with twice the dimension, and then $\dim\MM$ and the trace are both multiplied by two. So the result also holds for complex Hilbert spaces.
+\item[(C4)] Standard facts: Sobolev spaces, the kernel $e^{-\sqrt E|x-y|}/(4\pi|x-y|)$ of $(T+E)^{-1}$, closed quadratic forms, Hilbert--Schmidt operators, the min--max principle, Weyl's theorem on the essential spectrum.
+\end{enumerate}
+
+\section{Reduction, and the diamagnetic inequality}
+
+We write $\norm\cdot$ and $\ip{\cdot,\cdot}$ for the norm and the inner product in $L^2(\R^3)$ and in $L^2(\R^3;\Cn)$. The inner product is linear in the second argument. $|\cdot|$ is also the norm in $\Cn$, and $\norm{Du}^2=\sum_j\norm{D_ju}^2$.
+
+\step{proved here}{Bounded potentials with bounded support.}\label{st:red} Let $\MM$ be a finite-dimensional space with \eqref{eq:N}. \emph{Then there are $n\in\mathbb N$ and $E>0$ such that $W=\min(V_+,n)\,1_{\{|x|<n\}}$ satisfies}
+\begin{equation}\label{eq:NE}
+ \norm{Du}^2+E\norm u^2<\int W|u|^2\,dx\qquad\text{for all }0\ne u\in\MM .
+\end{equation}
+Let $S=\{u\in\MM:\norm u=1\}$, a compact set. By \eqref{eq:N} the continuous function $\int V_+|u|^2-\norm{Du}^2$ is positive on $S$. Let $4E>0$ be its minimum. For $W_n=\min(V_+,n)1_{\{|x|<n\}}$ we have $\int W_n|u|^2\uparrow\int V_+|u|^2$, uniformly for $u\in S$ by Dini's theorem. So for large $n$ the left side of \eqref{eq:NE} is smaller than the right side by at least $E$ on $S$.
+
+\medskip
+We will prove $\dim\MM\le\nu\,\Cm\int W^{3/2}$. This implies Theorem~\ref{thm:main}, because $W\le V_+$. \textbf{So from now on $0\le V\not\equiv0$ is bounded with bounded support, $E>0$, and $\MM$ satisfies \eqref{eq:NE} with $V$ instead of $W$.} Put $v=V^{1/2}$.
+
+\step{proved here, known}{The diamagnetic inequality.}\label{st:dia} Let $\HH_A$ be the space of all $u\in L^2(\R^3;\Cn)$ with $D_ju=\partial_ju-iA_ju\in L^2$ for $j=1,2,3$, in the sense of distributions. Note that $A_ju\in L^1_{\mathrm{loc}}$. If $u_n\to u$ and $D_ju_n\to f_j$ in $L^2$, then $A_ju_n\to A_ju$ in $L^1_{\mathrm{loc}}$ and hence $D_ju=f_j$. So the form $\norm{Du}^2$ is closed on $\HH_A$. Since $C_c^\infty\subset\HH_A$, it is densely defined. Let $T_A\ge0$ be the self-adjoint operator on $L^2(\R^3;\Cn)$ which belongs to it. \emph{If $U\ge0$ is a bounded measurable function on $\R^3$ and $f\in L^2(\R^3;\Cn)$, then almost everywhere}
+\begin{equation}\label{eq:dia}
+ \bigl|(T_A+U+E)^{-1}f\bigr|\le(T+U+E)^{-1}|f| .
+\end{equation}
+\emph{Moreover, for $0\le h\in L^2(\R^3)$,}
+\begin{equation}\label{eq:pos}
+ 0\le(T+U+E)^{-1}h\le(T+E)^{-1}h .
+\end{equation}
+This goes back to Kato, Simon, and Hess, Schrader and Uhlenbrock \cite{K,Si1,HSU}. Here is a short proof. We begin with \eqref{eq:pos}. Let $\varphi=(T+U+E)^{-1}h$. Then $\varphi\in H^2(\R^3)$ is real-valued, and $\varphi_-=\max(-\varphi,0)\in H^1$ satisfies
+\[
+ 0\le\int h\varphi_-=\int\bigl(\nabla\varphi\cdot\nabla\varphi_-+(U+E)\varphi\varphi_-\bigr)=-\norm{\nabla\varphi_-}^2-\int(U+E)\varphi_-^2 .
+\]
+So $\varphi_-=0$. This proves the first inequality for all $U$, also for $U=0$. The second one follows from $(T+E)^{-1}h-\varphi=(T+E)^{-1}U\varphi\ge0$.
+
+For \eqref{eq:dia} let $u=(T_A+U+E)^{-1}f$. This means $u\in\HH_A$ and
+\begin{equation}\label{eq:weak}
+ \sum_j\ip{D_j\psi,D_ju}+\ip{\psi,(U+E)u}=\ip{\psi,f}\qquad\text{for all }\psi\in\HH_A .
+\end{equation}
+We have $\partial_ju=D_ju+iA_ju\in L^1_{\mathrm{loc}}$. For $\eps>0$ let $u_\eps=(|u|^2+\eps^2)^{1/2}$. The function $z\mapsto(|z|^2+\eps^2)^{1/2}$ on $\Cn$ is $C^1$ with bounded gradient, so by the chain rule $u_\eps$ has the weak derivatives
+\begin{equation}\label{eq:kato}
+ \partial_ju_\eps=\frac{\Real\ip{u,\partial_ju}}{u_\eps}=\frac{\Real\ip{u,D_ju}}{u_\eps},\qquad|\partial_ju_\eps|\le|D_ju| .
+\end{equation}
+Here $\ip{\cdot,\cdot}$ is the inner product in $\Cn$, and $\Real\ip{u,iA_ju}=0$ because $A_j(x)$ is Hermitian. Let $0\le\varphi\in H^1(\R^3)\cap L^\infty(\R^3)$, $g=\varphi/u_\eps$ and $\psi=gu$. The function $g$ is bounded, and $\partial_jg=\partial_j\varphi/u_\eps-\varphi\,\partial_ju_\eps/u_\eps^2\in L^2$. By the product rule $D_j\psi=(\partial_jg)u+gD_ju$. (Approximate $g$ by $g*\eta_n$ with mollifiers $\eta_n$.) Since $|u|\le u_\eps$ and $1/u_\eps\le1/\eps$, both $\psi$ and $D_j\psi$ are in $L^2$, so $\psi\in\HH_A$. By \eqref{eq:kato}
+\[
+ \Real\ip{D_j\psi,D_ju}=(\partial_jg)\,u_\eps\,\partial_ju_\eps+g|D_ju|^2=\partial_j\varphi\,\partial_ju_\eps+g\bigl(|D_ju|^2-(\partial_ju_\eps)^2\bigr)\ge\partial_j\varphi\,\partial_ju_\eps .
+\]
+So the real part of \eqref{eq:weak} gives
+\[
+ \int\nabla\varphi\cdot\nabla u_\eps\,dx+\int(U+E)\,\varphi\,\frac{|u|^2}{u_\eps}\,dx\le\int\varphi|f|\,dx .
+\]
+Let $\eps\to0$. We have $0\le|u|-(u_\eps-\eps)\le|u|$, and the difference tends to zero pointwise. So $u_\eps-\eps\to|u|$ in $L^2$. By \eqref{eq:kato} the gradients are bounded in $L^2$. Hence $|u|\in H^1$, $\nabla u_\eps\to\nabla|u|$ weakly in $L^2$, and
+\[
+ \int\nabla\varphi\cdot\nabla|u|\,dx+\int(U+E)\,\varphi\,|u|\,dx\le\int\varphi|f|\,dx .
+\]
+Now let $0\le h\in L^2(\R^3)$ and $\varphi=(T+U+E)^{-1}h$. This is allowed, because $\varphi\ge0$ by \eqref{eq:pos} and $\varphi\in H^2(\R^3)\subset L^\infty$. The left side is $\int h|u|$ and the right side is $\int h\,(T+U+E)^{-1}|f|$. Since $h\ge0$ is arbitrary, \eqref{eq:dia} follows.
+
+\section{Exponential sums}
+
+\begin{lemma}\label{lem:HS}
+Let $\mathcal B$ be a bounded operator on $L^2(\R^3;\Cn)$ and let $\mathcal B_0$ be a Hilbert--Schmidt operator on $L^2(\R^3)$. If $|\mathcal Bf|\le\mathcal B_0|f|$ almost everywhere for all $f$, then $\norm{\mathcal B}_{\Stwo}^2\le\nu\,\norm{\mathcal B_0}_{\Stwo}^2$.
+\end{lemma}
+
+\step{proved here, known}{Proof of Lemma~\ref{lem:HS}.}\label{st:HS} For $\nu=1$ this is \cite[Theorem 2.13]{Si2} with the exponent $2$. Let $n\in\mathbb N$, let $e_1,e_2,\dots$ be the indicator functions of the cubes $2^{-n}(z+[0,1)^3)$, $z\in\mathbb Z^3$, normalised in $L^2(\R^3)$, and let $\epsilon_1,\dots,\epsilon_\nu$ be the standard basis of $\Cn$. The functions $e_i\epsilon_a$ are orthonormal. Let $\Pi_n$ be the orthogonal projection onto their closed span. For fixed $i,j,b$ the numbers $\ip{e_i\epsilon_a,\mathcal B(e_j\epsilon_b)}$, $a=1,\dots,\nu$, are the components of the vector $\int e_i\,\mathcal B(e_j\epsilon_b)\,dx\in\Cn$. Its length is at most $\int e_i\,|\mathcal B(e_j\epsilon_b)|\,dx\le\ip{e_i,\mathcal B_0e_j}$. So
+\[
+ \norm{\Pi_n\mathcal B\Pi_n}_{\Stwo}^2=\sum_{i,j,a,b}|\ip{e_i\epsilon_a,\mathcal B(e_j\epsilon_b)}|^2\le\nu\sum_{i,j}\ip{e_i,\mathcal B_0e_j}^2\le\nu\norm{\mathcal B_0}_{\Stwo}^2 .
+\]
+As $n\to\infty$, $\Pi_n\to1$ strongly. So $\sum_k\norm{\mathcal B\phi_k}^2=\lim_n\sum_k\norm{\Pi_n\mathcal B\Pi_n\phi_k}^2\le\nu\norm{\mathcal B_0}_{\Stwo}^2$ for every finite orthonormal family $(\phi_k)$.\qed
+
+\step{proved here, known \cite{Ro,F}}{Sums of exponentials.}\label{st:exp} Consider the operators
+\[
+ K_A=v(T_A+E)^{-1}v\ \text{ on }L^2(\R^3;\Cn),\qquad K=v(T+E)^{-1}v\ \text{ on }L^2(\R^3).
+\]
+\emph{They are nonnegative Hilbert--Schmidt operators. Let $1/\mu_1\ge1/\mu_2\ge\dots>0$ be the positive eigenvalues of $K_A$ and $1/\lambda_1\ge1/\lambda_2\ge\dots>0$ those of $K$, with multiplicities. Then}
+\begin{equation}\label{eq:exp}
+ \sum_je^{-s\mu_j}\le\nu\sum_je^{-s\lambda_j}\qquad\text{for all }s>0 .
+\end{equation}
+
+For $a\ge0$ let $S_A=v(T_A+aV+E)^{-1}v$ and $S=v(T+aV+E)^{-1}v$. By \eqref{eq:dia} with $U=aV$ we have $|S_Af|\le S|f|$, because $v\ge0$ is a scalar function. By \eqref{eq:pos}, $S$ maps nonnegative functions to nonnegative functions. So by induction
+\begin{equation}\label{eq:pow}
+ |S_A^mf|\le S\,|S_A^{m-1}f|\le S^m|f|\qquad(m=1,2,\dots).
+\end{equation}
+Again by \eqref{eq:dia} (for $\nu=1$, $A=0$) and \eqref{eq:pos}, $|Sf|\le S|f|\le v(T+E)^{-1}v|f|$. The last operator has the kernel $v(x)v(y)\,e^{-\sqrt E|x-y|}/(4\pi|x-y|)$, which is in $L^2(\R^6)$, because $v$ is bounded with bounded support. By Lemma~\ref{lem:HS}, first for $S$ and then for $S_A^m$, all these operators are Hilbert--Schmidt and
+\begin{equation}\label{eq:Sm}
+ \norm{S_A^m}_{\Stwo}^2\le\nu\,\norm{S^m}_{\Stwo}^2 .
+\end{equation}
+The resolvent identity gives $S_A=K_A-aK_AS_A$, so $S_A=(1+aK_A)^{-1}K_A$. The positive eigenvalues of $S_A$ are therefore $1/(\mu_j+a)$. In the same way those of $S$ are $1/(\lambda_j+a)$. So \eqref{eq:Sm} says $\sum_j(\mu_j+a)^{-2m}\le\nu\sum_j(\lambda_j+a)^{-2m}$. We multiply by $a^{2m}$ and choose $a=2m/s$. Since $e^{-t}\le(1+\frac tn)^{-n}$ for $t\ge0$,
+\[
+ \sum_je^{-s\mu_j}\le\sum_j\Bigl(1+\frac{s\mu_j}{2m}\Bigr)^{-2m}\le\nu\sum_j\Bigl(1+\frac{s\lambda_j}{2m}\Bigr)^{-2m}.
+\]
+For $m\to\infty$ the terms on the right decrease to $e^{-s\lambda_j}$, and for $m=1$ the sum is at most $4s^{-2}\sum_j\lambda_j^{-2}<\infty$. This proves \eqref{eq:exp}.
+
+\step{proved here}{Counting.}\label{st:count} \emph{Let $\kappa_j$ be the numbers of Theorem~\ref{thm:sum}, which do not depend on $A$ and $E$. Then}
+\begin{equation}\label{eq:count}
+ \dim\MM\le\nu\sum_je^{\frac32(1-\kappa_j)} .
+\end{equation}
+(i) $\dim\MM\le\#\{j:\mu_j<1\}$. Let $Q=v(T_A+E)^{-1/2}$. For $0\ne u\in\MM$ and $g=(T_A+E)^{1/2}u$ we have $\norm{Qg}^2=\int V|u|^2>\norm{Du}^2+E\norm u^2=\norm g^2$ by \eqref{eq:NE}. These $g$ form a space of dimension $\dim\MM$. If $Q^*Q$ had fewer than $\dim\MM$ eigenvalues above $1$, some $g\ne0$ in this space would be orthogonal to their eigenvectors, and $\norm{Qg}\le\norm g$, a contradiction. $Q^*Q$ has the same positive eigenvalues as $QQ^*=K_A$.
+
+(ii) $\lambda_j\ge\kappa_j$. By (C1) the operator $Q_0=vT^{-1/2}$ is bounded, and $K=Q_0\frac T{T+E}Q_0^*\le Q_0Q_0^*$. The operator $Q_0Q_0^*$ has the same positive eigenvalues as $Q_0^*Q_0=K_V$, namely $1/\kappa_j$. By the min--max principle $1/\lambda_j\le1/\kappa_j$.
+
+By (i), \eqref{eq:exp} with $s=\frac32$, and (ii)
+\[
+ \dim\MM\le\sum_je^{\frac32(1-\mu_j)}\le\nu\sum_je^{\frac32(1-\lambda_j)}\le\nu\sum_je^{\frac32(1-\kappa_j)} .
+\]
+
+\medskip
+So Theorem~\ref{thm:sum}(a) implies $\dim\MM\le\nu\,\Cm\int V^{3/2}$, that is Theorem~\ref{thm:main}. No magnetic field occurs in Theorem~\ref{thm:sum}.
+
+\begin{remark}
+The value $s=\frac32$ is the best one: if $c$ is the best constant in $\sum_je^{-s\kappa_j}\le c\,s^{-3/2}\int V^{3/2}$, then \eqref{eq:idea} gives $N_A(V)\le c\,e^ss^{-3/2}\int V^{3/2}$. Mixtures of exponentials do not help. Let $f(\kappa)=\int e^{-s\kappa}\,d\omega(s)$ with a measure $\omega\ge0$ and $f(1)=1$. Then $e^{-s}d\omega(s)$ is a probability measure, and by Jensen's inequality $f(\kappa)=\int e^{s(1-\kappa)}e^{-s}d\omega(s)\ge e^{\bar s(1-\kappa)}$, where $\bar s$ is its mean value.
+\end{remark}
+
+\section{The sum without a magnetic field}
+
+\step{exact computation}{A function of one variable.}\label{st:Psi} Let
+\[
+ \Psi(\kappa)=\frac{17A_0}{\kappa(\kappa+17^2)}-\sum_{i=1}^5c_i\,\bigl(q_{(i)}(\theta)\rho\bigr)\Bigl(\frac{\alpha_i}\kappa\Bigr),\qquad A_0=1.0725,
+\]
+where $\theta=x\,d/dx$ acts on $\rho(x)$, with the following exact decimals.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$i$ & $1$ & $2$ & $3$ & $4$ & $5$\\
+$q_{(i)}$ & $q_1$ & $q_2$ & $q_2$ & $q_2$ & $q_2$\\
+$\alpha_i$ & $1.327$ & $4.64$ & $21.2$ & $66$ & $169$\\
+$c_i$ & $13.28850$ & $0.01240262$ & $\tfrac{701.9196}{10^6}$ & $\tfrac{44.21235}{10^6}$ & $\tfrac{0.6638126}{10^6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Then
+\begin{equation}\label{eq:Psi}
+ \Psi(\kappa)\ge e^{\frac32(1-\kappa)}\qquad\text{for all }\kappa>0 .
+\end{equation}
+\texttt{verify5.py} proves this with interval arithmetic on rational numbers. The method is that of S-Step 2, with the exponential function as a new term. For $\kappa\ge1/16$ the program uses the variable $y=1/\kappa$ and shows that $\kappa^2\bigl(\Psi-e^{\frac32(1-\kappa)}\bigr)$ is positive for $0\le y\le16$. This includes $y=0$, that is $\kappa\to\infty$. The new term is $y^{-2}e^{\frac32(1-1/y)}$, which is increasing for $y\le\frac34$ and decreasing for $y\ge\frac34$. Its value at a rational point is enclosed with the exponential series. For $0<\kappa\le1/16$ the program shows $\kappa\Psi(\kappa)-e^{3/2}\kappa>0$.
+
+\step{proved here}{Theorem~\ref{thm:sum}\textup{(b)} implies Theorem~\ref{thm:sum}\textup{(a)}.}\label{st:sum} By (C1) all sums converge absolutely. So \eqref{eq:Psi}, $c_i>0$, Theorem~\ref{thm:sum}(b) and \eqref{eq:P} with $\alpha=17^2$ give
+\[
+ \sum_je^{\frac32(1-\kappa_j)}\le\sum_j\Psi(\kappa_j)=A_0P(17^2)-\sum_{i=1}^5c_i\,q_{(i)}(\theta)R(\alpha_i)\le A_0P(17^2)\le\frac{A_0}{4\pi}\int V^{3/2}\,dx ,
+\]
+and $\frac{A_0}{4\pi}=\frac{429}{1600\,\pi}=\Cm$.\qed
+
+\step{exact computation}{Theorem~\ref{thm:sum}\textup{(b)}.}\label{st:cert} By S-Step 4 we may assume $0\le V\in C_c^\infty(\R^3)$. S-Proposition 1 holds for every real polynomial $q$: if there is an identity
+\begin{equation}\label{eq:cert}
+ q(\Theta)r=Q+\sum_i\lambda_i\,\mathcal G_i+\Omega h
+\end{equation}
+between combinations of words with the properties stated there, then $q(\theta)R\ge0$. Here $r$ represents $R$, $\Theta$ represents $\theta$, the traces of the $\mathcal G_i$ vanish, $\Omega h$ is a derivative with respect to the energy, and $Q$ has a nonnegative trace. By S-Step 15 this is true if $Q$ is a sum of squares of one of the two kinds considered there. For $q=q_1$ and $q=q_2$ such identities are in the files \texttt{ineq\_m1.json} and \texttt{ineq\_m2.json}. They have the same form as in S-Step 16. $Q$ is a sum of $36$ expressions with positive definite rational matrices of sizes between $2$ and $53$, and the other two terms consist of $1137$ parts. The program \texttt{verify3.py} of \cite{S}, which is called without a change, checks the conditions (i)--(vi) of S-Step 16 for both files: the kernels of the types, the conditions at $V=0$, the admissibility of all words, the form of the $\mathcal G_i$ and of $h$, the positivity of all matrices, and the coefficients of all words in \eqref{eq:cert}. Only the matrices and the factors in the two files are different from those in \cite{S}.\qed
+
+\medskip
+This completes the proof of Theorem~\ref{thm:sum} and hence of Theorem~\ref{thm:main}.
+
+\section{Higher dimensions}
+
+\step{proved here}{Reduction for Theorem~\ref{thm:high}.}\label{st:gauge} Let $k=d-3$ and write the points of $\R^d$ as $(x,y)$ with $x\in\R^3$, $y\in\R^k$. \emph{We may assume that $A=(0,b)$ with $b\in C_c^\infty(\R^d;\R^k)$ and $0\le V\in C_c^\infty(\R^d)$.}
+
+Let $\varphi(x,y)=\int_0^1\sum_{j\le3}x_jA_j(tx,y)\,dt$. For $i\le3$ we have $\partial_iA_j=\partial_jA_i$ for all $j\le3$, and therefore
+\[
+ \partial_i\varphi(x,y)=\int_0^1\Bigl(A_i(tx,y)+t\sum_{j\le3}x_j(\partial_jA_i)(tx,y)\Bigr)dt=\int_0^1\frac d{dt}\bigl(t\,A_i(tx,y)\bigr)dt=A_i(x,y).
+\]
+Since $(\nabla-iA)(e^{i\varphi}w)=e^{i\varphi}(\nabla-i(A-\nabla\varphi))w$, and $w\mapsto e^{i\varphi}w$ is a bijection of $C_c^\infty(\R^d;\mathbb C)$, we have $N_A(V)=N_{A-\nabla\varphi}(V)$. The first three components of $A-\nabla\varphi$ vanish. Now let $\MM$ be a finite-dimensional space as in \eqref{eq:N} for the potential $A=(0,b)$. All functions in $\MM$ vanish outside some ball. So we may multiply $b$ by a function in $C_c^\infty$ which is $1$ on this ball. Choose $0\le V_n\in C_c^\infty(\R^d)$ with $V_n\to V_+$ in $L^{d/2}$. Then $\int V_n|u|^2\to\int V_+|u|^2$ uniformly for $u$ in the unit sphere of $\MM$, which is compact. So for large $n$ \eqref{eq:N} holds with $V_n$ instead of $V$. If Theorem~\ref{thm:high} holds for $V_n$, then $\dim\MM\le\beta\Lcl(d)\int V_n^{d/2}\to\beta\Lcl(d)\int V_+^{d/2}$.
+
+\step{proved here, with \textup{(C3)}}{Splitting off three variables.}\label{st:lift} Let $b$ and $V$ be as in Step~\ref{st:gauge} and $\HH=L^2(\R^k;\mathbb C)$. For $x\in\R^3$ consider the form
+\[
+ h_x(w)=\int_{\R^k}\Bigl(\bigl|(\nabla_y-ib(x,y))w\bigr|^2-V(x,y)|w|^2\Bigr)dy ,\qquad w\in H^1(\R^k).
+\]
+It is closed and bounded from below, since $b$ and $V$ are bounded. Let $H(x)$ be its operator and $W(x)=H(x)_-\ge0$ the negative part.
+
+\emph{$W$ is norm continuous with compact support, and its values are compact.} Let $H_0(x)\ge0$ be the operator with $V$ replaced by $0$. The operator $V(x,\cdot)^{1/2}(H_0(x)+1)^{-1/2}$ is compact, because $(H_0(x)+1)^{-1/2}$ is bounded from $\HH$ to $H^1(\R^k)$ and $V(x,\cdot)$ is bounded with compact support. By Weyl's theorem the negative spectrum of $H(x)$ consists of eigenvalues of finite multiplicity which can accumulate only at $0$. So $W(x)$ is compact. Let $m=1+\sup V$ and $G(x)=(H(x)+m)^{-1}$, $0\le G(x)\le1$. For $f,g\in\HH$ let $w=G(x)f$ and $z=G(x')g$. Then $\norm w_{H^1}\le c\norm f$ and $\norm z_{H^1}\le c\norm g$ with $c$ independent of $x$ and $x'$. With the sesquilinear forms,
+\[
+ \ip{g,(G(x)-G(x'))f}=h_{x'}(z,w)-h_x(z,w),
+\]
+and this is at most $c'\bigl(\sup_y|b(x,y)-b(x',y)|+\sup_y|V(x,y)-V(x',y)|\bigr)\norm f\norm g$. So $G$ is norm continuous. We have $W(x)=\chi(G(x))$ with the continuous function $\chi(r)=\max(0,m-1/r)$ on $(0,1]$, $\chi(0)=0$. So $W$ is norm continuous. If $V(x,\cdot)=0$, then $H(x)\ge0$ and $W(x)=0$.
+
+\emph{Counting.} For $u\in C_c^\infty(\R^d;\mathbb C)$ let $\hat u(x)=u(x,\cdot)$. Then $\hat u\in C_c^\infty(\R^3;\HH)$, the map $u\mapsto\hat u$ is linear and injective, and
+\[
+ \int_{\R^k}\Bigl(|(\nabla_y-ib)u|^2-V|u|^2\Bigr)dy=h_x(\hat u(x))\ge-\ip{\hat u(x),W(x)\hat u(x)}_\HH .
+\]
+Since $A=(0,b)$, the inequality \eqref{eq:N} for $u$ implies $\int\norm{\nabla_x\hat u}_\HH^2dx<\int\ip{\hat u,W\hat u}_\HH\,dx$. So $N_A(V)$ is at most the number $N(W)$ for the operator-valued potential $W$ on $\R^3$, and here there is no field. By \cite[Theorem 1(b)]{T} for $d=3$
+\begin{equation}\label{eq:lift}
+ N_A(V)\le N(W)\le\beta\,\Lcl(3)\int_{\R^3}\tr W(x)^{3/2}\,dx .
+\end{equation}
+The operator $H(x)=(-i\nabla_y-b(x,\cdot))^2-V(x,\cdot)$ contains a magnetic field on $\R^k$. The sharp inequality of Laptev and Weidl for the moment $\frac32$ holds with such a field \cite[Theorem 3.2]{LW} (for $k=1$ the field can be removed by a gauge transformation), so
+\[
+ \tr W(x)^{3/2}\le\Lcl(\tfrac32,k)\int_{\R^k}V(x,y)^{\frac{3+k}2}\,dy ,\qquad \Lcl(\tfrac32,k)=\frac{\Gamma(\frac52)}{(4\pi)^{k/2}\,\Gamma(\frac{5+k}2)} .
+\]
+In particular the integral in \eqref{eq:lift} is finite. Since $\Lcl(3)\,\Lcl(\frac32,k)=\Lcl(d)$ and $\frac{3+k}2=\frac d2$, Theorem~\ref{thm:high} follows.\qed
+
+\step{proved here}{Constant fields.}\label{st:const} Let $B$ be a real antisymmetric $d\times d$ matrix of rank $2r$. In a suitable orthonormal basis, $B$ consists of $r$ blocks $\bigl(\begin{smallmatrix}0&\beta_i\\-\beta_i&0\end{smallmatrix}\bigr)$ and zeros. The first basis vector of each block and the kernel of $B$ span a space of dimension $r+(d-2r)=d-r$ on which the form $\ip{\xi,B\eta}$ vanishes. If $d\ge5$, then $d-r\ge\frac d2>2$. If $d=4$ and $r\le1$, then $d-r\ge3$. So in both cases we can rotate the coordinates such that $B_{ij}=0$ for $i,j\le3$. Any smooth $A$ with this field satisfies the assumption of Theorem~\ref{thm:high}. This proves Corollary~\ref{cor:const}.\qed
+
+\section{Remarks}
+
+\begin{remark}[open sets]
+Let $\Omega\subset\R^3$ be open, $A_j\in L^2_{\mathrm{loc}}(\Omega)$, $V_+\in L^{3/2}(\Omega)$ and $V_-\in L^1_{\mathrm{loc}}(\Omega)$. Theorem~\ref{thm:main} holds for spaces $\MM\subset C_c^\infty(\Omega;\Cn)$, with $\int_\Omega V_+^{3/2}$ on the right side. The functions in $\MM$ vanish outside a compact set $K\subset\Omega$, so we may replace $A$ and $V$ by $1_KA$ and $1_KV$ and extend them by zero. This includes Dirichlet boundary conditions. It also includes Aharonov--Bohm fields, where $\Omega$ is the complement of a line.
+\end{remark}
+
+\begin{remark}[moments of the eigenvalues]
+Let $\gamma>0$ and $\Lcl(\gamma,3)=\frac{\Gamma(\gamma+1)}{(4\pi)^{3/2}\,\Gamma(\gamma+\frac52)}$. As in \cite{AL}, integration of the bound for $N_A(V-\lambda)$ against $\gamma\lambda^{\gamma-1}d\lambda$ gives
+\[
+ \tr\bigl((-i\nabla-A)^2-V\bigr)_-^\gamma\le\nu\,\frac{\Cm}{\Lcl(3)}\,\Lcl(\gamma,3)\int_{\R^3}V_+^{\gamma+\frac32}\,dx,\qquad\frac{\Cm}{\Lcl(3)}=5.05403\ldots
+\]
+This is of interest only for $\gamma<\frac12$. For $\gamma\ge\frac12$ better factors are known, also with a magnetic field, see \cite{HLW} and \cite[Section 5.2]{Fr}.
+\end{remark}
+
+\begin{remark}[Pauli operator]
+Let $\nu=1$, $A\in C^1(\R^3;\R^3)$ and $B=\operatorname{curl}A$. On $C_c^\infty(\R^3;\mathbb C^2)$ we have $(\sigma\cdot(-i\nabla-A))^2=(-i\nabla-A)^2-\sigma\cdot B$, and $\sigma\cdot B\le|B|$. So by Theorem~\ref{thm:main} with $\nu=2$ the operator $(\sigma\cdot(-i\nabla-A))^2-V$ has at most $2\,\Cm\int(|B|+V)_+^{3/2}dx$ negative eigenvalues.
+\end{remark}
+
+\begin{remark}[what is not covered]
+(1) Matrix-valued $V$ together with a magnetic field. In Step~\ref{st:exp} we need $|vf|=v|f|$, so $v$ must be scalar. For matrix-valued $V\ge0$ one can only insert the largest eigenvalue of $V(x)$. (2) Arbitrary fields in $d\ge5$. The method of Step~\ref{st:lift} would need the operator-valued theorem in $d=3$ with a field that does not commute with the potential. One can also use \eqref{eq:idea}, which holds in all dimensions $d\ge3$ \cite{Ro,F}. Then one needs a good bound for the sum without a field in dimension $d$. For $d=4$ this works and gives the factor $4.1251$ for every field \cite{D4}. For $d\ge5$ we do not have such a bound.
+\end{remark}
+
+\begin{remark}[operator-valued potentials]
+Theorem~\ref{thm:high} also holds for potentials $V\ge0$ with operators as values, as in \cite{T}, if the field is scalar as above. The right side is then $\beta\Lcl(d)\int\tr V^{d/2}$. The proof is the same, because both results in (C3) allow this, and T-Step 1 replaces the approximation in Step~\ref{st:gauge}.
+\end{remark}
+
+\begin{remark}[numerical only, not used]
+(1) For $V=c\,(1+|x|^2)^{-2}$ the numbers $\kappa_j$ are known. The largest value of $\sum_je^{\frac32(1-\kappa_j)}/\int V^{3/2}$ over $c$ is $0.0789$, that is $4.67\,\Lcl$. So \eqref{eq:idea} cannot give a smaller constant than this. With more polynomials $q$ from the semidefinite program of \cite{S} we found about $5.05\,\Lcl$, so the two polynomials here are almost optimal for this program. (2) Theorem~\ref{thm:main} was tested on a family for which everything is explicit. Let $V=4c\,(1+|x|^2)^{-2}$, and let $A$ be the pull-back under the stereographic projection $\R^3\to S^3$ of $t$ times a left-invariant one-form of length one on $S^3=\mathrm{SU}(2)$. The numbers $c\,\kappa$ are $4l(l+1)-4tm+t^2+\frac34$ with $l\in\{0,\frac12,1,\dots\}$, $m\in\{-l,-l+1,\dots,l\}$ and multiplicity $2l+1$, and $\int V^{3/2}=2\pi^2c^{3/2}$. The largest ratio $N_A(V)/\int V^{3/2}$ over $c$ falls from $0.0780$ for $t=0$ to $0.0333$ for $t=1$ and $0.0252$ for $t=4$. See \texttt{test\_mag.py}, which also compares both sides of \eqref{eq:exp} for random matrices on finite graphs.
+\end{remark}
+
+\begin{remark}[formal proof]
+Theorem~\ref{thm:main} has been checked with the proof assistant Lean from start to end, partly by another route than in the text. Nothing is assumed. Theorem~\ref{thm:sum} is checked only in the form that Theorem~\ref{thm:main} needs, with (b) averaged over short intervals of $\ln\alpha$. Theorem~\ref{thm:high}, Corollary~\ref{cor:const} and the other remarks are not checked in Lean. The files and a report (\texttt{work/lean/ROUND4.md}) are at \url{https://github.com/lucianjasperdomeisen/beat-lieb}.
+\end{remark}
+
+\section{What rests on what}\label{sec:ledger}
+
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+step & content & mark & uses\\
+\midrule
+\ref{st:red} & bounded $V$, positive $E$ & proved here & (C4)\\
+\ref{st:dia} & diamagnetic inequality & proved here, known & (C4)\\
+\ref{st:HS}, \ref{st:exp} & $\sum_je^{-s\kappa_j(A)}$ is dominated & proved here, known \cite{Ro,F} & Step~\ref{st:dia}\\
+\ref{st:count} & $N_A(V)\le\nu\sum_je^{\frac32(1-\kappa_j)}$ & proved here & Steps~\ref{st:red}, \ref{st:exp}, (C1)\\
+\ref{st:Psi} & $\Psi(\kappa)\ge e^{\frac32(1-\kappa)}$ & exact computation & S-Step 2 (method)\\
+\ref{st:sum} & Theorem~\ref{thm:sum}(b) $\Rightarrow$ (a) & proved here & Step~\ref{st:Psi}, (C1)\\
+\ref{st:cert} & Theorem~\ref{thm:sum}(b) & exact computation & (C2)\\
+\ref{st:gauge}--\ref{st:const} & Theorem~\ref{thm:high}, Corollary~\ref{cor:const} & proved here & (C3), (C4)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{S} L. J. Domeisen, \emph{The Cwikel--Lieb--Rozenblum bound in three dimensions with constant $0.084$}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25579233}{doi:10.5281/zenodo.25579233}.
+\bibitem{T} L. J. Domeisen, \emph{The Cwikel--Lieb--Rozenblum bound with constant $4.9721\,L_{\mathrm{cl}}$ in all dimensions $d\ge3$}, preprint, December 2026, \url{https://github.com/lucianjasperdomeisen/beat-lieb}.
+\bibitem{AL} M. Aizenman and E. H. Lieb, On semiclassical bounds for eigenvalues of Schr\"odinger operators, \emph{Phys. Lett. A} \textbf{66} (1978), 427--429.
+\bibitem{AHS} J. Avron, I. Herbst and B. Simon, Schr\"odinger operators with magnetic fields. I. General interactions, \emph{Duke Math. J.} \textbf{45} (1978), 847--883.
+\bibitem{D4} L. J. Domeisen, \emph{The Cwikel--Lieb--Rozenblum bound in four dimensions, with a magnetic field, and a better constant for $d\ge4$}, draft, December 2026.
+\bibitem{F} R. L. Frank, Remarks on eigenvalue estimates and semigroup domination, in \emph{Spectral and Scattering Theory for Quantum Magnetic Systems}, Contemp. Math. 500, Amer. Math. Soc., 2009, 63--86, \href{https://arxiv.org/abs/0903.0561}{arXiv:0903.0561}.
+\bibitem{Fr} R. L. Frank, \emph{The Lieb--Thirring inequalities: recent results and open problems}, preprint, 2020, \href{https://arxiv.org/abs/2007.09326}{arXiv:2007.09326}.
+\bibitem{HSU} H. Hess, R. Schrader and D. A. Uhlenbrock, Domination of semigroups and generalization of Kato's inequality, \emph{Duke Math. J.} \textbf{44} (1977), 893--904.
+\bibitem{HLW} D. Hundertmark, A. Laptev and T. Weidl, New bounds on the Lieb--Thirring constants, \emph{Invent. Math.} \textbf{140} (2000), 693--704.
+\bibitem{K} T. Kato, Remarks on Schr\"odinger operators with vector potentials, \emph{Integral Equations Operator Theory} \textbf{1} (1978), 103--113.
+\bibitem{LW} A. Laptev and T. Weidl, Sharp Lieb--Thirring inequalities in high dimensions, \emph{Acta Math.} \textbf{184} (2000), 87--111.
+\bibitem{Lieb} E. H. Lieb, Bounds on the eigenvalues of the Laplace and Schr\"odinger operators, \emph{Bull. Amer. Math. Soc.} \textbf{82} (1976), 751--753; The number of bound states of one-body Schr\"odinger operators and the Weyl problem, \emph{Proc. Sympos. Pure Math.} \textbf{36} (1980), 241--252.
+\bibitem{Ro} G. V. Rozenblum, Domination of semigroups and estimates for eigenvalues, \emph{St. Petersburg Math. J.} \textbf{12} (2001), 831--845.
+\bibitem{Si1} B. Simon, Maximal and minimal Schr\"odinger forms, \emph{J. Operator Theory} \textbf{1} (1979), 37--47.
+\bibitem{Si2} B. Simon, \emph{Trace Ideals and Their Applications}, 2nd ed., Mathematical Surveys and Monographs 120, Amer. Math. Soc., 2005.
+\end{thebibliography}
+
+\end{document}
