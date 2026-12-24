@@ -549,8 +549,10 @@ Let $\omega(x)\in S^3\subset\R^4$ be the inverse stereographic projection of $x\
 \]
 with multiplicity $n^2$, $n\ge1$.
 The program \texttt{test\_spin.py} evaluates the sums \eqref{eq:LPR} for this example, for eight potentials of a similar kind with spin matrices ($\nu\le7$) and for the scalar potential $V=\frac4{(1+|x|^2)^2}$. On a grid of values of $\alpha$ all inequalities in Theorem~\ref{thm:three} and Proposition~\ref{prop:L} were satisfied. An earlier program, \texttt{test\_matrix.py}, found no violation of Theorem~\ref{thm:three} for some radial $2\times2$ potentials. The program \texttt{test\_order4.py} checks the identities in Steps~\ref{st:F}, \ref{st:gauge} and \ref{st:mono} at order $\alpha^4$ for a fixed cyclic order of the four factors $V$, with relative errors below $10^{-4}$. This is the lowest order at which these identities say more for matrices than for scalar $V$.
+\end{remark}
 
-The case $d=3$, $\nu=1$ of Theorem~\ref{thm:main} has been checked with the proof assistant Lean (files published together with \cite{S}). The extension in this paper has not.
+\begin{remark}[formal proof]
+Theorems~\ref{thm:main} and~\ref{thm:matrix} have been checked with the proof assistant Lean, partly by another route than in the text. For $d\ge4$ the inequality in (C1) is an assumption of the formal theorem. For $d=3$ nothing is assumed. The files and a report (\texttt{work/lean/ROUND3.md}) are at \url{https://github.com/lucianjasperdomeisen/beat-lieb}.
 \end{remark}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

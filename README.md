@@ -4,17 +4,17 @@
 
 **DOI (first two papers):** [10.5281/zenodo.25528419](https://doi.org/10.5281/zenodo.25528419)
 
-**Lean proof of the first paper on Palomar:** [PALOMAR-2026-12-23-000120](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000120)
+**Lean proofs on Palomar:** [PALOMAR-2026-12-23-000120](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000120) (first paper), [PALOMAR-2026-12-24-000147](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000147) (second paper)
 
-The Cwikel–Lieb–Rozenblum (CLR) bound controls the number $N(V)$ of negative eigenvalues of the Schrödinger operator $-\Delta-V$ on $\mathbb R^d$ for $d\ge3$:
+The Cwikel–Lieb–Rozenblum (CLR) bound controls the number $N(V)$ of negative eigenvalues of the Schrödinger operator $-\Delta-V$ on $ℝ^d$ for $d\ge3$:
 
 ```math
-N(V)\le C\int_{\mathbb R^d}V_+^{d/2}\,dx .
+N(V)\le C\int_{ℝ^d}V_+^{d/2}\,dx .
 ```
 
 The proofs are AI-assisted (Claude Opus 5.6 and ChatGPT Astra 6.3).
 
-This repository contains three papers with smaller constants, each building on the one before. The first two are about three dimensions, and their bounds are also proved in Lean 4. The third paper covers all dimensions $d\ge3$ and operator-valued potentials.
+This repository contains three papers with smaller constants, each building on the one before. The first two are about three dimensions. The third covers all dimensions $d\ge3$ and operator-valued potentials. The bounds of all three papers are also proved in Lean 4. For $d\ge4$ the Lean proof assumes one published theorem, the sharp Lieb–Thirring inequality of Laptev and Weidl.
 
 In three dimensions the best constant in the literature is still the one Lieb found in 1976, as far as a search on 23 December 2026 could tell.
 
@@ -39,15 +39,15 @@ The third paper has the same constant in every dimension, in units of $L_{\mathr
 
 The older values are due to Lieb (scalar $V$, $d=3,4$) and to Carvalho Corso and Ried (all others). The last row is from Glaser, Grosse and Martin (for $d\le6$ it is the Sobolev bound). An unrefereed [preprint of 22 December 2026](https://zenodo.org/records/25523248) claims 6.757, 5.839 and 5.705 for scalar $V$ in $d=3,4,5$.
 
-- **Third paper, all dimensions:** [proof4.pdf](work/ndim/proof4.pdf) (15 pages, [LaTeX source](work/ndim/proof4.tex)). Not checked in Lean
+- **Third paper, all dimensions:** [proof4.pdf](work/ndim/proof4.pdf) (15 pages, [LaTeX source](work/ndim/proof4.tex)). Lean: [the theorems](work/lean/BeatLieb/Nd/Theorem1.lean), [the definitions and the assumption](work/lean/BeatLieb/Nd/Stat.lean) and a [report on what is checked](work/lean/ROUND3.md)
 - **Second paper, constant 0.084:** [proof3.pdf](work/round2/proof3.pdf) (8 pages, [LaTeX source](work/round2/proof3.tex)). Lean: [the formal statement](work/lean/Challenge2.lean) and a [report on what is checked](work/lean/ROUND2.md)
 - **First paper, constant 0.1112:** [proof.pdf](work/proof.pdf) (10 pages, [LaTeX source](work/proof.tex)). Lean: [the formal statement](work/lean/BeatLieb/Theorem1.lean) and a [report on what it covers and what you still have to trust](work/lean/TRUST_REPORT.md)
 
-> **Status (24 December 2026).** The bounds of the first two papers (Theorem 1 of each) are fully checked in Lean with all three constants. The third paper is not checked in Lean. The papers have not been refereed, and no human expert has read them yet. Comments and corrections are welcome as [issues](https://github.com/lucianjasperdomeisen/beat-lieb/issues).
+> **Status (24 December 2026).** The bounds of the first two papers (Theorem 1 of each) are fully checked in Lean with all three constants. Theorems 1 and 2 of the third paper are checked too, for $d\ge4$ under the assumption of the inequality of Laptev and Weidl. The papers have not been refereed, and no human expert has read them yet. Comments and corrections are welcome as [issues](https://github.com/lucianjasperdomeisen/beat-lieb/issues).
 
 ## The idea
 
-For $V\ge0$ on $\mathbb R^3$ let $\kappa_j$ be the eigenvalues of $-\Delta u=\kappa Vu$. Then $N(V)$ is at most the number of $\kappa_j$ below 1.
+For $V\ge0$ on $ℝ^3$ let $\kappa_j$ be the eigenvalues of $-\Delta u=\kappa Vu$. Then $N(V)$ is at most the number of $\kappa_j$ below 1.
 
 ### First paper: 0.1112
 
@@ -94,13 +94,25 @@ N(V)\le\sum_j\Phi(\kappa_j)=A\,P(17^2)-\sum_{i=1}^{8}c_i\,\bigl(p_{(i)}(\theta)R
 
 **5. Matrices in three dimensions.** The proof of the second paper still works if $V(x)$ is a nonnegative symmetric matrix and $V^{3/2}$ is replaced by its trace, with the same constant for matrices of every size. The identities stay the same, because they never exchange the values of $V$ at two different points. The upper bound for $P$ now uses Hölder's inequality for traces, as in the work of Frank, Lieb and Seiringer, instead of Jensen's inequality.
 
-**6. Lifting.** Following Laptev and Weidl, write $x=(y,z)$ with $y\in\mathbb R^3$ and $z\in\mathbb R^{d-3}$. For every $y$ the negative part of $-\Delta_z-V(y,z)$ is an operator, and together these operators are an operator-valued potential on $\mathbb R^3$. The sharp Lieb–Thirring inequality with exponent $3/2$ controls its trace, and the constants multiply to
+**6. Lifting.** Following Laptev and Weidl, write $x=(y,z)$ with $y\in ℝ^3$ and $z\in ℝ^{d-3}$. For every $y$ the negative part of $-\Delta_z-V(y,z)$ is an operator, and together these operators are an operator-valued potential on $ℝ^3$. The sharp Lieb–Thirring inequality with exponent $3/2$ controls its trace, and the constants multiply to
 
 ```math
 C=\frac{31653\,\pi}{20000}\,L_{\mathrm{cl}}(d)\approx4.97204\,L_{\mathrm{cl}}(d)\qquad\text{for all }d\ge3 .
 ```
 
 ## What Lean checks
+
+The third paper, for scalar $V$ (`theorem1b` is the version for operator-valued $V$):
+
+```lean
+theorem BeatLieb.V2.Nd.theorem1a (hd : 3 ≤ d) (hLW : 4 ≤ d → LaptevWeidl (d - 3))
+    (V : EuclideanSpace ℝ (Fin d) → ℝ)
+    (hplus : MemLp (fun x => max (V x) 0) (d / 2) volume)
+    (hminus : LocallyIntegrable (fun x => max (-V x) 0) volume) :
+    (N V : ℝ≥0∞) ≤ ENNReal.ofReal (beta * Lcl 0 d * ∫ x, max (V x) 0 ^ (d / 2 : ℝ))
+```
+
+Here `beta` is $31653\pi/20000$ and `Lcl 0 d` is $L_{\mathrm{cl}}(d)$. The hypothesis `LaptevWeidl (d - 3)` is the inequality of Laptev and Weidl in dimension $d-3$. It is needed only for $d\ge4$.
 
 The second paper:
 
@@ -121,7 +133,7 @@ theorem BeatLieb.theorem1 (V : EuclideanSpace ℝ (Fin 3) → ℝ)
       ≤ ENNReal.ofReal (444925 / (1259712 * π) * ∫ x, max (V x) 0 ^ (3 / 2 : ℝ))
 ```
 
-`N V` is the largest dimension of a space of test functions on which $\int|\nabla u|^2<\int Vu^2$, as in the papers. `BeatLieb.theorem1'` is the same statement with the constant 0.1112. There is no `sorry`, no added axiom, and none of the facts that these two papers cite from the literature is assumed.
+`N V` is the largest dimension of a space of test functions on which $\int|\nabla u|^2<\int Vu^2$, as in the papers. `BeatLieb.theorem1'` is the same statement with the constant 0.1112. There is no `sorry` and no added axiom. Apart from `LaptevWeidl`, none of the facts that the papers cite from the literature is assumed.
 
 | | Checked in Lean | Only on paper |
 | :--- | :--- | :--- |
@@ -130,10 +142,11 @@ theorem BeatLieb.theorem1 (V : EuclideanSpace ℝ (Fin 3) → ℝ)
 | **Second paper, certificates** | the same polynomials and identities, with matrices rounded again to shorter numbers | the published files `ineq_b8_*.json`, which `verify3.py` checks |
 | **First paper, Theorem 2** (monotonicity) | the form Theorem 1 needs, for $V=\varphi^2$ with $\varphi$ smooth and compactly supported | general $V\in L^{3/2}$, and the formula for $P'$ |
 | **First paper, commutator identity** (Lemma 3) | yes, with the paper's own algebra | |
-| **Third paper** | only the case $d=3$ with scalar $V$, which is Theorem 1 of the second paper | everything else |
+| **Third paper, Theorems 1 and 2** (the bounds) | completely for $d=3$, and for $d\ge4$ everything except the inequality of Laptev and Weidl | the inequality of Laptev and Weidl, and the min–max argument that gives the form assumed in Lean |
+| **Third paper, Theorem 3** (the inequalities for matrices) | the form Theorem 2 needs: for $V=\varphi^2$ with a smooth, compactly supported matrix function $\varphi$, and part (c) averaged over short intervals of $\ln\alpha$ | part (c) at every $\alpha$, and $V$ without a smooth square root |
 | **Improvement on earlier constants** | | the earlier values are taken from the literature |
 
-Many steps are proved in Lean by a different route than in the papers. The reports go through all steps of the [first](work/lean/TRUST_REPORT.md) and the [second](work/lean/ROUND2.md) paper.
+Many steps are proved in Lean by a different route than in the papers. The reports go through all steps of the [first](work/lean/TRUST_REPORT.md), the [second](work/lean/ROUND2.md) and the [third](work/lean/ROUND3.md) paper.
 
 ## Run the checks
 
@@ -148,16 +161,20 @@ lake env lean Audit.lean  # print the statement and its axioms
 
 lake build Solution2      # second paper, about 7 minutes and 3 GB of memory
 lake env lean Audit2.lean
+
+lake build BeatLieb.Nd.Theorem1  # third paper, about 5 minutes and 3 GB of memory
+lake env lean Audit3.lean
 ```
 
-Both `Audit` files must report `AXIOM CHECK PASSED`. On macOS, `zsh work/lean/check.sh` (first paper) and `zsh work/lean/check2.sh` (second paper) do all of this from scratch and also run a second, independent proof checker.
+All three `Audit` files must report `AXIOM CHECK PASSED`. On macOS, `zsh work/lean/check.sh` (first paper), `zsh work/lean/check2.sh` (second paper) and `zsh work/lean/check3.sh` (third paper) do all of this from scratch and also run a second, independent proof checker.
 
 **Python, third paper.** The first command needs only Python 3, the others also `numpy`. Each takes less than a minute.
 
 ```bash
 cd work/ndim
 
-# the constants, the identity in Step 23 and the certificates of the second paper, in exact arithmetic
+# in exact arithmetic: the constants, the identity in Step 23
+# and the certificates of the second paper
 python3 -B verify4.py
 
 # numerical tests with matrix-valued potentials
@@ -209,15 +226,15 @@ work/
 │   ├── proof4.pdf, proof4.tex  the paper, in 25 numbered steps
 │   ├── verify4.py              exact check (uses verify3.py and the certificates in round2/)
 │   └── test_*.py               numerical tests with matrix-valued potentials
-├── lean/                       Lean 4 proofs of Theorem 1 of the first two papers
+├── lean/                       Lean 4 proofs of the bounds of all three papers
 │   ├── Challenge.lean          first paper: the statement alone, without the proof
 │   ├── Challenge2.lean         second paper: the same
 │   ├── TRUST_REPORT.md         first paper: what is checked, step by step
-│   ├── ROUND2.md               second paper: the same
+│   ├── ROUND2.md, ROUND3.md    second and third paper: the same
 │   ├── NOTES.md                guide to the Lean files of the first paper
-│   ├── BeatLieb/               the proofs (second paper: BeatLieb/V2/)
+│   ├── BeatLieb/               the proofs (second paper: V2/, third paper: Nd/)
 │   ├── tools/                  programs that write the Lean data files
-│   ├── check.sh, check2.sh     the complete checks
+│   ├── check*.sh               the complete checks, one for each paper
 │   └── formalization.yaml      sources and tools used (second paper: round2/)
 ├── search/                     how the first proof was found (not needed to check it)
 └── conjecture/                 notes on a stronger inequality (not used by the proofs)
