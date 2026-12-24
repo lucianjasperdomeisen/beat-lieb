@@ -16,7 +16,7 @@ For $d=1$ and $d=2$ no such bound can hold, because there every attractive poten
 
 The proofs are AI-assisted (Claude Opus 5.6 and ChatGPT Astra 6.3).
 
-This repository contains three papers with smaller constants, each building on the one before. The first two are about three dimensions. The third covers all dimensions $d\ge3$ and operator-valued potentials. The bounds of all three papers are also proved in Lean 4. For $d\ge4$ the Lean proof assumes one published theorem, the sharp Lieb–Thirring inequality of Laptev and Weidl.
+This repository contains three papers with smaller constants, each building on the one before. The first two are about three dimensions. The third extends the three-dimensional bound to operator-valued potentials, and the bound in all dimensions $d>3$ follows as a corollary. The bounds of all three papers are also proved in Lean 4. For $d\ge4$ the Lean proof assumes one published theorem, the sharp Lieb–Thirring inequality of Laptev and Weidl.
 
 In three dimensions the best constant in the literature is still the one Lieb found in 1976, as far as a search on 23 December 2026 could tell.
 
@@ -93,6 +93,8 @@ N(V)\le\sum_j\Phi(\kappa_j)=A\,P(17^2)-\sum_{i=1}^{8}c_i\,\bigl(p_{(i)}(\theta)R
 ```
 
 ### Third paper: all dimensions
+
+The core is a theorem in three dimensions, for matrix-valued potentials (Theorem 2 of the paper, idea 5). All dimensions $d>3$ follow from it and a published inequality (idea 6). The scalar bound of the second paper would not be enough, because the lifting turns even a scalar $V$ into an operator-valued potential on $ℝ^3$. The constant is the same in every dimension because it is the three-dimensional one carried up. It is not optimized for each $d$.
 
 **5. Matrices in three dimensions.** The proof of the second paper still works if $V(x)$ is a nonnegative symmetric matrix and $V^{3/2}$ is replaced by its trace, with the same constant for matrices of every size. The identities stay the same, because they never exchange the values of $V$ at two different points. The upper bound for $P$ now uses Hölder's inequality for traces, as in the work of Frank, Lieb and Seiringer, instead of Jensen's inequality.
 
