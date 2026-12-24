@@ -2,7 +2,7 @@
 
 **Author:** Lucian Jasper Domeisen
 
-**DOI (first two papers):** [10.5281/zenodo.25528419](https://doi.org/10.5281/zenodo.25528419)
+**DOI:** [10.5281/zenodo.25528419](https://doi.org/10.5281/zenodo.25528419)
 
 **Lean proofs on Palomar:** [PALOMAR-2026-12-23-000120](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000120) (first paper), [PALOMAR-2026-12-24-000147](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000147) (second paper)
 
