@@ -176,7 +176,13 @@ theorem theorem1 (A : Fin 4 → EuclideanSpace ℝ (Fin 4) → Matrix (Fin ν) (
 
 /-- **Theorem 2 of `proof6.tex`, scalar potentials.** Let `d ≥ 4` and `V₊ ∈ L^(d/2)(ℝ^d)`. The number `N_A(V)` for
 `A = 0` is at most `ν β₀ L_cl(d) ∫ V₊^(d/2) dx` with `β₀ = 197649938375553/(5·10¹³)`. The exponent `d / 2` is a real
-number. For `ν = 1` this is the statement in the paper. -/
+number.
+
+The paper assumes in addition that `V₋ ∈ L¹_loc(ℝ^d)`. Then `V|u|²` is integrable for every test function `u`, the
+quadratic form is finite, and for `ν = 1` this is the statement in the paper. The theorem here has no condition on
+`V₋`, so it also covers potentials for which `V|u|²` is not integrable for some `u`. Lean's integral is `0` in that
+case. Then the strict inequality in `AdmissibleMag` fails, because the kinetic energy is not negative, and such a `u`
+is in none of the spaces that `N_A(V)` counts. -/
 theorem theorem2 (hd : 4 ≤ d) (hLW : 5 ≤ d → LaptevWeidl 2 (d - 4))
     (V : EuclideanSpace ℝ (Fin d) → ℝ) (hplus : MemLp (fun x => max (V x) 0) (d / 2) volume) :
     (NA (ν := ν) (fun _ _ => 0) V : ℝ≥0∞)

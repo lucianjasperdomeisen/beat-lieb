@@ -6,13 +6,16 @@ project:
     The Cwikel–Lieb–Rozenblum bound in four dimensions with a magnetic field, and a better constant for
     d ≥ 4
   description: >-
-    The Cwikel–Lieb–Rozenblum (CLR) bound controls the number of negative eigenvalues of the Schrödinger
-    operator -Δ-V on ℝ^d by a constant times the semiclassical value L_cl(d) ∫ V₊^(d/2) dx, where
-    L_cl(d) = 1/((4π)^(d/2) Γ(1+d/2)). This project proves two bounds. (1) In dimension four, for every
-    magnetic vector potential A in L²_loc, the number for (-i∇-A)²-V is at most β₄ L_cl(4) ∫ V₊² with
+    The Cwikel–Lieb–Rozenblum (CLR) bound controls a number N(V), which belongs to the Schrödinger operator
+    -Δ-V on ℝ^d, by a constant times the semiclassical value L_cl(d) ∫ V₊^(d/2) dx, where
+    L_cl(d) = 1/((4π)^(d/2) Γ(1+d/2)). What is bounded here is the variational count: N(V) is defined as the
+    largest dimension of a linear space of C_c^∞ functions u with ∫|∇u|² < ∫V|u|² for u ≠ 0, and N_A(V) in the
+    same way with ∇-iA instead of ∇. The spectral interpretation, that this is the number of negative
+    eigenvalues, comes from the min-max principle and is not formalized. This project proves two bounds.
+    (1) In dimension four, for every magnetic vector potential A in L²_loc, N_A(V) is at most β₄ L_cl(4) ∫ V₊² with
     β₄ = 16500113199971/(4·10¹²) < 4.1251, for all real V with V₊ in L² and V₋ in L¹_loc. The best factor
     known before was Lieb's 6.034. If the values of A are Hermitian ν×ν matrices, there is a factor ν.
-    (2) Without a field the factor is β₀ = 197649938375553/(5·10¹³) < 3.9530 in every dimension d ≥ 4, for
+    (2) Without a field N(V) has the factor β₀ = 197649938375553/(5·10¹³) < 3.9530 in every dimension d ≥ 4, for
     scalar potentials and for potentials whose values are positive operators on a separable real or
     complex Hilbert space. In dimension four nothing is assumed. For d ≥ 5 the sharp Lieb–Thirring
     inequality of Laptev and Weidl in dimension d-4 is an explicit hypothesis. The new ingredient is a
@@ -73,6 +76,15 @@ sources:
     note: >-
       The third paper of this repository. It has the factor 4.9721 for all d ≥ 4 and the argument that
       splits off variables.
+  - title: The Cwikel–Lieb–Rozenblum bound in three dimensions with a magnetic field
+    authors:
+      - Lucian Jasper Domeisen
+    type: other
+    id: https://github.com/lucianjasperdomeisen/beat-lieb/blob/main/work/magnetic/proof5.pdf
+    relationship: background
+    note: >-
+      The fourth paper of this repository. Theorem 1 uses its argument for magnetic fields (Steps 1 to 5),
+      with the estimate in dimension four instead of dimension three.
   - title: Domination of semigroups and estimates for eigenvalues
     authors:
       - G. V. Rozenblum
@@ -101,6 +113,19 @@ related_formalizations:
     id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000120
     relationship: builds-on
     note: The first bound in three dimensions, by the same author and in the same repository.
+  - title: The Cwikel–Lieb–Rozenblum bound in three dimensions with a magnetic field
+    id: https://github.com/lucianjasperdomeisen/beat-lieb/tree/8abe0b2e5de98cbdd9eb0a012396151f54e42064/work/lean/BeatLieb/Mag
+    relationship: builds-on
+    note: >-
+      The formalization of the fourth paper, by the same author and in the same repository. Theorem 1
+      imports its comparison of the sums with and without a magnetic field.
+  - title: The Cwikel–Lieb–Rozenblum bound with constant 4.9721 L_cl in all dimensions d ≥ 3
+    id: https://github.com/lucianjasperdomeisen/beat-lieb/tree/8abe0b2e5de98cbdd9eb0a012396151f54e42064/work/lean/BeatLieb/Nd
+    relationship: builds-on
+    note: >-
+      The formalization of the third paper, by the same author and in the same repository, not a separate
+      registry entry. Theorem 2 for d ≥ 5 adapts its argument that splits off variables, and some of its
+      files are imported.
 
 automation:
   methods:
@@ -166,22 +191,25 @@ status:
 
 fidelity:
   divergences: >-
-    Theorem 1 has the hypotheses and the definition of N_A(V) of the paper. The scalar version of Theorem 2
-    has no condition on V₋ and allows functions with ν components, with a factor ν; for ν = 1 it is the
-    statement of the paper. The operator-valued versions do not ask that the values of V are compact. The
-    trace of a power is defined as a supremum over finite orthonormal families, and it is proved that this
-    is the sum over the eigenvalues whenever there is an orthonormal basis of eigenvectors. The inequality
-    of Laptev and Weidl is assumed for d ≥ 5, in a form for finite orthonormal families that follows from
-    their theorem by the min-max principle; this last step is not formalized. Not formalized: that the
-    numbers count negative eigenvalues, the comparison with Lieb's constants, and Theorem 3 of the paper
+    Theorem 1 has the hypotheses and the definition of N_A(V) of the paper. The scalar version of
+    Theorem 2 allows functions with ν components, with a factor ν. For ν = 1 and V₋ in L¹_loc, which the
+    paper assumes, it is the statement of the paper. It has no condition on V₋. For a potential and a
+    test function u for which V|u|² is not integrable, Lean's integral is 0, the strict inequality in
+    the definition of the number fails, and u is in none of the spaces that are counted. The
+    operator-valued versions do not ask that the values of V are compact. The trace of a power is
+    defined as a supremum over finite orthonormal families, and it is proved that this is the sum over
+    the eigenvalues whenever there is an orthonormal basis of eigenvectors. The inequality of Laptev and
+    Weidl is assumed for d ≥ 5, in a form for finite orthonormal families that follows from their
+    theorem by the min-max principle; this last step is not formalized. Not formalized: that the numbers
+    count negative eigenvalues, the comparison with Lieb's constants, and Theorem 3 of the paper
     (special fields for d ≥ 5). Theorem 4 of the paper (the sums over the eigenvalues, four differential
-    inequalities and a trace formula) is checked in the form that Theorems 1 and 2 need, for V = φ² with a
-    smooth compactly supported matrix function φ, for the eigenvalues at an energy E > 0 with E → 0, with
-    the inequalities averaged over short intervals of the logarithm of the coupling constant, and with an
-    upper bound for the constant in the trace formula. The matrices and multipliers of the certificates were
-    rounded again to shorter numbers for Lean, so Lean does not check the published certificate files
-    themselves; work/dim4/verify6.py does. Several steps are proved by another route than in the paper;
-    ROUND4.md lists them step by step.
+    inequalities and a trace formula) is checked in the form that Theorems 1 and 2 need, for V = φ² with
+    a smooth compactly supported matrix function φ, for the eigenvalues at an energy E > 0 with E → 0,
+    with the inequalities averaged over short intervals of the logarithm of the coupling constant, and
+    with an upper bound for the constant in the trace formula. The matrices and multipliers of the
+    certificates were rounded again to shorter numbers for Lean, so Lean does not check the published
+    certificate files themselves; work/dim4/verify6.py does. Several steps are proved by another route
+    than in the paper; ROUND4.md lists them step by step.
 
 alignment:
   namespace: BeatLieb.Dim4
